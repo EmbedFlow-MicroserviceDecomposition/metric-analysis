@@ -76,6 +76,22 @@ def calculate_sm(
     return overall_sm, microservice_scores
 
 
+def build_extraction_edges(ms_dir: Path, partition: Partition, extraction) -> Tuple[List[Edge], int, int]:
+    """
+    Combines static intra-service edges with the extraction's inter-service calls, as distinct
+    `<service>::<class>` pairs. Returns (edges, intra_edge_count, inter_edge_count).
+    """
+    intra_edges = extract_intra_service_edges(ms_dir, partition, qualify_with_service_id=True)
+    inter_edges = extraction_to_inter_service_edges(extraction, qualify_with_service_id=True)
+    edges: List[Edge] = []
+    seen: Set[Tuple[str, str]] = set()
+    for e in intra_edges + inter_edges:
+        if e.src != e.dst and (e.src, e.dst) not in seen:
+            seen.add((e.src, e.dst))
+            edges.append(e)
+    return edges, len(intra_edges), len(inter_edges)
+
+
 class SMMetric(BaseMetric):
     """
     Evaluator for Structural Modularity (SM).
@@ -124,17 +140,11 @@ class SMMetric(BaseMetric):
 
         if ext_file and ext_file.exists():
             extraction = load_agent_extraction(ext_file)
-            intra_edges = extract_intra_service_edges(ms_dir, partition, qualify_with_service_id=True)
-            inter_edges = extraction_to_inter_service_edges(extraction, qualify_with_service_id=True)
-            seen = set()
-            for e in intra_edges + inter_edges:
-                if e.src != e.dst and (e.src, e.dst) not in seen:
-                    seen.add((e.src, e.dst))
-                    edges.append(e)
+            edges, intra_count, inter_count = build_extraction_edges(ms_dir, partition, extraction)
             extraction_source = "agent_extraction"
             extra_meta = {
-                "intra_edges_count": len(intra_edges),
-                "inter_edges_count": len(inter_edges),
+                "intra_edges_count": intra_count,
+                "inter_edges_count": inter_count,
                 "extractor_tool": extraction.extractor_tool,
             }
             clusters = {

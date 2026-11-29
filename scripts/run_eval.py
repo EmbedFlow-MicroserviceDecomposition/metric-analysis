@@ -15,7 +15,7 @@ from fyp_cdq.pipeline import EvaluationPipeline
 def main():
     if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"):
         print("Usage: uv run python scripts/run_eval.py <system_id> <metric> [metric_options...]", file=sys.stderr)
-        print("Example: uv run python scripts/run_eval.py MS010 ned --lo 3 --eps 0.25", file=sys.stderr)
+        print("Example: uv run python scripts/run_eval.py MS010 ned --lo 3 --hi 30", file=sys.stderr)
         sys.exit(1 if sys.argv[1:2] not in (["-h"], ["--help"]) else 0)
 
     system_target = sys.argv[1]
@@ -44,13 +44,9 @@ def main():
         print(f"Parameters: {bounds_str}")
     print(f"Services Detected: {partition.service_count}")
     print(f"Total Classes: {partition.total_classes}")
-    if result.score_relative is not None:
-        print(f"Score (Fixed): {result.score:.4f}")
-        print(f"Score (Relative): {result.score_relative:.4f}")
-    else:
-        print(f"Score: {result.score:.4f}")
+    print(f"Score: {result.score:.4f}")
     print(f"Saved partition to: {out_dir / 'output.json'}")
-    print(f"Saved score to:     {out_dir / f'{result.metric.lower()}_score.json'}")
+    print(f"Saved score to:     {out_dir / f"{result.metric.lower().replace('-', '_minus')}_score.json"}")
     print("========================================================\n")
 
 
