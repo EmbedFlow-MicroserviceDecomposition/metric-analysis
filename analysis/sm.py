@@ -18,8 +18,8 @@
 # %% [markdown]
 # # Structural Modularity (SM) Analysis across Microservice Architectures
 #
-# This notebook ingests Structural Modularity (SM) evaluation results from the `outputs/` directory to analyze
-# microservice decomposition quality, balancing intra-service cohesion against inter-service coupling over the monolith call graph.
+# This notebook ingests Structural Modularity (SM) evaluation results from the `benchmarks/metric_results/claude_code/` directory to analyze
+# microservice decomposition quality, balancing intra-service cohesion against inter-service coupling over static call edges between classes.
 #
 # ### Metric Definition:
 # **Structural Modularity (SM)** evaluates the modular quality of a microservice partition $P = \{c_1, \dots, c_K\}$
@@ -54,7 +54,7 @@ plt.rcParams["figure.dpi"] = 120
 plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(".").resolve()
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+OUTPUTS_DIR = PROJECT_ROOT / "benchmarks" / "metric_results" / "claude_code"
 MANIFEST_PATH = PROJECT_ROOT / "codebases" / "microservices" / "microservices.json"
 
 print(f"Project root: {PROJECT_ROOT}")
@@ -62,13 +62,13 @@ print(f"Outputs dir:  {OUTPUTS_DIR}")
 print(f"Manifest:     {MANIFEST_PATH}")
 
 # %% [markdown]
-# ## 1. Ingesting Evaluation Outputs from `outputs/`
+# ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `outputs/` for `sm_score.json` and `output.json`.
+# We scan each system directory in `benchmarks/metric_results/claude_code/` for `sm_score.json` and `output.json`.
 
 # %%
 def load_sm_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFrame:
-    """Ingests SM evaluation results directly from outputs/ into a pandas DataFrame."""
+    """Ingests SM evaluation results directly from the results folder into a pandas DataFrame."""
     manifest = {}
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -387,7 +387,7 @@ with PdfPages(pdf_report_path) as pdf:
     med_val = df_active['sm_score'].median() if not df_active.empty else 0.0
     summary_text = (
         "Key Insights:\n"
-        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with connected monolith call graphs).\n"
+        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with call edges).\n"
         f"• Connected Application Microservices SM: Mean = {mean_val:.4f} (Median: {med_val:.4f}).\n"
         "• Structural Modularity evaluates intra-service cohesion density minus inter-service coupling density.\n"
         "• High SM indicates clean decomposition where service boundaries minimize cross-service chatter.\n"

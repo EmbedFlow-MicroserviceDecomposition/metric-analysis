@@ -18,7 +18,7 @@
 # %% [markdown]
 # # Cohesion at Domain Level (CHD) Analysis across Microservice Architectures
 #
-# This notebook ingests CHD evaluation results from the `outputs/` directory to analyze
+# This notebook ingests CHD evaluation results from the `benchmarks/metric_results/claude_code/` directory to analyze
 # semantic domain cohesion across open-source microservice systems.
 #
 # ### Metric Definition:
@@ -28,7 +28,7 @@
 # $$\text{CHD}(S) = \frac{1}{|M|} \sum_{m \in M} \text{mean}_{a, b \in \text{Ops}(m), a \neq b} J(\text{Terms}(a), \text{Terms}(b))$$
 #
 # where:
-# - $\text{Ops}(m)$ is the set of operations exposed by microservice $m$ that are invoked by other services.
+# - $\text{Ops}(m)$ is the set of operations exposed by microservice $m$.
 # - $\text{Terms}(op)$ are the extracted domain tokens from operation names, parameter types, and return types (excluding language primitives).
 # - $J(A, B) = \frac{|A \cap B|}{|A \cup B|}$ is the Jaccard similarity.
 # - By convention, microservices exposing $\le 1$ operation default to $1.0$.
@@ -55,7 +55,7 @@ plt.rcParams["figure.dpi"] = 120
 plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(".").resolve()
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+OUTPUTS_DIR = PROJECT_ROOT / "benchmarks" / "metric_results" / "claude_code"
 MANIFEST_PATH = PROJECT_ROOT / "codebases" / "microservices" / "microservices.json"
 
 print(f"Project root: {PROJECT_ROOT}")
@@ -63,14 +63,14 @@ print(f"Outputs dir:  {OUTPUTS_DIR}")
 print(f"Manifest:     {MANIFEST_PATH}")
 
 # %% [markdown]
-# ## 1. Ingesting Evaluation Outputs from `outputs/`
+# ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `outputs/` for `chd_score.json` and `output.json`,
+# We scan each system directory in `benchmarks/metric_results/claude_code/` for `chd_score.json` and `output.json`,
 # and join with metadata from `microservices.json`.
 
 # %%
 def load_chd_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFrame:
-    """Ingests CHD evaluation results directly from outputs/ into a pandas DataFrame."""
+    """Ingests CHD evaluation results directly from the results folder into a pandas DataFrame."""
     manifest = {}
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -151,10 +151,10 @@ print(f"Loaded {len(df)} systems with CHD scores.")
 df.head(10)
 
 # %% [markdown]
-# ## 2. Descriptive Statistical Summary (Segregated by System Nature & Call Activity)
+# ## 2. Descriptive Statistical Summary (Segregated by System Nature & Published Operations)
 #
 # Overall distribution and spread of Domain Cohesion across evaluated architectures,
-# segregated by Application Systems vs. Infrastructure and Active Method Calls (>0) vs. Inactive (0 calls).
+# segregated by Application Systems vs. Infrastructure and Published Operations (>0) vs. None.
 
 # %%
 df_valid = df[df["has_classes"]].copy() if not df.empty else df.copy()
@@ -194,17 +194,17 @@ segregation_comparison = df_valid.groupby(["category", "has_calls"]).agg(
 print(f"=== GLOBAL DESCRIPTIVE STATISTICS (ALL SYSTEMS, n={len(df_valid)}) ===")
 print(summary_stats_global.round(3))
 
-print(f"\n=== ACTIVE APPLICATION MICROSERVICES (CALLS > 0, n={len(df_active)}) ===")
+print(f"\n=== ACTIVE APPLICATION MICROSERVICES (OPERATIONS > 0, n={len(df_active)}) ===")
 print(summary_stats_active.round(3))
 
-print("\n=== SEGREGATION COMPARISON: CATEGORY & CALL ACTIVITY ===")
+print("\n=== SEGREGATION COMPARISON: CATEGORY & PUBLISHED OPERATIONS ===")
 print(segregation_comparison.round(3).to_string(index=False))
 
 # %% [markdown]
 # ## 3. Distribution of Domain Cohesion Scores (Comparative Segregation)
 #
 # Comparing the distribution of CHD scores for Active Application Microservices vs. Global Dataset
-# to evaluate the skew introduced by trivial 0-call infrastructure/inactive systems.
+# to evaluate the skew introduced by trivial operation-free infrastructure/inactive systems.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
@@ -224,7 +224,7 @@ sns.histplot(
     df_active["chd_score"],
     kde=True,
     color="forestgreen",
-    label=f"Active Apps (calls > 0, n={len(df_active)})",
+    label=f"Active Apps (operations > 0, n={len(df_active)})",
     bins=15,
     ax=axes[0],
     stat="density",
@@ -237,7 +237,7 @@ axes[0].legend()
 
 # Plot 2: Boxplot Breakdown by Cohort
 cohort_data = pd.DataFrame({
-    "Cohort": ["Active Apps\n(calls > 0)"] * len(df_active) + ["Inactive / Infra\n(calls = 0)"] * len(df_inactive),
+    "Cohort": ["Active Apps\n(operations > 0)"] * len(df_active) + ["Inactive / Infra\n(operations = 0)"] * len(df_inactive),
     "CHD Score": list(df_active["chd_score"]) + list(df_inactive["chd_score"])
 })
 sns.boxplot(
@@ -263,7 +263,7 @@ plt.show()
 # ## 4. Breakdown by Implementation Language (Active Application Microservices)
 #
 # Investigating whether architecture language influences domain term cohesiveness
-# across microservices with active method invocation extraction.
+# across microservices with published operations.
 
 # %%
 active_lang_counts = df_active["language"].value_counts()
@@ -304,7 +304,7 @@ print(f"Saved language breakdown plot to: {fig_lang_path}")
 plt.show()
 
 # %% [markdown]
-# ## 5. Top Highly Cohesive vs. Domain-Fragmented Systems (Active Applications, calls > 0)
+# ## 5. Top Highly Cohesive vs. Domain-Fragmented Systems (Active Applications, operations > 0)
 
 # %%
 print("\n=== TOP 10 HIGHEST DOMAIN COHESION (Active Application Microservices) ===")
@@ -322,7 +322,7 @@ print(low_chd.to_string(index=False))
 # %% [markdown]
 # ## 6. Scale Dynamics: Architectural Size vs. CHD (Active Application Microservices)
 #
-# Correlation between system scale (classes, services, inter-service calls) and domain cohesion.
+# Correlation between system scale (classes, services, published operations) and domain cohesion.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
@@ -344,7 +344,7 @@ axes[0].set_xlabel("Total Classes (log scale)")
 axes[0].set_ylabel("CHD Score")
 axes[0].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
-# Plot 2: Inter-Service Calls vs CHD
+# Plot 2: Published Operations vs CHD
 sns.scatterplot(
     data=df_active,
     x="calls_analyzed",
@@ -357,8 +357,8 @@ sns.scatterplot(
 )
 axes[1].set_xscale("log")
 axes[1].set_xlim(left=0.8)
-axes[1].set_title("Calls Analyzed vs. CHD (Active Apps, Log Scale)", fontsize=13, fontweight="bold")
-axes[1].set_xlabel("Inter-Service Calls (log scale)")
+axes[1].set_title("Published Operations vs. CHD (Active Apps, Log Scale)", fontsize=13, fontweight="bold")
+axes[1].set_xlabel("Published Operations (log scale)")
 axes[1].set_ylabel("CHD Score")
 axes[1].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
@@ -399,9 +399,9 @@ with PdfPages(pdf_report_path) as pdf:
     # Key Takeaways
     summary_text = (
         "Key Insights:\n"
-        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with active method invocations).\n"
+        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with published operations).\n"
         f"• Active Application Systems CHD: Mean = {df_active['chd_score'].mean():.4f}, Median = {df_active['chd_score'].median():.4f}.\n"
-        "• Segregated pure infrastructure/deployment recipes and 0-call repositories which trivially default to CHD=1.0.\n"
+        "• Segregated pure infrastructure/deployment recipes and repositories without operations which trivially default to CHD=1.0.\n"
         "• High CHD indicates focused domain-driven interfaces with high vocabulary overlap.\n"
         "• Low CHD reveals services accumulating disparate concerns across unrelated functional domains."
     )
@@ -432,7 +432,7 @@ with PdfPages(pdf_report_path) as pdf:
     img_scale = plt.imread(fig_scale_path)
     plt.imshow(img_scale)
     plt.axis("off")
-    plt.title("Correlation: Scale and Inter-Service Calls vs. CHD", fontsize=14, fontweight="bold")
+    plt.title("Correlation: Scale and Published Operations vs. CHD", fontsize=14, fontweight="bold")
     pdf.savefig(fig_scale, dpi=150)
     plt.close(fig_scale)
 

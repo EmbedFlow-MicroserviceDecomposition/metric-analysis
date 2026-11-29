@@ -18,7 +18,7 @@
 # %% [markdown]
 # # Cohesion at Message Level (CHM) Analysis across Microservice Architectures
 #
-# This notebook ingests CHM evaluation results from the `outputs/` directory to analyze
+# This notebook ingests CHM evaluation results from the `benchmarks/metric_results/claude_code/` directory to analyze
 # message type consistency and communication payload cohesion across open-source microservices.
 #
 # ### Metric Definition:
@@ -28,7 +28,7 @@
 # $$\text{CHM}(S) = \frac{1}{|M|} \sum_{m \in M} \text{mean}_{a, b \in \text{Ops}(m), a \neq b} \left( \frac{J(\text{params}(a), \text{params}(b)) + J(\text{returns}(a), \text{returns}(b))}{2} \right)$$
 #
 # where:
-# - $\text{Ops}(m)$ is the set of published operations exposed by microservice $m$ that are invoked across services.
+# - $\text{Ops}(m)$ is the set of published operations exposed by microservice $m$.
 # - $\text{params}(op)$ and $\text{returns}(op)$ are the parameter types and return type of operation $op$.
 # - Microservices with $\le 1$ published operation default to $1.0$.
 # - Range: $[0.0, 1.0]$ (Higher is better).
@@ -54,7 +54,7 @@ plt.rcParams["figure.dpi"] = 120
 plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(".").resolve()
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+OUTPUTS_DIR = PROJECT_ROOT / "benchmarks" / "metric_results" / "claude_code"
 MANIFEST_PATH = PROJECT_ROOT / "codebases" / "microservices" / "microservices.json"
 
 print(f"Project root: {PROJECT_ROOT}")
@@ -62,13 +62,13 @@ print(f"Outputs dir:  {OUTPUTS_DIR}")
 print(f"Manifest:     {MANIFEST_PATH}")
 
 # %% [markdown]
-# ## 1. Ingesting Evaluation Outputs from `outputs/`
+# ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `outputs/` for `chm_score.json` and `output.json`.
+# We scan each system directory in `benchmarks/metric_results/claude_code/` for `chm_score.json` and `output.json`.
 
 # %%
 def load_chm_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFrame:
-    """Ingests CHM evaluation results directly from outputs/ into a pandas DataFrame."""
+    """Ingests CHM evaluation results directly from the results folder into a pandas DataFrame."""
     manifest = {}
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -148,10 +148,10 @@ df.head(10)
 
 # %% [markdown]
 # %% [markdown]
-# ## 2. Descriptive Statistical Summary (Segregated by System Nature & Call Activity)
+# ## 2. Descriptive Statistical Summary (Segregated by System Nature & Published Operations)
 #
 # Overall distribution and spread of Message Cohesion across evaluated architectures,
-# segregated by Application Systems vs. Infrastructure and Active Method Calls (>0) vs. Inactive (0 calls).
+# segregated by Application Systems vs. Infrastructure and Published Operations (>0) vs. None.
 
 # %%
 df_valid = df[df["has_classes"]].copy() if not df.empty else df.copy()
@@ -191,17 +191,17 @@ segregation_comparison = df_valid.groupby(["category", "has_calls"]).agg(
 print(f"=== GLOBAL DESCRIPTIVE STATISTICS (ALL SYSTEMS, n={len(df_valid)}) ===")
 print(summary_stats_global.round(3))
 
-print(f"\n=== ACTIVE APPLICATION MICROSERVICES (CALLS > 0, n={len(df_active)}) ===")
+print(f"\n=== ACTIVE APPLICATION MICROSERVICES (OPERATIONS > 0, n={len(df_active)}) ===")
 print(summary_stats_active.round(3))
 
-print("\n=== SEGREGATION COMPARISON: CATEGORY & CALL ACTIVITY ===")
+print("\n=== SEGREGATION COMPARISON: CATEGORY & PUBLISHED OPERATIONS ===")
 print(segregation_comparison.round(3).to_string(index=False))
 
 # %% [markdown]
 # ## 3. Distribution of Message Cohesion Scores (Comparative Segregation)
 #
 # Comparing the distribution of CHM scores for Active Application Microservices vs. Global Dataset
-# to evaluate the skew introduced by trivial 0-call infrastructure/inactive systems.
+# to evaluate the skew introduced by trivial operation-free infrastructure/inactive systems.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
@@ -221,7 +221,7 @@ sns.histplot(
     df_active["chm_score"],
     kde=True,
     color="darkslateblue",
-    label=f"Active Apps (calls > 0, n={len(df_active)})",
+    label=f"Active Apps (operations > 0, n={len(df_active)})",
     bins=15,
     ax=axes[0],
     stat="density",
@@ -234,7 +234,7 @@ axes[0].legend()
 
 # Plot 2: Boxplot Breakdown by Cohort
 cohort_data = pd.DataFrame({
-    "Cohort": ["Active Apps\n(calls > 0)"] * len(df_active) + ["Inactive / Infra\n(calls = 0)"] * len(df_inactive),
+    "Cohort": ["Active Apps\n(operations > 0)"] * len(df_active) + ["Inactive / Infra\n(operations = 0)"] * len(df_inactive),
     "CHM Score": list(df_active["chm_score"]) + list(df_inactive["chm_score"])
 })
 sns.boxplot(
@@ -260,7 +260,7 @@ plt.show()
 # ## 4. Breakdown by Implementation Language (Active Application Microservices)
 #
 # Comparing message type homogeneity across language paradigms
-# for microservices with active method invocation extraction.
+# for microservices with published operations.
 
 # %%
 active_lang_counts = df_active["language"].value_counts()
@@ -301,7 +301,7 @@ print(f"Saved language breakdown plot to: {fig_lang_path}")
 plt.show()
 
 # %% [markdown]
-# ## 5. Top Highly Cohesive vs. Heterogeneous Message Systems (Active Applications, calls > 0)
+# ## 5. Top Highly Cohesive vs. Heterogeneous Message Systems (Active Applications, operations > 0)
 
 # %%
 print("\n=== TOP 10 HIGHEST MESSAGE COHESION (Active Application Microservices) ===")
@@ -339,7 +339,7 @@ axes[0].set_xlabel("Total Classes (log scale)")
 axes[0].set_ylabel("CHM Score")
 axes[0].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
-# Plot 2: Inter-Service Calls vs CHM
+# Plot 2: Published Operations vs CHM
 sns.scatterplot(
     data=df_active,
     x="calls_analyzed",
@@ -352,8 +352,8 @@ sns.scatterplot(
 )
 axes[1].set_xscale("log")
 axes[1].set_xlim(left=0.8)
-axes[1].set_title("Calls Analyzed vs. CHM (Active Apps, Log Scale)", fontsize=13, fontweight="bold")
-axes[1].set_xlabel("Inter-Service Calls (log scale)")
+axes[1].set_title("Published Operations vs. CHM (Active Apps, Log Scale)", fontsize=13, fontweight="bold")
+axes[1].set_xlabel("Published Operations (log scale)")
 axes[1].set_ylabel("CHM Score")
 axes[1].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
@@ -390,9 +390,9 @@ with PdfPages(pdf_report_path) as pdf:
     
     summary_text = (
         "Key Insights:\n"
-        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with active method invocations).\n"
+        f"• Evaluated {len(df_valid)} systems total ({len(df_apps)} application systems, {len(df_active)} with published operations).\n"
         f"• Active Application Systems CHM: Mean = {df_active['chm_score'].mean():.4f}, Median = {df_active['chm_score'].median():.4f}.\n"
-        "• Segregated pure infrastructure/deployment recipes and 0-call repositories which trivially default to CHM=1.0.\n"
+        "• Segregated pure infrastructure/deployment recipes and repositories without operations which trivially default to CHM=1.0.\n"
         "• CHM evaluates consistency of parameter and return types in published service operations.\n"
         "• High CHM reflects standardized DTO and domain object reuse across RPC/REST endpoints.\n"
         "• Low CHM points to disparate data types across operations within the same service."
@@ -424,7 +424,7 @@ with PdfPages(pdf_report_path) as pdf:
     img_scale = plt.imread(fig_scale_path)
     plt.imshow(img_scale)
     plt.axis("off")
-    plt.title("Correlation: Scale and Inter-Service Calls vs. CHM", fontsize=14, fontweight="bold")
+    plt.title("Correlation: Scale and Published Operations vs. CHM", fontsize=14, fontweight="bold")
     pdf.savefig(fig_scale, dpi=150)
     plt.close(fig_scale)
 
