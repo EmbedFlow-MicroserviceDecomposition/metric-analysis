@@ -15,6 +15,7 @@ except ImportError:
     javalang = None
 
 from fyp_cdq.config import MICROSERVICES_JSON
+from fyp_cdq.extractors.intra_refs import HANDLED_EXTENSIONS, reference_edges
 from fyp_cdq.extractors.java_extractor import strip_java_comments_and_strings
 from fyp_cdq.models import Partition
 
@@ -1431,8 +1432,10 @@ def extract_intra_service_edges(
         clusters_map, get_sub_cluster = resolve_partition_with_clusters(sub_partition.microservices)
         canonical_members = clusters_map.get(cid, set(member_classes))
 
-        # 1. AST-resolved Java/Python method & constructor call edges within sdir
-        _, ast_edges, _ = extract_codebase_operations_and_calls(sdir, sub_partition)
+        # 1. AST-resolved Java method & constructor call edges within sdir
+        ast_edges = []
+        if any(sdir.rglob("*.java")):
+            _, ast_edges, _ = extract_codebase_operations_and_calls(sdir, sub_partition)
         for e in ast_edges:
             if get_sub_cluster(e.src) == cid and get_sub_cluster(e.dst) == cid:
                 # Normalize to canonical names if possible
@@ -1445,7 +1448,14 @@ def extract_intra_service_edges(
                         seen_pairs.add((src_node, dst_node))
                         all_edges.append(Edge(src=src_node, dst=dst_node, type="CALL", weight=1.0))
 
-        # 2. Multi-language symbol/type/call reference edges within sdir across member classes
+        # 2. Python, Go, JavaScript/TypeScript and Ruby references, attributed by declaring class
+        for src_c, dst_c in reference_edges(sdir, member_classes):
+            src_node, dst_node = _fmt_node(cid, src_c), _fmt_node(cid, dst_c)
+            if (src_node, dst_node) not in seen_pairs:
+                seen_pairs.add((src_node, dst_node))
+                all_edges.append(Edge(src=src_node, dst=dst_node, type="CALL", weight=1.0))
+
+        # 3. Symbol reference edges for the other languages, where file names match class names
         simple_to_canonical: Dict[str, List[str]] = {}
         for m_cls in canonical_members:
             simple = m_cls.split(".")[-1].split("/")[-1]
@@ -1464,7 +1474,7 @@ def extract_intra_service_edges(
 
             for f in files:
                 fl = f.lower()
-                if not fl.endswith(_SOURCE_EXTENSIONS):
+                if not fl.endswith(_SOURCE_EXTENSIONS) or fl.endswith(HANDLED_EXTENSIONS):
                     continue
                 if fl.endswith(("test.java", "tests.java", "it.java", "_test.go", ".pb.go", "_test.py", ".spec.ts", ".test.ts", ".spec.js", ".test.js")):
                     continue
