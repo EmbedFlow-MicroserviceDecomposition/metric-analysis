@@ -23,7 +23,7 @@ Direction: CHD, CHM and SM higher is better; NED, IFN and ICP- lower is better.
 
 | Metric | Mean | Median | Min | Max |
 | :--- | ---: | ---: | ---: | ---: |
-| NED (bounds 4–42) | 0.556 | 0.500 | 0.000 | 1.000 |
+| NED (bounds 4–42) | 0.549 | 0.500 | 0.000 | 1.000 |
 | CHD | 0.572 | 0.565 | 0.093 | 1.000 |
 | CHM | 0.572 | 0.600 | 0.031 | 1.000 |
 | IFN | 3.443 | 1.038 | 0.000 | 65.167 |
@@ -47,7 +47,7 @@ The percentile choice is a judgement call, and it changes the result:
 | 3–59 | 20th–80th percentile | 62% | 0.447 | 0.333 |
 | 2–229 | 10th–90th percentile | 81% | 0.258 | 0.111 |
 
-This table recomputes every row from service sizes alone, so its 4–42 mean (0.549) differs slightly from the summary (0.556), which counts classes with identical names once.
+Class counts are per service: services that declare classes with the same name each count them.
 
 Because the bounds come from this corpus, NED measures how unusual a system's service sizes are relative to it, not against an external standard.
 
@@ -93,6 +93,8 @@ Counts changed in 50 systems, so SM differs from the previous version. Some coun
 ## Limitations
 
 ### 1. CHD and CHM are inflated by a default score
+
+CHD and CHM compare unique operation signatures: interfaces of a service with the same class, method, parameter types and return type count once, even if their endpoints differ.
 
 A service with fewer than two interfaces scores **1.0**. This applies to 246 of 582 scored services, in 62 systems. Averaging only services with two or more interfaces (83 systems have at least one):
 
@@ -151,10 +153,10 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS007 | coolstore-microservice | 8 | 4 | 20 | 11 | 0.000 | 0.695 | 0.693 | 1.250 | 0.129 | 0.099 |
 | MS008 | cargotracker | 1 | 0 | 8 | 0 | 1.000 | 0.266 | 0.554 | 0.000 | 0.028 | 0.000 |
 | MS009 | unishop-monolith-to-microservices | 4 | 2 | 10 | 0 | 0.500 | 0.777 | 0.708 | 0.000 | 0.079 | 0.000 |
-| MS010 | amazon-ecs-java-microservices | 5 | 3 | 7 | 1 | 0.600 | 0.718 | 0.600 | 0.200 | 0.083 | 0.012 |
+| MS010 | amazon-ecs-java-microservices | 5 | 3 | 7 | 1 | 0.000 | 0.718 | 0.600 | 0.200 | 0.083 | 0.012 |
 | MS011 | monolith-vs-microservices | 2 | 2 | 2 | 0 | 1.000 | 1.000 | 1.000 | 0.000 | 0.111 | 0.000 |
-| MS015 | eShop | 11 | 5 | 52 | 50 | 0.364 | 0.637 | 0.582 | 3.182 | 0.079 | 0.042 |
-| MS016 | pitstop | 9 | 6 | 18 | 33 | 0.222 | 0.751 | 0.715 | 1.889 | 0.152 | 0.075 |
+| MS015 | eShop | 11 | 5 | 52 | 50 | 0.273 | 0.637 | 0.582 | 3.182 | 0.079 | 0.042 |
+| MS016 | pitstop | 9 | 6 | 18 | 33 | 0.333 | 0.751 | 0.715 | 1.889 | 0.152 | 0.075 |
 | MS017 | monolith-to-microservices | 3 | 1 | 4 | 0 | 1.000 | 0.833 | 0.333 | 0.000 | 0.000 | - |
 | MS018 | benchmarking-monolith-to-microservices | 2 | 1 | 3 | 0 | 0.500 | 0.650 | 0.833 | 0.000 | 0.062 | 0.000 |
 | MS019 | train-ticket | 45 | 7 | 234 | 158 | 0.111 | 0.447 | 0.684 | 2.222 | 0.100 | 0.203 |
@@ -166,7 +168,7 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS025 | xxl-job | 3 | 0 | 57 | 8 | 0.333 | 0.289 | 0.415 | 2.667 | 0.044 | 0.019 |
 | MS026 | spinnaker | 13 | 3 | 762 | 709 | 1.000 | 0.301 | 0.411 | 25.154 | 0.008 | 0.014 |
 | MS027 | pravega | 2 | 0 | 91 | 21 | 1.000 | 0.093 | 0.265 | 9.500 | 0.008 | 0.001 |
-| MS028 | besu | 39 | 36 | 178 | 0 | 0.395 | 0.949 | 0.931 | 0.000 | 0.089 | 0.000 |
+| MS028 | besu | 39 | 36 | 178 | 0 | 0.385 | 0.949 | 0.931 | 0.000 | 0.089 | 0.000 |
 | MS029 | kapua | 6 | 1 | 560 | 19 | 0.500 | 0.457 | 0.543 | 1.833 | 0.038 | 0.002 |
 | MS030 | sample-spring-microservices | 2 | 0 | 11 | 1 | 0.000 | 0.302 | 0.217 | 0.500 | 0.090 | 0.091 |
 | MS031 | sample-spring-microservices-new | 3 | 0 | 16 | 4 | 0.000 | 0.383 | 0.411 | 1.333 | 0.203 | 0.103 |
@@ -174,20 +176,20 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS033 | java-microservice | 5 | 1 | 23 | 7 | 0.000 | 0.380 | 0.370 | 1.200 | 0.082 | 0.030 |
 | MS034 | microservices-sample | 3 | 1 | 4 | 2 | 0.333 | 0.333 | 0.333 | 0.667 | 0.077 | 0.048 |
 | MS035 | micro-company | 10 | 5 | 30 | 15 | 0.100 | 0.695 | 0.681 | 1.000 | 0.107 | 0.216 |
-| MS036 | java-microservices-examples | 13 | 2 | 131 | 2 | 0.300 | 0.283 | 0.356 | 0.154 | 0.062 | 0.004 |
+| MS036 | java-microservices-examples | 13 | 2 | 131 | 2 | 0.538 | 0.283 | 0.356 | 0.154 | 0.062 | 0.004 |
 | MS037 | abixen-platform | 5 | 2 | 133 | 18 | 0.600 | 0.491 | 0.466 | 1.400 | 0.048 | 0.015 |
 | MS039 | microservices-demo | 11 | 6 | 27 | 21 | 0.636 | 0.644 | 0.611 | 1.364 | 0.081 | 0.294 |
-| MS040 | opentelemetry-demo | 18 | 11 | 46 | 49 | 0.333 | 0.701 | 0.691 | 1.556 | 0.091 | 0.104 |
+| MS040 | opentelemetry-demo | 18 | 11 | 46 | 49 | 0.278 | 0.701 | 0.691 | 1.556 | 0.091 | 0.104 |
 | MS042 | DeathStarBench-socialNetwork | 13 | 6 | 45 | 36 | 0.923 | 0.728 | 0.689 | 1.846 | 0.172 | 0.732 |
 | MS043 | DeathStarBench-hotelReservation | 10 | 7 | 20 | 18 | 0.800 | 0.838 | 0.983 | 1.200 | 0.000 | 0.600 |
 | MS044 | DeathStarBench-mediaMicroservices | 13 | 4 | 35 | 25 | 1.000 | 0.688 | 0.649 | 1.077 | 0.226 | 0.536 |
-| MS045 | DeathStarBench-swarm-ecommerce | 21 | 12 | 55 | 38 | 0.833 | 0.800 | 0.709 | 1.714 | -0.027 | 0.952 |
-| MS047 | robot-shop | 8 | 3 | 28 | 7 | 0.667 | 0.467 | 0.644 | 0.750 | 0.009 | 0.167 |
+| MS045 | DeathStarBench-swarm-ecommerce | 21 | 12 | 55 | 38 | 0.952 | 0.800 | 0.709 | 1.714 | -0.027 | 0.952 |
+| MS047 | robot-shop | 8 | 3 | 28 | 7 | 0.750 | 0.467 | 0.644 | 0.750 | 0.009 | 0.167 |
 | MS048 | jaeger | 6 | 4 | 44 | 6 | 0.667 | 0.742 | 0.677 | 1.000 | 0.014 | 0.001 |
 | MS049 | thanos | 3 | 2 | 64 | 1 | 1.000 | 0.721 | 0.701 | 0.333 | 0.009 | 0.001 |
 | MS050 | argo-cd | 8 | 5 | 138 | 37 | 0.500 | 0.702 | 0.660 | 2.875 | 0.053 | 0.037 |
 | MS051 | kubevirt | 7 | 0 | 185 | 74 | 0.714 | 0.261 | 0.346 | 10.429 | 0.040 | 0.013 |
-| MS052 | consul | 22 | 20 | 289 | 179 | 0.571 | 0.921 | 0.913 | 5.864 | 0.032 | 0.004 |
+| MS052 | consul | 22 | 20 | 289 | 179 | 0.591 | 0.921 | 0.913 | 5.864 | 0.032 | 0.004 |
 | MS053 | faas | 1 | 0 | 25 | 0 | 1.000 | 0.119 | 0.520 | 0.000 | 0.016 | 0.000 |
 | MS055 | saleor | 1 | 0 | 1356 | 0 | 1.000 | 0.105 | 0.184 | 0.000 | 0.001 | 0.000 |
 | MS056 | example-voting-app | 3 | 3 | 3 | 1 | 1.000 | 1.000 | 1.000 | 0.333 | -0.167 | 1.000 |
@@ -211,18 +213,18 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS076 | bmo | - | 0 | 352 | 0 | - | - | - | - | - | - |
 | MS077 | Mayan-EDMS | 1 | 0 | 1105 | 0 | 1.000 | 0.239 | 0.390 | 0.000 | 0.001 | 0.000 |
 | MS078 | clean-architecture-manga | 3 | 2 | 8 | 0 | 0.333 | 0.758 | 0.714 | 0.000 | 0.036 | 0.000 |
-| MS079 | eShopModernizing | 7 | 4 | 30 | 0 | 0.429 | 0.667 | 0.645 | 0.000 | 0.032 | 0.000 |
+| MS079 | eShopModernizing | 7 | 4 | 30 | 0 | 0.286 | 0.667 | 0.645 | 0.000 | 0.032 | 0.000 |
 | MS080 | superdesk | 2 | 2 | 0 | 0 | 0.500 | 1.000 | 1.000 | 0.000 | 0.031 | 0.000 |
 | MS081 | coolstore-microservices | 4 | 1 | 20 | 9 | 0.500 | 0.464 | 0.440 | 2.250 | -0.047 | 0.714 |
-| MS082 | taskcluster | 12 | 1 | 168 | 63 | 0.200 | 0.307 | 0.661 | 2.250 | 0.141 | 0.142 |
+| MS082 | taskcluster | 12 | 1 | 168 | 63 | 0.333 | 0.307 | 0.661 | 2.250 | 0.141 | 0.142 |
 | MS083 | reportportal | 6 | 2 | 367 | 24 | 0.833 | 0.442 | 0.516 | 3.167 | 0.016 | 0.001 |
-| MS084 | micro-frontends | 4 | 2 | 7 | 0 | 0.750 | 0.547 | 0.675 | 0.000 | 0.040 | 0.000 |
+| MS084 | micro-frontends | 4 | 2 | 7 | 0 | 0.500 | 0.547 | 0.675 | 0.000 | 0.040 | 0.000 |
 | MS086 | cds | 6 | 3 | 839 | 407 | 0.833 | 0.638 | 0.623 | 65.167 | 0.013 | 0.001 |
 | MS088 | Markus | 1 | 0 | 412 | 0 | 1.000 | 0.025 | 0.462 | 0.000 | 0.010 | 0.000 |
 | MS089 | Farmbot-Web-App | 2 | 1 | 172 | 0 | 1.000 | 0.529 | 0.602 | 0.000 | 0.007 | 0.000 |
 | MS091 | codalab-competitions | 1 | 0 | 192 | 0 | 1.000 | 0.123 | 0.360 | 0.000 | 0.006 | 0.000 |
 | MS095 | waypoint | 4 | 2 | 146 | 223 | 1.000 | 0.579 | 0.608 | 24.750 | 0.003 | 0.034 |
-| MS096 | Veniqa | 4 | 2 | 77 | 0 | 0.500 | 0.529 | 0.599 | 0.000 | 0.024 | 0.000 |
+| MS096 | Veniqa | 4 | 2 | 77 | 0 | 1.000 | 0.529 | 0.599 | 0.000 | 0.024 | 0.000 |
 | MS097 | FightPandemics | 3 | 2 | 67 | 0 | 0.667 | 0.693 | 0.743 | 0.000 | 0.044 | 0.000 |
 | MS098 | ultimate-backend | 9 | 0 | 128 | 56 | 0.333 | 0.375 | 0.067 | 5.667 | 0.039 | 0.061 |
 | MS100 | rucio | 1 | 0 | 222 | 0 | 1.000 | 0.234 | 0.231 | 0.000 | 0.003 | 0.000 |
@@ -231,8 +233,8 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS103 | run-aspnetcore-microservices | 5 | 1 | 21 | 15 | 0.200 | 0.576 | 0.278 | 1.600 | 0.066 | 0.047 |
 | MS104 | web | 1 | 0 | 32 | 0 | 1.000 | 0.100 | 0.523 | 0.000 | 0.017 | 0.000 |
 | MS105 | go-micro-services | 5 | 5 | 5 | 6 | 1.000 | 1.000 | 1.000 | 0.800 | -0.047 | 0.571 |
-| MS106 | email-microapi | 13 | 4 | 30 | 4 | 0.462 | 0.479 | 0.446 | 0.077 | 0.073 | 0.062 |
-| MS107 | lagoon | 9 | 5 | 359 | 103 | 0.333 | 0.666 | 0.708 | 5.333 | 0.055 | 0.039 |
+| MS106 | email-microapi | 13 | 4 | 30 | 4 | 0.000 | 0.479 | 0.446 | 0.077 | 0.073 | 0.062 |
+| MS107 | lagoon | 9 | 5 | 359 | 103 | 0.222 | 0.666 | 0.708 | 5.333 | 0.055 | 0.039 |
 | MS108 | php-ddd-example | 3 | 1 | 6 | 1 | 0.000 | 0.822 | 0.389 | 0.333 | -0.002 | 1.000 |
 | MS110 | flagr | 2 | 1 | 40 | 0 | 1.000 | 0.573 | 0.579 | 0.000 | 0.014 | 0.000 |
 | MS112 | rasa-sdk | 1 | 0 | 6 | 0 | 1.000 | 0.141 | 0.033 | 0.000 | 0.032 | 0.000 |

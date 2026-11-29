@@ -9,7 +9,7 @@ from fyp_cdq.models import MetricResult, Partition
 
 
 def calculate_ned(
-    partition: Dict[str, str],
+    partition: Dict[str, List[str]],
     lo: int = DEFAULT_NED_LO,
     hi: int = DEFAULT_NED_HI,
 ) -> Tuple[float, Dict[str, float]]:
@@ -20,10 +20,11 @@ def calculate_ned(
 
     Lower is better. Range: [0.0, 1.0].
     (0.0 = every partition is non-extreme, 1.0 = every partition is extreme).
+
+    `partition` maps each service to its classes. Sizes are counted per service, so
+    services may declare classes with the same name.
     """
-    clusters: Dict[str, set] = {}
-    for cls, cid in partition.items():
-        clusters.setdefault(cid, set()).add(cls)
+    clusters = {cid: set(members) for cid, members in partition.items() if members}
 
     if not clusters:
         return 0.0, {}
@@ -75,13 +76,7 @@ class NEDMetric(BaseMetric):
         bound_lo = lo if lo is not None else self.lo
         bound_hi = hi if hi is not None else self.hi
 
-        # Flatten microservices dict {service_name: [classes]} to {class: service_name}
-        flat_partition = {}
-        for cid, members in partition.microservices.items():
-            for m in members:
-                flat_partition[m] = cid
-
-        score, ms_scores = calculate_ned(flat_partition, lo=bound_lo, hi=bound_hi)
+        score, ms_scores = calculate_ned(partition.microservices, lo=bound_lo, hi=bound_hi)
 
         result = MetricResult(
             metric="NED",
