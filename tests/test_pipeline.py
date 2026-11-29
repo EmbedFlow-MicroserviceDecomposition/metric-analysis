@@ -29,10 +29,10 @@ def test_pipeline_evaluate_ms001_microservice_metrics(tmp_path: Path):
 
 def test_pipeline_evaluate_with_args(tmp_path: Path):
     pipeline = EvaluationPipeline(output_base_dir=tmp_path)
-    partition, result = pipeline.evaluate("MS010", "ned", metric_args=["--lo", "3", "--eps", "0.25"], output_dir=tmp_path)
+    partition, result = pipeline.evaluate("MS010", "ned", metric_args=["--lo", "3", "--hi", "30"], output_dir=tmp_path)
     assert partition.service_count == 5
     assert result.bounds["lo"] == 3
-    assert result.bounds["eps"] == 0.25
+    assert result.bounds["hi"] == 30
     assert result.score == 0.0
 
 
@@ -56,7 +56,7 @@ def test_pipeline_unrecognized_metric_arg():
 
 def test_pipeline_decomposition_metrics_require_extraction_or_monolith(tmp_path: Path):
     assert set(registry.get_metrics_requiring_monolith()) == set()
-    assert set(registry.get_metrics_microservice_only()) == {"NED", "CHD", "CHM", "IFN", "SM"}
+    assert set(registry.get_metrics_microservice_only()) == {"NED", "CHD", "CHM", "IFN", "SM", "ICP-"}
     pipeline = EvaluationPipeline(output_base_dir=tmp_path)
     for m in ["ifn", "sm"]:
         with pytest.raises(ValueError, match="requires either an 'agent_extraction.json' file or both monolith and microservice codebases"):

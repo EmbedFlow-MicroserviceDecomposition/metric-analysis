@@ -62,7 +62,6 @@ class MetricResult:
     """Represents the quantitative evaluation result of a metric."""
     metric: str
     score: float
-    score_relative: Optional[float] = None
     bounds: Dict = field(default_factory=dict)
     microservice_scores: Dict[str, float] = field(default_factory=dict)
     metadata: Dict = field(default_factory=dict)
@@ -72,9 +71,6 @@ class MetricResult:
             "metric": self.metric,
             "score": self.score,
         }
-        if self.score_relative is not None:
-            res["score_absolute"] = self.score
-            res["score_relative"] = self.score_relative
         if self.bounds:
             res["bounds"] = self.bounds
         res["microservice_scores"] = dict(sorted(self.microservice_scores.items()))

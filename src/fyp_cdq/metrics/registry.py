@@ -4,6 +4,7 @@ from typing import Dict, List, Optional
 from fyp_cdq.metrics.base import BaseMetric
 from fyp_cdq.metrics.chd import CHDMetric
 from fyp_cdq.metrics.chm import CHMMetric
+from fyp_cdq.metrics.icp_minus import ICPMinusMetric
 from fyp_cdq.metrics.ifn import IFNMetric
 from fyp_cdq.metrics.ned import NEDMetric
 from fyp_cdq.metrics.sm import SMMetric
@@ -20,6 +21,7 @@ class MetricRegistry:
         self.register(CHMMetric())
         self.register(IFNMetric())
         self.register(SMMetric())
+        self.register(ICPMinusMetric())
 
     def register(self, metric: BaseMetric) -> None:
         self._metrics[metric.name.upper()] = metric

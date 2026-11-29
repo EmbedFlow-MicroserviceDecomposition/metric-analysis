@@ -33,8 +33,7 @@ def test_metric_result_serialization(tmp_path: Path):
     mr = MetricResult(
         metric="NED",
         score=0.95,
-        score_relative=0.43,
-        bounds={"lo": 5, "hi": 20, "eps": 0.5},
+        bounds={"lo": 4, "hi": 42},
         microservice_scores={"svc1": 1.0}
     )
     out_file = tmp_path / "ned_score.json"

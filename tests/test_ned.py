@@ -15,10 +15,9 @@ def test_calculate_ned_balanced():
     for i in range(10):
         partition[f"c3_{i}"] = "svc3"
 
-    score, score_rel, ms_scores = calculate_ned(partition, lo=5, hi=20, eps=0.5)
+    score, ms_scores = calculate_ned(partition, lo=5, hi=20)
     # 3/3 non-extreme -> NED = 1 - 3/3 = 0.0 (lower is better)
     assert score == 0.0
-    assert score_rel == 0.0
     assert ms_scores == {"svc1": 0.0, "svc2": 0.0, "svc3": 0.0}
 
 
@@ -31,22 +30,20 @@ def test_calculate_ned_all_extreme():
     for i in range(30):
         partition[f"g_{i}"] = "svc3"
 
-    score, score_rel, ms_scores = calculate_ned(partition, lo=5, hi=20, eps=0.5)
+    score, ms_scores = calculate_ned(partition, lo=5, hi=20)
     # Total = 3 partitions, 0 non-extreme -> NED = 1 - 0/3 = 1.0
     assert score == 1.0
-    assert score_rel == 1.0
     assert ms_scores == {"svc1": 1.0, "svc2": 1.0, "svc3": 1.0}
 
 
 def test_calculate_ned_empty():
-    score, score_rel, ms_scores = calculate_ned({}, lo=5, hi=20, eps=0.5)
+    score, ms_scores = calculate_ned({}, lo=5, hi=20)
     assert score == 0.0
-    assert score_rel == 0.0
     assert ms_scores == {}
 
 
 def test_ned_metric_evaluate(tmp_path):
-    metric = NEDMetric(lo=5, hi=20, eps=0.5)
+    metric = NEDMetric(lo=5, hi=20)
     partition = Partition(
         microservices={
             "svc1": [f"ClassA_{i}" for i in range(10)], # non-extreme (10)
