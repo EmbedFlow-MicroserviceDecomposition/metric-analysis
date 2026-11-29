@@ -41,13 +41,32 @@ def _read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="ignore")
 
 
+def _loose_code_owner(path: Path, declared: List[str]) -> str:
+    """The member that code outside any class belongs to: the class named like the file, else the first."""
+    stem = path.stem.replace("_", "").lower()
+    return next((d for d in declared if d.split(".")[-1].lower() == stem), declared[0])
+
+
 def _python_edges(sdir: Path, members: Set[str]) -> Edges:
-    trees = {}
+    trees, paths = {}, {}
     for path in _source_files(sdir, (".py",)):
+        module = path.relative_to(sdir).with_suffix("").as_posix().replace("/", ".")
         try:
-            trees[path.relative_to(sdir).with_suffix("").as_posix().replace("/", ".")] = ast.parse(_read(path))
+            trees[module] = ast.parse(_read(path))
         except Exception:
             continue
+        paths[module] = path
+
+    # In a module with classes, only the classes are members, so its top-level functions get an owner.
+    functions: Dict[str, str] = {}
+    for module, tree in trees.items():
+        declared = [f"{module}.{n.name}" for n in tree.body if isinstance(n, ast.ClassDef)]
+        declared = [d for d in declared if d in members]
+        if declared:
+            owner = _loose_code_owner(paths[module], declared)
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    functions[f"{module}.{node.name}"] = owner
 
     def find_module(name: str):
         """Matches an import path to a module in the service, ignoring leading package names."""
@@ -86,6 +105,10 @@ def _python_edges(sdir: Path, members: Set[str]) -> Edges:
         classes = [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef)]
         local_classes = {c.name: f"{module}.{c.name}" for c in classes}
         segments = [(local_classes[c.name], c) for c in classes] or [(module, tree)]
+        segments += [
+            (functions[f"{module}.{n.name}"], n) for n in tree.body
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and f"{module}.{n.name}" in functions
+        ]
 
         for source, segment in segments:
             if source not in members:
@@ -101,6 +124,8 @@ def _python_edges(sdir: Path, members: Set[str]) -> Edges:
                 candidates = []
                 if chain[0] in local_classes:
                     candidates = [local_classes[chain[0]]]
+                elif f"{module}.{chain[0]}" in functions:
+                    candidates = [f"{module}.{chain[0]}"]
                 elif chain[0] in symbols:
                     target, symbol = symbols[chain[0]]
                     candidates = [f"{target}.{symbol}", target]
@@ -111,6 +136,7 @@ def _python_edges(sdir: Path, members: Set[str]) -> Edges:
                             candidates = [f"{target}.{chain[i]}"] if i < len(chain) else []
                             candidates.append(target)
                             break
+                candidates = [functions.get(c, c) for c in candidates]
                 target = next((c for c in candidates if c in members), None)
                 if target and target != source:
                     edges.add((source, target))
@@ -118,28 +144,55 @@ def _python_edges(sdir: Path, members: Set[str]) -> Edges:
 
 
 def _go_edges(sdir: Path, members: Set[str]) -> Edges:
-    edges: Edges = set()
+    files = []
+    functions: Dict[str, str] = {}
     for path in _source_files(sdir, (".go",)):
         code = strip_java_comments_and_strings(re.sub(r"`[^`]*`", '""', _read(path)))
         pkg_match = re.search(r"^\s*package\s+(\w+)", code, re.MULTILINE)
         if not pkg_match:
             continue
         pkg = pkg_match.group(1)
-        has_types = re.search(r"\btype[ \t]+\w+[ \t]+(?:struct|interface)\b", code)
-        for chunk in re.split(r"(?m)^(?=(?:func|type|var|const|import)\b)", code):
+        # A file without types is itself a member; otherwise its top-level functions need an owner.
+        types = re.findall(r"\btype[ \t]+(\w+)[ \t]+(?:struct|interface)\b", code)
+        declared = [f"{pkg}.{t}" for t in types if f"{pkg}.{t}" in members]
+        if declared:
+            loose_owner = _loose_code_owner(path, declared)
+        else:
+            loose_owner = None if types else f"{pkg}.{path.stem}"
+        chunks = re.split(r"(?m)^(?=(?:func|type|var|const|import)\b)", code)
+        if loose_owner in members:
+            for chunk in chunks:
+                function = re.match(r"func\s+(\w+)", chunk)
+                if function:
+                    functions[f"{pkg}.{function.group(1)}"] = loose_owner
+        files.append((pkg, chunks, loose_owner, bool(types)))
+
+    edges: Edges = set()
+    for pkg, chunks, loose_owner, has_types in files:
+        for chunk in chunks:
             receiver = re.match(r"func\s*\(\s*(?:\w+\s+)?\*?\s*(\w+)", chunk)
-            declared = re.match(r"type\s+(\w+)", chunk)
-            owner = receiver or declared
+            declared_type = re.match(r"type\s+(\w+)", chunk)
+            owner = receiver or declared_type
             if owner:
                 source = f"{pkg}.{owner.group(1)}"
-            elif not has_types and not chunk.startswith(("package", "import")):
-                source = f"{pkg}.{path.stem}"
+            elif chunk.startswith("func") or (not has_types and not chunk.startswith(("package", "import"))):
+                source = loose_owner
             else:
                 continue
             if source not in members:
                 continue
-            for qualifier, name in re.findall(r"(?:\b(\w+)\s*\.\s*)?\b([A-Za-z_]\w*)\b", chunk):
-                target = f"{qualifier or pkg}.{name}"
+            targets = [
+                f"{qualifier or pkg}.{name}"
+                for qualifier, name in re.findall(r"(?:\b(\w+)\s*\.\s*)?\b([A-Za-z_]\w*)\b", chunk)
+            ]
+            # Calls of top-level functions. Declared names (including method names and the method
+            # lists of interfaces) and method calls are not calls of a top-level function.
+            body = "" if declared_type else re.sub(r"^func\s*(?:\([^)]*\)\s*)?\w+", "func", chunk)
+            targets += [
+                functions.get(f"{qualifier or pkg}.{name}")
+                for qualifier, name in re.findall(r"(?<![\w.])(?:(\w+)\.)?([A-Za-z_]\w*)\s*\(", body)
+            ]
+            for target in targets:
                 if target in members and target != source:
                     edges.add((source, target))
     return edges
@@ -165,6 +218,10 @@ def _js_edges(sdir: Path, members: Set[str]) -> Edges:
             for base in bases:
                 base = os.path.normpath(base).replace(os.sep, "/")
                 candidates = [base] + [base + e for e in _JS_EXTENSIONS] + [f"{base}/index{e}" for e in _JS_EXTENSIONS]
+                # TypeScript ESM imports name the compiled file: "./b.js" refers to b.ts or b.tsx.
+                stem, extension = os.path.splitext(base)
+                if extension in (".js", ".mjs", ".jsx"):
+                    candidates += [stem + ".ts", stem + ".tsx"]
                 target = next((c for c in candidates if c in members), None)
                 if target:
                     if target != source:
