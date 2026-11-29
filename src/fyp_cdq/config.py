@@ -25,7 +25,7 @@ PROMPTS_DIR = PROJECT_ROOT / "prompts"
 # Canonical Agent Extraction Filename
 AGENT_EXTRACTION_FILENAME = "agent_extraction.json"
 
-# Default NED Bounds
-DEFAULT_NED_LO = 5
-DEFAULT_NED_HI = 20
-DEFAULT_NED_EPS = 0.5
+# Default NED bounds (classes per service): the 25th and 75th percentiles of service sizes
+# across the multi-service corpus systems. See benchmarks/metric_results/REPORT.md.
+DEFAULT_NED_LO = 4
+DEFAULT_NED_HI = 42
