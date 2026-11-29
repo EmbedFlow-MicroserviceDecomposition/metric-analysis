@@ -29,7 +29,7 @@ def main():
     for idx, sys_dir in enumerate(system_dirs, 1):
         sys_id = sys_dir.name
         for metric in args.metrics:
-            score_file = sys_dir / f"{metric.lower()}_score.json"
+            score_file = sys_dir / f"{metric.lower().replace('-', '_minus')}_score.json"
             if score_file.exists() and not args.force:
                 results_summary[metric]["skipped"] += 1
                 continue

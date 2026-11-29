@@ -1,9 +1,12 @@
 """Unit tests for the ICP- metric."""
 
+import json
+
 import pytest
 
 from fyp_cdq.metrics.common import Edge
-from fyp_cdq.metrics.icp_minus import calculate_icp_minus
+from fyp_cdq.metrics.icp_minus import ICPMinusMetric, calculate_icp_minus
+from fyp_cdq.models import Partition
 
 
 def _cluster(node):
@@ -29,3 +32,11 @@ def test_icp_minus_ignores_frequency():
 def test_icp_minus_ignores_unknown_services_and_needs_edges():
     with pytest.raises(ValueError):
         calculate_icp_minus(_cluster, {"a"}, [Edge("a::X", "gone::Y")])
+
+
+def test_icp_minus_dataset_resolves_simple_class_names(tmp_path):
+    dataset = tmp_path / "dataset.json"
+    dataset.write_text(json.dumps({"edges": [{"src": "X", "dst": "Y"}, {"src": "X", "dst": "Z"}]}), encoding="utf-8")
+    partition = Partition(microservices={"a": ["com.a.X", "com.a.Y"], "b": ["com.b.Z"]}, system_name="Test")
+    result = ICPMinusMetric().evaluate(partition, ms_dir=tmp_path, dataset_path=dataset)
+    assert result.score == 0.5
