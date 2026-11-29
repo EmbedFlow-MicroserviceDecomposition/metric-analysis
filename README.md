@@ -20,14 +20,19 @@ This repository:
 
 ## 📐 Non-Extreme Distribution (NED)
 
-**NED** evaluates service-size equity, penalizing partitions that fall outside the empirically accepted non-extreme size window:
-- **Fixed Bounds NED** (default $[5, 20]$ classes):
-  $$NED_{\text{fixed}} = 1 - \frac{\sum_{k=1}^K |C_k| \cdot \mathbb{I}(|C_k| < lo \lor |C_k| > hi)}{\sum_{k=1}^K |C_k|}$$
-- **Relative Bounds NED** (CHGNN variant, $\epsilon=0.5$):
-  $$NED_{\text{relative}} = \frac{\sum_{k=1}^K |C_k| \cdot \mathbb{I}(\lfloor \mu(1-\epsilon) \rfloor \le |C_k| \le \lceil \mu(1+\epsilon) \rceil)}{\sum_{k=1}^K |C_k|}$$
-  where $\mu = \frac{\text{Total Classes}}{K}$.
+**NED** is the share of services whose class count is extreme (lower is better, $0$ = none):
 
-High-quality microservice architectures adhere to bounded contexts with balanced partitions, yielding scores close to $1.0$.
+$$NED = 1 - \frac{|\{k : lo \le |C_k| \le hi\}|}{K}$$
+
+The default bounds are $lo = 4$ and $hi = 42$ classes, the 25th and 75th percentiles of service sizes across the multi-service corpus systems.
+
+## 📡 ICP- (Inter-partition Communication, unweighted)
+
+**ICP-** is the fraction of call edges that cross service boundaries, in $[0, 1]$ (lower is better):
+
+$$ICP^{-} = \frac{\sum_i \sum_{j \neq i} e_{i,j}}{\sum_i \sum_j e_{i,j}}$$
+
+$e_{i,j}$ is the number of distinct static (caller class, callee class) edges from service $i$ to service $j$. Unlike ICP, call frequency is not used.
 
 ---
 
@@ -54,7 +59,7 @@ The evaluation CLI runs in the form:
 #### Example 1: Evaluate MS010 with custom bounds
 
 ```bash
-uv run python scripts/run_eval.py MS010 ned --lo 3 --eps 0.25
+uv run python scripts/run_eval.py MS010 ned --lo 3 --hi 30
 ```
 
 #### Example 2: Evaluate MS001 (Spring PetClinic) with default bounds
@@ -98,25 +103,11 @@ git submodule add --depth 1 https://github.com/spring-projects/spring-petclinic.
 
 ## 📊 Benchmark Results
 
-| System ID | System Name | Primary Language | Services Detected | Total Classes | NED (Fixed $[5,20]$) | NED (Relative $\epsilon=0.5$) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **MS001** | [Spring PetClinic (Microservices)](https://github.com/spring-petclinic/spring-petclinic-microservices) | Java | 8 | 60 | **0.9500** | 0.4333 |
-| **MS004** | [FTGO (Food To Go)](https://github.com/microservices-patterns/ftgo-application) | Java | 8 | 83 | **0.3976** | 0.3976 |
-| **MS007** | [Red Hat CoolStore](https://github.com/jbossdemocentral/coolstore-microservice) | Java | 4 | 33 | **0.6923** | 0.5000 |
-| **MS008** | [Cargo Tracker](https://github.com/eclipse-ee4j/cargotracker) | Java | 1 | 105 | **0.0000** | 1.0000 |
-| **MS009** | [AWS UniShop](https://github.com/aws-samples/unishop-monolith-to-microservices) | Java | 2 | 62 | **0.0806** | 0.0000 |
-| **MS010** | [Amazon ECS Modernization](https://github.com/aws-samples/amazon-ecs-java-microservices) | Java | 3 | 78 | **0.0000** | 0.0000 |
-| **MS011** | [Monolith vs Microservices](https://github.com/annaojdowska/monolith-vs-microservices) | Java | 5 | 9 | **0.0000** | 1.0000 |
-| **MS015** | [Microsoft eShop](https://github.com/dotnet/eShop) | C# .NET | 5 | 200 | **0.0924** | 0.1576 |
-| **MS016** | [Pitstop Garage Management](https://github.com/EdwinVW/pitstop) | C# .NET | 15 | 215 | **0.5618** | 0.4551 |
-| **MS017** | [Google Cloud FancyStore](https://github.com/googlecodelabs/monolith-to-microservices) | Node.js | 3 | 3 | **0.0000** | 1.0000 |
-| **MS018** | [Maharjan Benchmark](https://github.com/rokinmaharjan/benchmarking-monolith-to-microservices) | Node.js | 1 | 4 | **0.0000** | 1.0000 |
-| **MS020** | [PiggyMetrics](https://github.com/sqshq/piggymetrics) | Java | 9 | 74 | **0.5946** | 0.1216 |
-| **MS021** | [TeaStore](https://github.com/DescartesResearch/TeaStore) | Java | 10 | 136 | **0.4926** | 0.4559 |
+NED, CHD, CHM, IFN, SM and ICP- for the whole corpus are in [`benchmarks/metric_results/REPORT.md`](benchmarks/metric_results/REPORT.md). Regenerate them with:
 
-Outputs and metric JSONs are persisted under `outputs/<system_id>/`:
-- `output.json`: Standardized microservice partition (`{"system": ..., "microservices": {...}}`).
-- `ned_score.json`: Quantitative scores and service-level breakdown.
+```bash
+uv run python scripts/run_corpus_eval.py
+```
 
 ---
 
@@ -147,6 +138,7 @@ fyp-cdq/
 │   ├── metrics/
 │   │   ├── base.py             # BaseMetric interface (needs_monolith flag)
 │   │   ├── ned.py              # Self-contained NED metric evaluator
+│   │   ├── icp_minus.py        # ICP- metric
 │   │   └── registry.py         # Pluggable metric registry
 │   └── pipeline.py             # Single-system single-metric evaluator
 ├── outputs/                    # Output partitions and score JSONs

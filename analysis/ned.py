@@ -18,23 +18,17 @@
 # %% [markdown]
 # # Non-Extreme Distribution (NED) Analysis across Microservice Architectures
 #
-# This notebook directly ingests evaluation results from the `outputs/` directory to analyze
+# This notebook directly ingests evaluation results from the `benchmarks/metric_results/claude_code/` directory to analyze
 # decomposition quality and size balance across open-source microservice systems.
 #
-# ### Metrics Evaluated:
-# 1. **Fixed-Bounds NED (`ned_absolute`)**:
-#    $$\text{NED}_{\text{fixed}} = 1 - \frac{\text{# non-extreme partitions}}{\text{Total Partitions}}$$
-#    where a service partition is non-extreme if $\text{lo} \le |s| \le \text{hi}$ (default: $[5, 20]$).
-#    Lower is better: $0.0 = \text{all partitions non-extreme (ideal)}$, $1.0 = \text{all partitions extreme}$.
-#
-# 2. **Relative-Bounds NED (`ned_relative`)**:
-#    $$\text{NED}_{\text{relative}} = 1 - \frac{\text{# relative-non-extreme partitions}}{\text{Total Partitions}}$$
-#    where a service is relative-non-extreme if its size falls within $[(1-\epsilon)\bar{s}, (1+\epsilon)\bar{s}]$ around the system's average service size $\bar{s}$.
-#    Lower is better: $0.0 = \text{all partitions balanced around mean}$, $1.0 = \text{all partitions extreme}$.
+# ### Metric Evaluated:
+# **NED** $= 1 - rac{	ext{# non-extreme partitions}}{	ext{total partitions}}$, where a service partition is
+# non-extreme if $	ext{lo} \le |s| \le 	ext{hi}$ classes. The bounds are read from each score file
+# (corpus bounds: the 25th and 75th percentiles of service sizes).
+# Lower is better: $0.0$ = all partitions non-extreme, $1.0$ = all partitions extreme.
 
 # %%
 import json
-import math
 import os
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -54,7 +48,7 @@ plt.rcParams["figure.dpi"] = 120
 plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(".").resolve()
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+OUTPUTS_DIR = PROJECT_ROOT / "benchmarks" / "metric_results" / "claude_code"
 MANIFEST_PATH = PROJECT_ROOT / "codebases" / "microservices" / "microservices.json"
 
 print(f"Project root: {PROJECT_ROOT}")
@@ -62,14 +56,14 @@ print(f"Outputs dir:  {OUTPUTS_DIR}")
 print(f"Manifest:     {MANIFEST_PATH}")
 
 # %% [markdown]
-# ## 1. Ingesting Evaluation Outputs from `outputs/`
+# ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `outputs/` (e.g. `outputs/MS001/`), load `ned_score.json` and
+# We scan each system directory in `benchmarks/metric_results/claude_code/` (e.g. `outputs/MS001/`), load `ned_score.json` and
 # `output.json`, and enrich the records with metadata from `microservices.json`.
 
 # %%
 def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFrame:
-    """Ingests evaluation results directly from outputs/ into a structured pandas DataFrame."""
+    """Ingests evaluation results directly from the results folder into a structured pandas DataFrame."""
     manifest = {}
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:
@@ -104,12 +98,10 @@ def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFram
         service_count = meta.get("service_count", len(sizes))
         total_classes = meta.get("total_classes", sum(size_values) if size_values else 0)
         
-        lo = bounds.get("lo", 5)
-        hi = bounds.get("hi", 20)
-        eps = bounds.get("eps", 0.5)
+        lo = bounds["lo"]
+        hi = bounds["hi"]
         
-        score_abs = score_data.get("score_absolute", score_data.get("score", np.nan))
-        score_rel = score_data.get("score_relative", np.nan)
+        score = score_data.get("score", np.nan)
         
         # Manifest metadata
         sys_info = manifest.get(sys_id, {})
@@ -128,9 +120,6 @@ def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFram
             god_count = sum(1 for s in size_values if s > hi)
             balanced_abs_count = sum(1 for s in size_values if lo <= s <= hi)
             
-            rel_lo = math.floor(avg_size * (1.0 - eps))
-            rel_hi = math.ceil(avg_size * (1.0 + eps))
-            balanced_rel_count = sum(1 for s in size_values if rel_lo <= s <= rel_hi)
         else:
             avg_size = 0.0
             min_size = 0
@@ -140,16 +129,12 @@ def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFram
             tiny_count = 0
             god_count = 0
             balanced_abs_count = 0
-            balanced_rel_count = 0
-            rel_lo = 0
-            rel_hi = 0
 
         records.append({
             "system_id": sys_id,
             "system_name": sys_name,
             "language": language,
-            "ned_absolute": round(float(score_abs), 4) if pd.notnull(score_abs) else np.nan,
-            "ned_relative": round(float(score_rel), 4) if pd.notnull(score_rel) else np.nan,
+            "ned": round(float(score), 4) if pd.notnull(score) else np.nan,
             "service_count": service_count,
             "total_classes": total_classes,
             "avg_service_size": round(avg_size, 2),
@@ -160,11 +145,8 @@ def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFram
             "tiny_services_count": tiny_count,
             "god_services_count": god_count,
             "balanced_services_abs": balanced_abs_count,
-            "balanced_services_rel": balanced_rel_count,
             "bound_lo": lo,
             "bound_hi": hi,
-            "bound_rel_lo": rel_lo,
-            "bound_rel_hi": rel_hi,
             "has_classes": total_classes > 0,
             "is_application": language not in ["Infrastructure", "Documentation"],
             "category": "Application" if language not in ["Infrastructure", "Documentation"] else language
@@ -177,7 +159,7 @@ def load_analysis_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFram
     return df
 
 df = load_analysis_dataset(OUTPUTS_DIR, MANIFEST_PATH)
-print(f"Loaded {len(df)} systems from outputs/. Systems with extracted classes: {df['has_classes'].sum()}")
+print(f"Loaded {len(df)} systems from the results folder. Systems with extracted classes: {df['has_classes'].sum()}")
 df.head(10)
 
 # %% [markdown]
@@ -194,8 +176,7 @@ df_valid["lang_group"] = df_valid["language"].apply(lambda l: l if l in major_la
 df_apps = df_valid[df_valid["is_application"]].copy()
 
 stats_cols = [
-    "ned_absolute",
-    "ned_relative",
+    "ned",
     "service_count",
     "total_classes",
     "avg_service_size",
@@ -214,10 +195,8 @@ summary_stats_apps = summary_stats_apps[["count", "mean", "std", "min", "25%", "
 
 segregation_comparison = df_valid.groupby("category").agg(
     systems_count=("system_id", "count"),
-    mean_ned_abs=("ned_absolute", "mean"),
-    median_ned_abs=("ned_absolute", "median"),
-    mean_ned_rel=("ned_relative", "mean"),
-    median_ned_rel=("ned_relative", "median"),
+    mean_ned=("ned", "mean"),
+    median_ned=("ned", "median"),
     mean_services=("service_count", "mean"),
     mean_classes=("total_classes", "mean")
 ).reset_index()
@@ -232,52 +211,21 @@ print("\n=== SEGREGATION COMPARISON: APPLICATION VS INFRASTRUCTURE ===")
 print(segregation_comparison.round(3).to_string(index=False))
 
 # %% [markdown]
-# ## 3. Distribution Comparison: Fixed vs. Relative NED
+# ## 3. NED Distribution
 #
-# Comparing the distribution of Fixed-Bounds NED (`ned_absolute`) and Relative-Bounds NED (`ned_relative`).
-# - Lower scores indicate better partition size balance (0.0 = all partitions non-extreme, 1.0 = all partitions extreme).
-# - Fixed NED penalizes systems that depart from the global [5, 20] range.
-# - Relative NED evaluates balance with respect to the system's own mean service size.
+# Lower scores indicate fewer services with an extreme number of classes.
 
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
-# Plot 1: Histogram & KDE of Fixed vs Relative
-sns.histplot(
-    df_valid["ned_absolute"],
-    kde=True,
-    color="steelblue",
-    label="Fixed NED (lo=5, hi=20)",
-    bins=15,
-    ax=axes[0],
-    stat="density"
-)
-sns.histplot(
-    df_valid["ned_relative"],
-    kde=True,
-    color="darkorange",
-    label="Relative NED (eps=0.5)",
-    bins=15,
-    ax=axes[0],
-    stat="density",
-    alpha=0.6
-)
-axes[0].set_title("Density Distribution: Fixed vs. Relative NED", fontsize=13, fontweight="bold")
+sns.histplot(df_valid["ned"], kde=True, color="steelblue", bins=15, ax=axes[0], stat="density")
+axes[0].set_title("NED Density Distribution", fontsize=13, fontweight="bold")
 axes[0].set_xlabel("NED Score [0.0 - 1.0]")
 axes[0].set_ylabel("Density")
-axes[0].legend()
 
-# Plot 2: Boxplot Comparison
-sns.boxplot(
-    data=df_valid[["ned_absolute", "ned_relative"]],
-    palette=["steelblue", "darkorange"],
-    ax=axes[1],
-    width=0.4
-)
+sns.boxplot(y=df_valid["ned"], color="steelblue", ax=axes[1], width=0.4)
 axes[1].set_title("Score Spread (Boxplot)", fontsize=13, fontweight="bold")
-axes[1].set_xticks([0, 1])
-axes[1].set_xticklabels(["Fixed NED", "Relative NED"])
-axes[1].set_ylabel("Score")
+axes[1].set_ylabel("NED Score")
 
 plt.tight_layout()
 fig_path = PROJECT_ROOT / "analysis" / "ned_distributions.png"
@@ -298,10 +246,8 @@ df_apps["lang_group"] = df_apps["language"].apply(lambda l: l if l in major_lang
 
 lang_agg = df_apps.groupby("lang_group").agg(
     systems_count=("system_id", "count"),
-    mean_ned_abs=("ned_absolute", "mean"),
-    median_ned_abs=("ned_absolute", "median"),
-    mean_ned_rel=("ned_relative", "mean"),
-    median_ned_rel=("ned_relative", "median"),
+    mean_ned=("ned", "mean"),
+    median_ned=("ned", "median"),
     mean_services=("service_count", "mean"),
     mean_classes=("total_classes", "mean"),
 ).reset_index().sort_values("systems_count", ascending=False)
@@ -310,29 +256,11 @@ print(lang_agg.round(3).to_string(index=False))
 
 # %%
 fig, ax = plt.subplots(figsize=(10, 5))
-melted_lang = pd.melt(
-    df_apps,
-    id_vars=["lang_group"],
-    value_vars=["ned_absolute", "ned_relative"],
-    var_name="Metric",
-    value_name="Score"
-)
-melted_lang["Metric"] = melted_lang["Metric"].map({"ned_absolute": "Fixed NED", "ned_relative": "Relative NED"})
-
-sns.barplot(
-    data=melted_lang,
-    x="lang_group",
-    y="Score",
-    hue="Metric",
-    palette=["steelblue", "darkorange"],
-    errorbar=None,
-    ax=ax
-)
+sns.barplot(data=lang_agg, x="lang_group", y="mean_ned", color="steelblue", ax=ax)
 ax.set_title("Mean NED Score by Application Language Ecosystem", fontsize=13, fontweight="bold")
 ax.set_xlabel("Language Ecosystem")
 ax.set_ylabel("Average Score")
 ax.set_ylim(0, 1.0)
-ax.legend(title="Metric")
 plt.tight_layout()
 
 fig_lang_path = PROJECT_ROOT / "analysis" / "ned_by_language.png"
@@ -341,13 +269,13 @@ print(f"Saved language comparison plot to: {fig_lang_path}")
 plt.show()
 
 # %%
-# Score distributions across language ecosystems: Fixed NED
+# Score distributions across language ecosystems
 fig_abs, ax_abs = plt.subplots(figsize=(10, 5))
 order_langs = sorted(df_apps["lang_group"].unique(), key=lambda l: (l == "Other", l))
 sns.boxplot(
     data=df_apps,
     x="lang_group",
-    y="ned_absolute",
+    y="ned",
     hue="lang_group",
     palette="Blues",
     legend=False,
@@ -357,7 +285,7 @@ sns.boxplot(
 sns.stripplot(
     data=df_apps,
     x="lang_group",
-    y="ned_absolute",
+    y="ned",
     color="black",
     alpha=0.6,
     jitter=0.2,
@@ -365,50 +293,15 @@ sns.stripplot(
     ax=ax_abs,
     order=order_langs
 )
-ax_abs.set_title("Fixed NED Score Distribution by Implementation Language", fontsize=13, fontweight="bold")
+ax_abs.set_title("NED Score Distribution by Implementation Language", fontsize=13, fontweight="bold")
 ax_abs.set_xlabel("Implementation Language")
-ax_abs.set_ylabel("Fixed NED Score")
+ax_abs.set_ylabel("NED Score")
 ax_abs.set_ylim(-0.05, 1.05)
 plt.tight_layout()
 
-fig_abs_path = PROJECT_ROOT / "analysis" / "ned_absolute_by_language.png"
+fig_abs_path = PROJECT_ROOT / "analysis" / "ned_scores_by_language.png"
 fig_abs.savefig(fig_abs_path, dpi=150)
-print(f"Saved Fixed NED language breakdown plot to: {fig_abs_path}")
-plt.show()
-
-# %%
-# Score distributions across language ecosystems: Relative NED
-fig_rel, ax_rel = plt.subplots(figsize=(10, 5))
-sns.boxplot(
-    data=df_apps,
-    x="lang_group",
-    y="ned_relative",
-    hue="lang_group",
-    palette="Oranges",
-    legend=False,
-    ax=ax_rel,
-    order=order_langs
-)
-sns.stripplot(
-    data=df_apps,
-    x="lang_group",
-    y="ned_relative",
-    color="black",
-    alpha=0.6,
-    jitter=0.2,
-    size=6,
-    ax=ax_rel,
-    order=order_langs
-)
-ax_rel.set_title("Relative NED Score Distribution by Implementation Language", fontsize=13, fontweight="bold")
-ax_rel.set_xlabel("Implementation Language")
-ax_rel.set_ylabel("Relative NED Score")
-ax_rel.set_ylim(-0.05, 1.05)
-plt.tight_layout()
-
-fig_rel_path = PROJECT_ROOT / "analysis" / "ned_relative_by_language.png"
-fig_rel.savefig(fig_rel_path, dpi=150)
-print(f"Saved Relative NED language breakdown plot to: {fig_rel_path}")
+print(f"Saved NED language breakdown plot to: {fig_abs_path}")
 plt.show()
 
 # %% [markdown]
@@ -418,18 +311,18 @@ plt.show()
 # excluding pure infrastructure/deployment recipes.
 
 # %%
-print("=== TOP 10 BALANCED APPLICATION MICROSERVICES (Lowest Fixed NED, 0.0 = Ideal) ===")
-top_balanced = df_apps.sort_values(by=["ned_absolute", "ned_relative"], ascending=[True, True])[
-    ["system_id", "system_name", "language", "service_count", "total_classes", "avg_service_size", "ned_absolute", "ned_relative"]
+print("=== TOP 10 BALANCED APPLICATION MICROSERVICES (Lowest NED, 0.0 = Ideal) ===")
+top_balanced = df_apps.sort_values(by="ned", ascending=True)[
+    ["system_id", "system_name", "language", "service_count", "total_classes", "avg_service_size", "ned"]
 ].head(10)
 print(top_balanced.to_string(index=False))
 
 # %%
-print("\n=== TOP 10 SKEWED / EXTREME APPLICATION MICROSERVICES (Highest Fixed NED, 1.0 = All Extreme) ===")
+print("\n=== TOP 10 SKEWED / EXTREME APPLICATION MICROSERVICES (Highest NED, 1.0 = All Extreme) ===")
 most_skewed = df_apps[df_apps["total_classes"] > 0].sort_values(
-    by=["ned_absolute", "ned_relative"], ascending=[False, False]
+    by="ned", ascending=False
 )[
-    ["system_id", "system_name", "language", "service_count", "total_classes", "avg_service_size", "tiny_services_count", "god_services_count", "ned_absolute", "ned_relative"]
+    ["system_id", "system_name", "language", "service_count", "total_classes", "avg_service_size", "tiny_services_count", "god_services_count", "ned"]
 ].head(10)
 print(most_skewed.to_string(index=False))
 
@@ -441,11 +334,11 @@ print(most_skewed.to_string(index=False))
 # %%
 fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
-# Plot 1: Total Classes vs Fixed NED
+# Plot 1: Total Classes vs NED
 sns.scatterplot(
     data=df_apps,
     x="total_classes",
-    y="ned_absolute",
+    y="ned",
     hue="lang_group",
     size="service_count",
     sizes=(30, 200),
@@ -453,25 +346,25 @@ sns.scatterplot(
     ax=axes[0]
 )
 axes[0].set_xscale("log")
-axes[0].set_title("Total Classes vs. Fixed NED (Application Systems, Log Scale)", fontsize=13, fontweight="bold")
+axes[0].set_title("Total Classes vs. NED (Application Systems, Log Scale)", fontsize=13, fontweight="bold")
 axes[0].set_xlabel("Total Classes (log scale)")
-axes[0].set_ylabel("Fixed NED Score")
+axes[0].set_ylabel("NED Score")
 axes[0].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
-# Plot 2: Service Count vs Fixed NED
+# Plot 2: Service Count vs NED
 sns.scatterplot(
     data=df_apps,
     x="service_count",
-    y="ned_absolute",
+    y="ned",
     hue="lang_group",
     size="total_classes",
     sizes=(30, 200),
     alpha=0.7,
     ax=axes[1]
 )
-axes[1].set_title("Service Count vs. Fixed NED (Application Systems)", fontsize=13, fontweight="bold")
+axes[1].set_title("Service Count vs. NED (Application Systems)", fontsize=13, fontweight="bold")
 axes[1].set_xlabel("Service Count")
-axes[1].set_ylabel("Fixed NED Score")
+axes[1].set_ylabel("NED Score")
 axes[1].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
 
 plt.tight_layout()
@@ -485,7 +378,7 @@ plt.show()
 # Numerical rank correlation between system scale and balance across application microservices.
 
 # %%
-corr_df = df_apps[["total_classes", "service_count", "avg_service_size", "size_cv", "ned_absolute", "ned_relative"]].corr(method="spearman")
+corr_df = df_apps[["total_classes", "service_count", "avg_service_size", "size_cv", "ned"]].corr(method="spearman")
 print("Spearman Rank Correlation Matrix (Application Systems):")
 corr_df.round(3)
 
@@ -519,12 +412,9 @@ with PdfPages(pdf_report_path) as pdf:
     summary_text = (
         "Key Insights:\n"
         f"• Evaluated {len(df_apps)} application microservice systems ({len(df_valid)} total including infrastructure/orchestration).\n"
-        f"• Application Systems - Fixed NED: Mean = {df_apps['ned_absolute'].mean():.4f}, Median = {df_apps['ned_absolute'].median():.4f}.\n"
-        f"• Application Systems - Relative NED: Mean = {df_apps['ned_relative'].mean():.4f}, Median = {df_apps['ned_relative'].median():.4f}.\n"
+        f"• Application Systems - NED: Mean = {df_apps['ned'].mean():.4f}, Median = {df_apps['ned'].median():.4f}.\n"
         "• Segregated pure infrastructure/deployment recipes (which have 0-1 services/classes) to avoid metric skew.\n"
-        "• Fixed NED penalizes systems with partitions diverging from the global [5, 20] range (lower is better, 0.0 = ideal).\n"
-        "• Relative NED adapts to system scale, assessing partition size uniformity relative to mean service size."
-    )
+        "• NED penalizes systems with partitions diverging from the corpus size range (lower is better, 0.0 = ideal).\n"    )
     ax_cover.text(0.1, 0.16, summary_text, fontsize=9.5, verticalalignment="top", fontfamily="monospace")
     pdf.savefig(fig_cover, dpi=150)
     plt.close(fig_cover)
@@ -551,27 +441,16 @@ with PdfPages(pdf_report_path) as pdf:
         pdf.savefig(fig_lang, dpi=150)
         plt.close(fig_lang)
 
-    # Page 4: Fixed NED Language Distribution Figure
-    fig_abs_p = PROJECT_ROOT / "analysis" / "ned_absolute_by_language.png"
+    # Page 4: NED Language Distribution Figure
+    fig_abs_p = PROJECT_ROOT / "analysis" / "ned_scores_by_language.png"
     if fig_abs_p.exists():
         fig_abs_img = plt.figure(figsize=(11, 6))
         img_abs = plt.imread(fig_abs_p)
         plt.imshow(img_abs)
         plt.axis("off")
-        plt.title("Fixed NED Distribution Grouped by Language", fontsize=14, fontweight="bold")
+        plt.title("NED Distribution Grouped by Language", fontsize=14, fontweight="bold")
         pdf.savefig(fig_abs_img, dpi=150)
         plt.close(fig_abs_img)
-
-    # Page 5: Relative NED Language Distribution Figure
-    fig_rel_p = PROJECT_ROOT / "analysis" / "ned_relative_by_language.png"
-    if fig_rel_p.exists():
-        fig_rel_img = plt.figure(figsize=(11, 6))
-        img_rel = plt.imread(fig_rel_p)
-        plt.imshow(img_rel)
-        plt.axis("off")
-        plt.title("Relative NED Distribution Grouped by Language", fontsize=14, fontweight="bold")
-        pdf.savefig(fig_rel_img, dpi=150)
-        plt.close(fig_rel_img)
 
     # Page 6: Scale Correlations Figure
     if fig_scale_path.exists():
