@@ -22,8 +22,8 @@
 # decomposition quality and size balance across open-source microservice systems.
 #
 # ### Metric Evaluated:
-# **NED** $= 1 - rac{	ext{# non-extreme partitions}}{	ext{total partitions}}$, where a service partition is
-# non-extreme if $	ext{lo} \le |s| \le 	ext{hi}$ classes. The bounds are read from each score file
+# **NED** $= 1 - \frac{\text{non-extreme partitions}}{\text{total partitions}}$, where a service partition is
+# non-extreme if $\text{lo} \le |s| \le \text{hi}$ classes. The bounds are read from each score file
 # (corpus bounds: the 25th and 75th percentiles of service sizes).
 # Lower is better: $0.0$ = all partitions non-extreme, $1.0$ = all partitions extreme.
 
@@ -58,7 +58,7 @@ print(f"Manifest:     {MANIFEST_PATH}")
 # %% [markdown]
 # ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `benchmarks/metric_results/claude_code/` (e.g. `outputs/MS001/`), load `ned_score.json` and
+# We scan each system directory in `benchmarks/metric_results/claude_code/` (e.g. `MS001/`), load `ned_score.json` and
 # `output.json`, and enrich the records with metadata from `microservices.json`.
 
 # %%

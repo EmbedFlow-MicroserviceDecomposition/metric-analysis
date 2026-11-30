@@ -28,6 +28,36 @@ from fyp_cdq.extractors.intra_refs import reference_edges
             ["UserRepo", "User"],
             [("UserRepo", "User")],
         ),
+        (
+            {"src/a.ts": "import { B } from './b.js';\nimport { C } from './c.mjs';\n", "src/b.ts": "", "src/c.tsx": ""},
+            ["src/a.ts", "src/b.ts", "src/c.tsx"],
+            [("src/a.ts", "src/b.ts"), ("src/a.ts", "src/c.tsx")],
+        ),
+        (
+            {
+                "server.go": "package s\ntype Server struct {}\nfunc Run() { _ = NewStore() }\n",
+                "store.go": "package s\ntype Store struct {}\nfunc NewStore() int { return 1 }\n",
+            },
+            ["s.Server", "s.Store"],
+            [("s.Server", "s.Store")],
+        ),
+        (
+            {
+                "api.py": "from store import make\nclass Api:\n    pass\ndef run():\n    return make()\n",
+                "store.py": "class Store:\n    pass\ndef make():\n    return 1\n",
+            },
+            ["api.Api", "store.Store"],
+            [("api.Api", "store.Store")],
+        ),
+        (
+            {
+                "server.go": "package s\ntype Server struct {}\ntype Getter interface {\n Get() int\n}\n"
+                             "func (s *Server) Get() int { return 1 }\n",
+                "store.go": "package s\ntype Store struct {}\nfunc Get() int { return 1 }\n",
+            },
+            ["s.Server", "s.Getter", "s.Store"],
+            [],
+        ),
     ],
 )
 def test_reference_edges(tmp_path, files, members, expected):
