@@ -8,7 +8,9 @@ All files pass schema, manifest-key, id, destination and evidence-line checks. T
 
 For each system with services in the manifest, use the `v4.2` file if it exists, otherwise the `v4.0` file. Ignore `v4.0` files for systems that now have no services.
 
-**102 systems** (53 from v4.2, 49 from v4.0): 17,877 interfaces, 4,201 calls.
+**101 systems** (52 from v4.2, 49 from v4.0): 17,525 interfaces, 4,201 calls.
+
+MS076 was later removed from the corpus (no Perl class detection, so no results). Its rows below record past runs.
 
 ## Systems added later
 

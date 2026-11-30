@@ -1,6 +1,6 @@
 # Metrics from the `claude-code` corpus extractions
 
-NED, CHD, CHM, IFN, SM and ICP- for **101 of the 102 systems** that have services in the manifest. These are **provisional**: read [Limitations](#limitations) before comparing systems.
+NED, CHD, CHM, IFN, SM and ICP- for all **101 systems** that have services in the manifest. These are **provisional**: read [Limitations](#limitations) before comparing systems.
 
 ## How to reproduce
 
@@ -11,12 +11,12 @@ uv run python scripts/run_corpus_eval.py
 
 On Windows, set `git config core.longpaths true` first. The DeathStarBench submodules (MS042–MS046) contain files under `daprApps_v1/test/socialnet/tmp/` whose names Windows cannot create, so check them out without that folder. MS083 needs its nested submodules.
 
-- Input: the `v4.2` extraction where it exists (53 systems), otherwise `v4.0` (`benchmarks/corpus_runs/claude_code/`).
+- Input: the `v4.2` extraction where it exists (52 systems), otherwise `v4.0` (`benchmarks/corpus_runs/claude_code/`).
 - Output: `claude_code/summary.csv`, `claude_code/ned_bounds.json` and, per system, `output.json` (service-to-class partition) and the `*_score.json` files.
 - Service source code is read from the pinned submodules. NED uses only the code; CHD, CHM and IFN use the extraction; SM and ICP- use both (references inside a service from code, calls between services from the extraction).
 - Two consecutive runs produced identical results.
 
-**Not computed:** MS076 (`bmo`, Perl). No classes were detected, so it has no partition.
+**Removed:** MS076 (`bmo`, Perl) is no longer part of the corpus. Perl classes are not detected, so it had no results.
 
 ## Summary
 
@@ -241,7 +241,6 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS073 | tasking-manager | 2 | 1 | 198 | 0 | 1.000 | 0.526 | 0.782 | 0.000 | 0.007 | 0.000 |
 | MS074 | hyrax | 1 | 0 | 147 | 0 | 1.000 | 0.060 | 0.338 | 0.000 | 0.003 | 0.000 |
 | MS075 | blockscout | 3 | 0 | 475 | 31 | 1.000 | 0.526 | 0.600 | 3.000 | -0.000 | 0.871 |
-| MS076 | bmo | - | 0 | 352 | 0 | - | - | - | - | - | - |
 | MS077 | Mayan-EDMS | 1 | 0 | 1105 | 0 | 1.000 | 0.239 | 0.390 | 0.000 | 0.001 | 0.000 |
 | MS078 | clean-architecture-manga | 3 | 2 | 8 | 0 | 0.333 | 0.758 | 0.714 | 0.000 | 0.036 | 0.000 |
 | MS079 | eShopModernizing | 7 | 4 | 30 | 0 | 0.143 | 0.667 | 0.645 | 0.000 | 0.032 | 0.000 |
