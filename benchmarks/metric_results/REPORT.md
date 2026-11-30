@@ -145,6 +145,18 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 
 ## All results
 
+For manual selection, use [ms_results_review.csv](ms_results_review.csv). It contains all 90 systems and all columns from `claude_code/summary.csv`, preserving the CSV's precision and blank missing values. Set `include_in_correlation` to `yes` (all six metrics usable), `no` (exclude the whole row), or `partial` (only some metrics usable); blank means not yet reviewed. For `partial` rows, `review_notes` explicitly lists which metrics to include and exclude, with the reason. Usable does not mean a good metric score. For the common six-metric weight calculation, select only rows explicitly marked `yes`; use `partial` rows only in supplementary analyses involving their approved metrics. This is a manual review snapshot; rerunning the evaluation does not update it or overwrite your decisions.
+
+Selection rules: mark a system `no` if it has only one scored partition or no computed metrics (16 systems). Otherwise, mark it `partial` if ICP- is undefined, or CHD and CHM both default to 1.0 because every listed service has fewer than two interfaces (6 systems). Whole-row exclusions take precedence over partial eligibility. Other limitations described above are accepted shortcomings, not automatic exclusion criteria. The remaining 68 systems remain available for manual review.
+
+To review in the terminal with [VisiData](https://www.visidata.org/):
+
+```bash
+uvx --from visidata vd benchmarks/metric_results/ms_results_review.csv
+```
+
+Use arrow keys to navigate, `e` to edit a cell, and `Enter` to accept. While editing, `Shift+Down` accepts the value and starts editing the next row. Press `Ctrl+S` to save, confirm the CSV filename and any overwrite prompt, then `q` to quit. The decision and notes columns follow the system ID and name for quick review.
+
 `Thin` is the number of services with fewer than two interfaces (see limitation 1).
 
 | System | Name | Services | Thin | Interfaces | Calls | NED | CHD | CHM | IFN | SM | ICP- |
