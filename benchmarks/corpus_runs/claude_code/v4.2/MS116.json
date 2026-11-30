@@ -1,0 +1,1604 @@
+{
+  "system_id": "MS116",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "mall-oms": {
+      "exposed_interfaces": [
+        {
+          "id": "OmsOrderController.getOrderPage",
+          "class_name": "OmsOrderController",
+          "method_name": "getOrderPage",
+          "param_types": [
+            "OrderPageQuery"
+          ],
+          "return_type": "List<OmsOrderPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/orders"
+        },
+        {
+          "id": "OmsOrderController.getOrderDetail",
+          "class_name": "OmsOrderController",
+          "method_name": "getOrderDetail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "OrderDTO",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/orders/{orderId}"
+        },
+        {
+          "id": "CartController.getCart",
+          "class_name": "CartController",
+          "method_name": "getCart",
+          "param_types": [],
+          "return_type": "List<CartItemDto>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/carts"
+        },
+        {
+          "id": "CartController.deleteCart",
+          "class_name": "CartController",
+          "method_name": "deleteCart",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /app-api/v1/carts"
+        },
+        {
+          "id": "CartController.addCartItem",
+          "class_name": "CartController",
+          "method_name": "addCartItem",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/carts"
+        },
+        {
+          "id": "CartController.updateCartItem",
+          "class_name": "CartController",
+          "method_name": "updateCartItem",
+          "param_types": [
+            "Long",
+            "CartItemDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/carts/skuId/{skuId}"
+        },
+        {
+          "id": "CartController.removeCartItem",
+          "class_name": "CartController",
+          "method_name": "removeCartItem",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /app-api/v1/carts/skuId/{skuId}"
+        },
+        {
+          "id": "CartController.check",
+          "class_name": "CartController",
+          "method_name": "check",
+          "param_types": [
+            "boolean"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /app-api/v1/carts/_check"
+        },
+        {
+          "id": "OrderController.getOrderPage",
+          "class_name": "OrderController",
+          "method_name": "getOrderPage",
+          "param_types": [
+            "OrderPageQuery"
+          ],
+          "return_type": "List<OrderPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/orders"
+        },
+        {
+          "id": "OrderController.confirmOrder",
+          "class_name": "OrderController",
+          "method_name": "confirmOrder",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "OrderConfirmVO",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/orders/confirm"
+        },
+        {
+          "id": "OrderController.submitOrder",
+          "class_name": "OrderController",
+          "method_name": "submitOrder",
+          "param_types": [
+            "OrderSubmitForm"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/orders/submit"
+        },
+        {
+          "id": "OrderController.payOrder",
+          "class_name": "OrderController",
+          "method_name": "payOrder",
+          "param_types": [
+            "OrderPaymentForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/orders/payment"
+        },
+        {
+          "id": "OrderController.deleteOrder",
+          "class_name": "OrderController",
+          "method_name": "deleteOrder",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /app-api/v1/orders/{orderId}"
+        },
+        {
+          "id": "WxPayCallbackController.wxPayOrderNotify",
+          "class_name": "WxPayCallbackController",
+          "method_name": "wxPayOrderNotify",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "WxPayResponseVO",
+          "protocol": "REST",
+          "endpoint": "POST /callback-api/v1/wx-pay/notify-order-v3"
+        },
+        {
+          "id": "WxPayCallbackController.wxPayRefundNotify",
+          "class_name": "WxPayCallbackController",
+          "method_name": "wxPayRefundNotify",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "WxPayResponseVO",
+          "protocol": "REST",
+          "endpoint": "POST /callback-api/v1/wx-pay/notify-refund-v3"
+        },
+        {
+          "id": "OrderCloseListener.closeOrder",
+          "class_name": "OrderCloseListener",
+          "method_name": "closeOrder",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "order.close.queue"
+        }
+      ]
+    },
+    "mall-pms": {
+      "exposed_interfaces": [
+        {
+          "id": "PmsAttributeController.getAttributeList",
+          "class_name": "PmsAttributeController",
+          "method_name": "getAttributeList",
+          "param_types": [
+            "Long",
+            "Integer"
+          ],
+          "return_type": "List<PmsCategoryAttribute>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/attributes"
+        },
+        {
+          "id": "PmsAttributeController.saveBatch",
+          "class_name": "PmsAttributeController",
+          "method_name": "saveBatch",
+          "param_types": [
+            "PmsCategoryAttributeForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/attributes/batch"
+        },
+        {
+          "id": "PmsBrandController.getBrandPage",
+          "class_name": "PmsBrandController",
+          "method_name": "getBrandPage",
+          "param_types": [
+            "BrandPageQuery"
+          ],
+          "return_type": "List<PmsBrand>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/brands/page"
+        },
+        {
+          "id": "PmsBrandController.getBrandList",
+          "class_name": "PmsBrandController",
+          "method_name": "getBrandList",
+          "param_types": [],
+          "return_type": "List<PmsBrand>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/brands"
+        },
+        {
+          "id": "PmsBrandController.getBrandListById",
+          "class_name": "PmsBrandController",
+          "method_name": "getBrandList",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "PmsBrand",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/brands/{id}"
+        },
+        {
+          "id": "PmsBrandController.addBrand",
+          "class_name": "PmsBrandController",
+          "method_name": "addBrand",
+          "param_types": [
+            "PmsBrand"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/brands"
+        },
+        {
+          "id": "PmsBrandController.updateBrand",
+          "class_name": "PmsBrandController",
+          "method_name": "updateBrand",
+          "param_types": [
+            "Long",
+            "PmsBrand"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/brands/{id}"
+        },
+        {
+          "id": "PmsBrandController.deleteBrands",
+          "class_name": "PmsBrandController",
+          "method_name": "deleteBrands",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/brands/{ids}"
+        },
+        {
+          "id": "PmsCategoryController.getCategoryList",
+          "class_name": "PmsCategoryController",
+          "method_name": "getCategoryList",
+          "param_types": [],
+          "return_type": "List<CategoryVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/categories"
+        },
+        {
+          "id": "PmsCategoryController.getCategoryOptions",
+          "class_name": "PmsCategoryController",
+          "method_name": "getCategoryOptions",
+          "param_types": [],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/categories/options"
+        },
+        {
+          "id": "PmsCategoryController.detail",
+          "class_name": "PmsCategoryController",
+          "method_name": "detail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "PmsCategory",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/categories/{id}"
+        },
+        {
+          "id": "PmsCategoryController.addCategory",
+          "class_name": "PmsCategoryController",
+          "method_name": "addCategory",
+          "param_types": [
+            "PmsCategory"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/categories"
+        },
+        {
+          "id": "PmsCategoryController.update",
+          "class_name": "PmsCategoryController",
+          "method_name": "update",
+          "param_types": [
+            "Long",
+            "PmsCategory"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/categories/{id}"
+        },
+        {
+          "id": "PmsCategoryController.delete",
+          "class_name": "PmsCategoryController",
+          "method_name": "delete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/categories/{ids}"
+        },
+        {
+          "id": "PmsCategoryController.patch",
+          "class_name": "PmsCategoryController",
+          "method_name": "patch",
+          "param_types": [
+            "Long",
+            "PmsCategory"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/v1/categories/{id}"
+        },
+        {
+          "id": "PmsSkuController.getSkuDetail",
+          "class_name": "PmsSkuController",
+          "method_name": "getSkuDetail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "PmsSku",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/sku/{skuId}"
+        },
+        {
+          "id": "PmsSkuController.updateSku",
+          "class_name": "PmsSkuController",
+          "method_name": "updateSku",
+          "param_types": [
+            "Long",
+            "PmsSku"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/sku/{skuId}"
+        },
+        {
+          "id": "PmsSpuController.listPagedSpu",
+          "class_name": "PmsSpuController",
+          "method_name": "listPagedSpu",
+          "param_types": [
+            "SpuPageQuery"
+          ],
+          "return_type": "List<PmsSpuPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/spu/page"
+        },
+        {
+          "id": "PmsSpuController.detail",
+          "class_name": "PmsSpuController",
+          "method_name": "detail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "PmsSpuDetailVO",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/spu/{id}/detail"
+        },
+        {
+          "id": "PmsSpuController.addSpu",
+          "class_name": "PmsSpuController",
+          "method_name": "addSpu",
+          "param_types": [
+            "PmsSpuForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/spu"
+        },
+        {
+          "id": "PmsSpuController.updateSpuById",
+          "class_name": "PmsSpuController",
+          "method_name": "updateSpuById",
+          "param_types": [
+            "Long",
+            "PmsSpuForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/spu/{id}"
+        },
+        {
+          "id": "PmsSpuController.delete",
+          "class_name": "PmsSpuController",
+          "method_name": "delete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/spu/{ids}"
+        },
+        {
+          "id": "CategoryController.list",
+          "class_name": "CategoryController",
+          "method_name": "list",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<CategoryVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/categories"
+        },
+        {
+          "id": "SkuController.getSkuInfo",
+          "class_name": "SkuController",
+          "method_name": "getSkuInfo",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "SkuInfoDTO",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/skus/{skuId}"
+        },
+        {
+          "id": "SkuController.getSkuInfoList",
+          "class_name": "SkuController",
+          "method_name": "getSkuInfoList",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<SkuInfoDTO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/skus"
+        },
+        {
+          "id": "SkuController.lockStock",
+          "class_name": "SkuController",
+          "method_name": "lockStock",
+          "param_types": [
+            "String",
+            "List<LockSkuDTO>"
+          ],
+          "return_type": "boolean",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/skus/lock"
+        },
+        {
+          "id": "SkuController.unlockStock",
+          "class_name": "SkuController",
+          "method_name": "unlockStock",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/skus/unlock"
+        },
+        {
+          "id": "SkuController.deductStock",
+          "class_name": "SkuController",
+          "method_name": "deductStock",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/skus/deduct"
+        },
+        {
+          "id": "SpuController.listPagedSpuForApp",
+          "class_name": "SpuController",
+          "method_name": "listPagedSpuForApp",
+          "param_types": [
+            "SpuPageQuery"
+          ],
+          "return_type": "List<SpuPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/spu/pages"
+        },
+        {
+          "id": "SpuController.getSpuDetail",
+          "class_name": "SpuController",
+          "method_name": "getSpuDetail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "SpuDetailVO",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/spu/{spuId}"
+        },
+        {
+          "id": "SpuController.listSeckillingSpu",
+          "class_name": "SpuController",
+          "method_name": "listSeckillingSpu",
+          "param_types": [],
+          "return_type": "List<SeckillingSpuVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/spu/seckilling"
+        },
+        {
+          "id": "StockReleaseListener.handleStockRelease",
+          "class_name": "StockReleaseListener",
+          "method_name": "handleStockRelease",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "stock.release.queue"
+        }
+      ]
+    },
+    "mall-sms": {
+      "exposed_interfaces": [
+        {
+          "id": "SmsAdvertController.getAdvertPage",
+          "class_name": "SmsAdvertController",
+          "method_name": "getAdvertPage",
+          "param_types": [
+            "AdvertPageQuery"
+          ],
+          "return_type": "List<SmsAdvert>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/adverts/page"
+        },
+        {
+          "id": "SmsAdvertController.getAdvertDetail",
+          "class_name": "SmsAdvertController",
+          "method_name": "getAdvertDetail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "SmsAdvert",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/adverts/{id}"
+        },
+        {
+          "id": "SmsAdvertController.addAvert",
+          "class_name": "SmsAdvertController",
+          "method_name": "addAvert",
+          "param_types": [
+            "SmsAdvert"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/adverts"
+        },
+        {
+          "id": "SmsAdvertController.updateAdvert",
+          "class_name": "SmsAdvertController",
+          "method_name": "updateAdvert",
+          "param_types": [
+            "Long",
+            "SmsAdvert"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/adverts/{id}"
+        },
+        {
+          "id": "SmsAdvertController.deleteAdverts",
+          "class_name": "SmsAdvertController",
+          "method_name": "deleteAdverts",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/adverts/{ids}"
+        },
+        {
+          "id": "SmsCouponController.getCouponPage",
+          "class_name": "SmsCouponController",
+          "method_name": "getCouponPage",
+          "param_types": [
+            "CouponPageQuery"
+          ],
+          "return_type": "List<CouponPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/coupons/page"
+        },
+        {
+          "id": "SmsCouponController.getCouponFormData",
+          "class_name": "SmsCouponController",
+          "method_name": "getCouponFormData",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "CouponForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/coupons/{couponId}/form_data"
+        },
+        {
+          "id": "SmsCouponController.saveCoupon",
+          "class_name": "SmsCouponController",
+          "method_name": "saveCoupon",
+          "param_types": [
+            "CouponForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/coupons"
+        },
+        {
+          "id": "SmsCouponController.updateCoupon",
+          "class_name": "SmsCouponController",
+          "method_name": "updateCoupon",
+          "param_types": [
+            "Long",
+            "CouponForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/coupons/{couponId}"
+        },
+        {
+          "id": "SmsCouponController.deleteCoupons",
+          "class_name": "SmsCouponController",
+          "method_name": "deleteCoupons",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/coupons/{ids}"
+        },
+        {
+          "id": "AdvertController.getBannerList",
+          "class_name": "AdvertController",
+          "method_name": "getBannerList",
+          "param_types": [],
+          "return_type": "List<BannerVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/adverts/banners"
+        }
+      ]
+    },
+    "mall-ums": {
+      "exposed_interfaces": [
+        {
+          "id": "UmsMemberController.getMemberPage",
+          "class_name": "UmsMemberController",
+          "method_name": "getMemberPage",
+          "param_types": [
+            "Long",
+            "Long",
+            "String"
+          ],
+          "return_type": "List<UmsMember>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/members"
+        },
+        {
+          "id": "UmsMemberController.update",
+          "class_name": "UmsMemberController",
+          "method_name": "update",
+          "param_types": [
+            "Long",
+            "UmsMember"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/members/{memberId}"
+        },
+        {
+          "id": "UmsMemberController.updateMemberStatus",
+          "class_name": "UmsMemberController",
+          "method_name": "updateMemberStatus",
+          "param_types": [
+            "Long",
+            "UmsMember"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/v1/members/{memberId}/status"
+        },
+        {
+          "id": "UmsMemberController.delete",
+          "class_name": "UmsMemberController",
+          "method_name": "delete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/members/{ids}"
+        },
+        {
+          "id": "AddressController.listCurrentMemberAddresses",
+          "class_name": "AddressController",
+          "method_name": "listCurrentMemberAddresses",
+          "param_types": [],
+          "return_type": "List<MemberAddressDTO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/addresses"
+        },
+        {
+          "id": "AddressController.getAddressDetail",
+          "class_name": "AddressController",
+          "method_name": "getAddressDetail",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "UmsAddress",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/addresses/{addressId}"
+        },
+        {
+          "id": "AddressController.addAddress",
+          "class_name": "AddressController",
+          "method_name": "addAddress",
+          "param_types": [
+            "AddressForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/addresses"
+        },
+        {
+          "id": "AddressController.updateAddress",
+          "class_name": "AddressController",
+          "method_name": "updateAddress",
+          "param_types": [
+            "Long",
+            "AddressForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/addresses/{addressId}"
+        },
+        {
+          "id": "AddressController.deleteAddress",
+          "class_name": "AddressController",
+          "method_name": "deleteAddress",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /app-api/v1/addresses/{ids}"
+        },
+        {
+          "id": "MemberController.getMemberById",
+          "class_name": "MemberController",
+          "method_name": "getMemberById",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/{memberId}/openid"
+        },
+        {
+          "id": "MemberController.addMember",
+          "class_name": "MemberController",
+          "method_name": "addMember",
+          "param_types": [
+            "MemberRegisterDto"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/members"
+        },
+        {
+          "id": "MemberController.getCurrMemberInfo",
+          "class_name": "MemberController",
+          "method_name": "getCurrMemberInfo",
+          "param_types": [],
+          "return_type": "MemberVO",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/me"
+        },
+        {
+          "id": "MemberController.deductBalance",
+          "class_name": "MemberController",
+          "method_name": "deductBalance",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /app-api/v1/members/{memberId}/balances/_deduct"
+        },
+        {
+          "id": "MemberController.addProductViewHistory",
+          "class_name": "MemberController",
+          "method_name": "addProductViewHistory",
+          "param_types": [
+            "ProductHistoryVO"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /app-api/v1/members/view/history"
+        },
+        {
+          "id": "MemberController.getProductViewHistory",
+          "class_name": "MemberController",
+          "method_name": "getProductViewHistory",
+          "param_types": [],
+          "return_type": "List<ProductHistoryVO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/view/history"
+        },
+        {
+          "id": "MemberController.getMemberByOpenid",
+          "class_name": "MemberController",
+          "method_name": "getMemberByOpenid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "MemberAuthDTO",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/openid/{openid}"
+        },
+        {
+          "id": "MemberController.getMemberByMobile",
+          "class_name": "MemberController",
+          "method_name": "getMemberByMobile",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "MemberAuthDTO",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/mobile/{mobile}"
+        },
+        {
+          "id": "MemberController.listMemberAddress",
+          "class_name": "MemberController",
+          "method_name": "listMemberAddress",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<MemberAddressDTO>",
+          "protocol": "REST",
+          "endpoint": "GET /app-api/v1/members/{memberId}/addresses"
+        }
+      ]
+    },
+    "youlai-system": {
+      "exposed_interfaces": [
+        {
+          "id": "FileController.uploadFile",
+          "class_name": "FileController",
+          "method_name": "uploadFile",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "FileInfoVO",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/files"
+        },
+        {
+          "id": "FileController.deleteFile",
+          "class_name": "FileController",
+          "method_name": "deleteFile",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/files"
+        },
+        {
+          "id": "SysDeptController.listDepartments",
+          "class_name": "SysDeptController",
+          "method_name": "listDepartments",
+          "param_types": [
+            "DeptQuery"
+          ],
+          "return_type": "List<DeptVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dept"
+        },
+        {
+          "id": "SysDeptController.listDeptOptions",
+          "class_name": "SysDeptController",
+          "method_name": "listDeptOptions",
+          "param_types": [],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dept/options"
+        },
+        {
+          "id": "SysDeptController.getDeptForm",
+          "class_name": "SysDeptController",
+          "method_name": "getDeptForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "DeptForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dept/{deptId}/form"
+        },
+        {
+          "id": "SysDeptController.saveDept",
+          "class_name": "SysDeptController",
+          "method_name": "saveDept",
+          "param_types": [
+            "DeptForm"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/dept"
+        },
+        {
+          "id": "SysDeptController.updateDept",
+          "class_name": "SysDeptController",
+          "method_name": "updateDept",
+          "param_types": [
+            "Long",
+            "DeptForm"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/dept/{deptId}"
+        },
+        {
+          "id": "SysDeptController.deleteDepartments",
+          "class_name": "SysDeptController",
+          "method_name": "deleteDepartments",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/dept/{ids}"
+        },
+        {
+          "id": "SysDictController.getDictPage",
+          "class_name": "SysDictController",
+          "method_name": "getDictPage",
+          "param_types": [
+            "DictPageQuery"
+          ],
+          "return_type": "List<DictPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/page"
+        },
+        {
+          "id": "SysDictController.getDictForm",
+          "class_name": "SysDictController",
+          "method_name": "getDictForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "DictForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/{id}/form"
+        },
+        {
+          "id": "SysDictController.saveDict",
+          "class_name": "SysDictController",
+          "method_name": "saveDict",
+          "param_types": [
+            "DictForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/dict"
+        },
+        {
+          "id": "SysDictController.updateDict",
+          "class_name": "SysDictController",
+          "method_name": "updateDict",
+          "param_types": [
+            "Long",
+            "DictForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/dict/{id}"
+        },
+        {
+          "id": "SysDictController.deleteDict",
+          "class_name": "SysDictController",
+          "method_name": "deleteDict",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/dict/{ids}"
+        },
+        {
+          "id": "SysDictController.listDictOptions",
+          "class_name": "SysDictController",
+          "method_name": "listDictOptions",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/options"
+        },
+        {
+          "id": "SysDictController.getDictTypePage",
+          "class_name": "SysDictController",
+          "method_name": "getDictTypePage",
+          "param_types": [
+            "DictTypePageQuery"
+          ],
+          "return_type": "List<DictTypePageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/types/page"
+        },
+        {
+          "id": "SysDictController.getDictTypeForm",
+          "class_name": "SysDictController",
+          "method_name": "getDictTypeForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "DictTypeForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/types/{id}/form"
+        },
+        {
+          "id": "SysDictController.saveDictType",
+          "class_name": "SysDictController",
+          "method_name": "saveDictType",
+          "param_types": [
+            "DictTypeForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/dict/types"
+        },
+        {
+          "id": "SysDictController.updateDictType",
+          "class_name": "SysDictController",
+          "method_name": "updateDictType",
+          "param_types": [
+            "Long",
+            "DictTypeForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/dict/types/{id}"
+        },
+        {
+          "id": "SysDictController.deleteDictTypes",
+          "class_name": "SysDictController",
+          "method_name": "deleteDictTypes",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/dict/types/{ids}"
+        },
+        {
+          "id": "SysDictController.listDictTypeItems",
+          "class_name": "SysDictController",
+          "method_name": "listDictTypeItems",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/dict/types/{typeCode}/items"
+        },
+        {
+          "id": "SysMenuController.listMenus",
+          "class_name": "SysMenuController",
+          "method_name": "listMenus",
+          "param_types": [
+            "MenuQuery"
+          ],
+          "return_type": "List<MenuVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/menus"
+        },
+        {
+          "id": "SysMenuController.listMenuOptions",
+          "class_name": "SysMenuController",
+          "method_name": "listMenuOptions",
+          "param_types": [],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/menus/options"
+        },
+        {
+          "id": "SysMenuController.listRoutes",
+          "class_name": "SysMenuController",
+          "method_name": "listRoutes",
+          "param_types": [],
+          "return_type": "List<RouteVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/menus/routes"
+        },
+        {
+          "id": "SysMenuController.getMenuForm",
+          "class_name": "SysMenuController",
+          "method_name": "getMenuForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "MenuForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/menus/{id}/form"
+        },
+        {
+          "id": "SysMenuController.addMenu",
+          "class_name": "SysMenuController",
+          "method_name": "addMenu",
+          "param_types": [
+            "MenuForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/menus"
+        },
+        {
+          "id": "SysMenuController.updateMenu",
+          "class_name": "SysMenuController",
+          "method_name": "updateMenu",
+          "param_types": [
+            "MenuForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/menus/{id}"
+        },
+        {
+          "id": "SysMenuController.deleteMenu",
+          "class_name": "SysMenuController",
+          "method_name": "deleteMenu",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/menus/{id}"
+        },
+        {
+          "id": "SysMenuController.updateMenuVisible",
+          "class_name": "SysMenuController",
+          "method_name": "updateMenuVisible",
+          "param_types": [
+            "Long",
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/v1/menus/{menuId}"
+        },
+        {
+          "id": "SysRoleController.getRolePage",
+          "class_name": "SysRoleController",
+          "method_name": "getRolePage",
+          "param_types": [
+            "RolePageQuery"
+          ],
+          "return_type": "List<RolePageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/roles/page"
+        },
+        {
+          "id": "SysRoleController.listRoleOptions",
+          "class_name": "SysRoleController",
+          "method_name": "listRoleOptions",
+          "param_types": [],
+          "return_type": "List<Option>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/roles/options"
+        },
+        {
+          "id": "SysRoleController.addRole",
+          "class_name": "SysRoleController",
+          "method_name": "addRole",
+          "param_types": [
+            "RoleForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/roles"
+        },
+        {
+          "id": "SysRoleController.getRoleForm",
+          "class_name": "SysRoleController",
+          "method_name": "getRoleForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "RoleForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/roles/{roleId}/form"
+        },
+        {
+          "id": "SysRoleController.updateRole",
+          "class_name": "SysRoleController",
+          "method_name": "updateRole",
+          "param_types": [
+            "RoleForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/roles/{id}"
+        },
+        {
+          "id": "SysRoleController.deleteRoles",
+          "class_name": "SysRoleController",
+          "method_name": "deleteRoles",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/roles/{ids}"
+        },
+        {
+          "id": "SysRoleController.updateRoleStatus",
+          "class_name": "SysRoleController",
+          "method_name": "updateRoleStatus",
+          "param_types": [
+            "Long",
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/roles/{roleId}/status"
+        },
+        {
+          "id": "SysRoleController.getRoleMenuIds",
+          "class_name": "SysRoleController",
+          "method_name": "getRoleMenuIds",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<Long>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/roles/{roleId}/menuIds"
+        },
+        {
+          "id": "SysRoleController.assignMenusToRole",
+          "class_name": "SysRoleController",
+          "method_name": "assignMenusToRole",
+          "param_types": [
+            "Long",
+            "List<Long>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/roles/{roleId}/menus"
+        },
+        {
+          "id": "SysUserController.getUserPage",
+          "class_name": "SysUserController",
+          "method_name": "getUserPage",
+          "param_types": [
+            "UserPageQuery"
+          ],
+          "return_type": "List<UserPageVO>",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/page"
+        },
+        {
+          "id": "SysUserController.saveUser",
+          "class_name": "SysUserController",
+          "method_name": "saveUser",
+          "param_types": [
+            "UserForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/users"
+        },
+        {
+          "id": "SysUserController.getUserForm",
+          "class_name": "SysUserController",
+          "method_name": "getUserForm",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "UserForm",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/{userId}/form"
+        },
+        {
+          "id": "SysUserController.updateUser",
+          "class_name": "SysUserController",
+          "method_name": "updateUser",
+          "param_types": [
+            "Long",
+            "UserForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/v1/users/{userId}"
+        },
+        {
+          "id": "SysUserController.deleteUsers",
+          "class_name": "SysUserController",
+          "method_name": "deleteUsers",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/users/{ids}"
+        },
+        {
+          "id": "SysUserController.updatePassword",
+          "class_name": "SysUserController",
+          "method_name": "updatePassword",
+          "param_types": [
+            "Long",
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/v1/users/{userId}/password"
+        },
+        {
+          "id": "SysUserController.updateUserStatus",
+          "class_name": "SysUserController",
+          "method_name": "updateUserStatus",
+          "param_types": [
+            "Long",
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/v1/users/{userId}/status"
+        },
+        {
+          "id": "SysUserController.getUserAuthInfo",
+          "class_name": "SysUserController",
+          "method_name": "getUserAuthInfo",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "UserAuthInfo",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/{username}/authInfo"
+        },
+        {
+          "id": "SysUserController.getCurrentUserInfo",
+          "class_name": "SysUserController",
+          "method_name": "getCurrentUserInfo",
+          "param_types": [],
+          "return_type": "UserInfoVO",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/me"
+        },
+        {
+          "id": "SysUserController.logout",
+          "class_name": "SysUserController",
+          "method_name": "logout",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/v1/users/logout"
+        },
+        {
+          "id": "SysUserController.downloadTemplate",
+          "class_name": "SysUserController",
+          "method_name": "downloadTemplate",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/template"
+        },
+        {
+          "id": "SysUserController.importUsers",
+          "class_name": "SysUserController",
+          "method_name": "importUsers",
+          "param_types": [
+            "Long",
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/users/import"
+        },
+        {
+          "id": "SysUserController.exportUsers",
+          "class_name": "SysUserController",
+          "method_name": "exportUsers",
+          "param_types": [
+            "UserPageQuery"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/export"
+        },
+        {
+          "id": "SysUserController.registerUser",
+          "class_name": "SysUserController",
+          "method_name": "registerUser",
+          "param_types": [
+            "UserRegisterForm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/users/register"
+        },
+        {
+          "id": "SysUserController.sendRegistrationSmsCode",
+          "class_name": "SysUserController",
+          "method_name": "sendRegistrationSmsCode",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/users/register/sms_code"
+        },
+        {
+          "id": "SysUserController.getUserProfile",
+          "class_name": "SysUserController",
+          "method_name": "getUserProfile",
+          "param_types": [],
+          "return_type": "UserProfileVO",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/users/profile"
+        }
+      ]
+    },
+    "youlai-auth": {
+      "exposed_interfaces": [
+        {
+          "id": "AuthController.getCaptcha",
+          "class_name": "AuthController",
+          "method_name": "getCaptcha",
+          "param_types": [],
+          "return_type": "CaptchaResult",
+          "protocol": "REST",
+          "endpoint": "GET /api/v1/auth/captcha"
+        },
+        {
+          "id": "AuthController.sendLoginSmsCode",
+          "class_name": "AuthController",
+          "method_name": "sendLoginSmsCode",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/v1/auth/sms_code"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "mall-oms",
+      "src_class": "CartServiceImpl",
+      "src_method": "addCartItem",
+      "dst_service": "mall-pms",
+      "dst_class": "SkuController",
+      "dst_interface_id": "SkuController.getSkuInfo",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/CartServiceImpl.java:78 skuFeignService.getSkuInfo(skuId)"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "confirmOrder",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.listMemberAddress",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:135 memberFeignClient.listMemberAddresses(memberId)"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "submitOrder",
+      "dst_service": "mall-pms",
+      "dst_class": "SkuController",
+      "dst_interface_id": "SkuController.getSkuInfoList",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:193 skuFeignClient.getSkuInfoList(skuIds)"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "submitOrder",
+      "dst_service": "mall-pms",
+      "dst_class": "SkuController",
+      "dst_interface_id": "SkuController.lockStock",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:211 skuFeignClient.lockStock(orderToken, lockSkuList)"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "balancePay",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.deductBalance",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:297 memberFeignClient.deductBalance(memberId, payAmount)"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "balancePay",
+      "dst_service": "mall-pms",
+      "dst_class": "SkuController",
+      "dst_interface_id": "SkuController.deductStock",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:301 skuFeignClient.deductStock(order.getOrderSn())"
+    },
+    {
+      "src_service": "mall-oms",
+      "src_class": "OrderServiceImpl",
+      "src_method": "getOrderItems",
+      "dst_service": "mall-pms",
+      "dst_class": "SkuController",
+      "dst_interface_id": "SkuController.getSkuInfo",
+      "protocol": "REST",
+      "evidence": "mall-oms/oms-boot/src/main/java/com/youlai/mall/oms/service/app/impl/OrderServiceImpl.java:456 skuFeignClient.getSkuInfo(skuId)"
+    },
+    {
+      "src_service": "mall-pms",
+      "src_class": "SpuServiceImpl",
+      "src_method": "getSpuDetailForApp",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.addProductViewHistory",
+      "protocol": "REST",
+      "evidence": "mall-pms/pms-boot/src/main/java/com/youlai/mall/pms/service/impl/SpuServiceImpl.java:168 memberFeignClient.addProductViewHistory(vo)"
+    },
+    {
+      "src_service": "youlai-auth",
+      "src_class": "CustomOidcUserInfoService",
+      "src_method": "loadUserByUsername",
+      "dst_service": "youlai-system",
+      "dst_class": "SysUserController",
+      "dst_interface_id": "SysUserController.getUserAuthInfo",
+      "protocol": "REST",
+      "evidence": "youlai-auth/src/main/java/com/youlai/auth/oauth2/oidc/CustomOidcUserInfoService.java:30 userFeignClient.getUserAuthInfo(username)"
+    },
+    {
+      "src_service": "youlai-auth",
+      "src_class": "SysUserDetailsService",
+      "src_method": "loadUserByUsername",
+      "dst_service": "youlai-system",
+      "dst_class": "SysUserController",
+      "dst_interface_id": "SysUserController.getUserAuthInfo",
+      "protocol": "REST",
+      "evidence": "youlai-auth/src/main/java/com/youlai/auth/service/SysUserDetailsService.java:37 userFeignClient.getUserAuthInfo(username)"
+    },
+    {
+      "src_service": "youlai-auth",
+      "src_class": "MemberDetailsService",
+      "src_method": "loadUserByMobile",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.getMemberByMobile",
+      "protocol": "REST",
+      "evidence": "youlai-auth/src/main/java/com/youlai/auth/service/MemberDetailsService.java:39 memberFeignClient.loadUserByMobile(mobile)"
+    },
+    {
+      "src_service": "youlai-auth",
+      "src_class": "MemberDetailsService",
+      "src_method": "loadUserByOpenid",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.getMemberByOpenid",
+      "protocol": "REST",
+      "evidence": "youlai-auth/src/main/java/com/youlai/auth/service/MemberDetailsService.java:64 memberFeignClient.loadUserByOpenId(openid)"
+    },
+    {
+      "src_service": "youlai-auth",
+      "src_class": "MemberDetailsService",
+      "src_method": "loadUserByOpenid",
+      "dst_service": "mall-ums",
+      "dst_class": "MemberController",
+      "dst_interface_id": "MemberController.addMember",
+      "protocol": "REST",
+      "evidence": "youlai-auth/src/main/java/com/youlai/auth/service/MemberDetailsService.java:74 memberFeignClient.registerMember(memberRegisterInfo)"
+    }
+  ]
+}

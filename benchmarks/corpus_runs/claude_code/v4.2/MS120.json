@@ -1,0 +1,617 @@
+{
+  "system_id": "MS120",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "cart": {
+      "exposed_interfaces": [
+        {
+          "id": "CartsController.get",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "get",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Cart",
+          "protocol": "REST",
+          "endpoint": "GET /carts/{customerId}"
+        },
+        {
+          "id": "CartsController.delete",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "delete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Cart",
+          "protocol": "REST",
+          "endpoint": "DELETE /carts/{customerId}"
+        },
+        {
+          "id": "CartsController.mergeCarts",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "mergeCarts",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /carts/{customerId}/merge"
+        },
+        {
+          "id": "CartsController.getByItemId",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "get",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Item",
+          "protocol": "REST",
+          "endpoint": "GET /carts/{customerId}/items/{itemId}"
+        },
+        {
+          "id": "CartsController.getItems",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "getItems",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<Item>",
+          "protocol": "REST",
+          "endpoint": "GET /carts/{customerId}/items"
+        },
+        {
+          "id": "CartsController.addToCart",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "addToCart",
+          "param_types": [
+            "String",
+            "Item"
+          ],
+          "return_type": "Item",
+          "protocol": "REST",
+          "endpoint": "POST /carts/{customerId}/items"
+        },
+        {
+          "id": "CartsController.removeItem",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "removeItem",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /carts/{customerId}/items/{itemId}"
+        },
+        {
+          "id": "CartsController.updateItem",
+          "class_name": "com.amazon.sample.carts.web.CartsController",
+          "method_name": "updateItem",
+          "param_types": [
+            "String",
+            "Item"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PATCH /carts/{customerId}/items"
+        },
+        {
+          "id": "TopologyController.info",
+          "class_name": "com.amazon.sample.carts.web.TopologyController",
+          "method_name": "info",
+          "param_types": [],
+          "return_type": "Map<String,String>",
+          "protocol": "REST",
+          "endpoint": "GET /topology"
+        }
+      ]
+    },
+    "catalog": {
+      "exposed_interfaces": [
+        {
+          "id": "Controller.GetProducts",
+          "class_name": "controller.Controller",
+          "method_name": "GetProducts",
+          "param_types": [
+            "List<string>",
+            "string",
+            "int",
+            "int"
+          ],
+          "return_type": "List<model.Product>",
+          "protocol": "REST",
+          "endpoint": "GET /catalog/products"
+        },
+        {
+          "id": "Controller.CatalogSize",
+          "class_name": "controller.Controller",
+          "method_name": "CatalogSize",
+          "param_types": [
+            "List<string>"
+          ],
+          "return_type": "model.CatalogSizeResponse",
+          "protocol": "REST",
+          "endpoint": "GET /catalog/size"
+        },
+        {
+          "id": "Controller.ListTags",
+          "class_name": "controller.Controller",
+          "method_name": "ListTags",
+          "param_types": [],
+          "return_type": "List<model.Tag>",
+          "protocol": "REST",
+          "endpoint": "GET /catalog/tags"
+        },
+        {
+          "id": "Controller.GetProduct",
+          "class_name": "controller.Controller",
+          "method_name": "GetProduct",
+          "param_types": [
+            "string"
+          ],
+          "return_type": "model.Product",
+          "protocol": "REST",
+          "endpoint": "GET /catalog/products/{id}"
+        },
+        {
+          "id": "Controller.SearchProducts",
+          "class_name": "controller.Controller",
+          "method_name": "SearchProducts",
+          "param_types": [
+            "string",
+            "int",
+            "int"
+          ],
+          "return_type": "List<model.Product>",
+          "protocol": "REST",
+          "endpoint": "GET /catalog/search"
+        },
+        {
+          "id": "Controller.ReindexProducts",
+          "class_name": "controller.Controller",
+          "method_name": "ReindexProducts",
+          "param_types": [],
+          "return_type": "gin.H",
+          "protocol": "REST",
+          "endpoint": "POST /catalog/reindex"
+        },
+        {
+          "id": "main.get_health",
+          "class_name": "main.go",
+          "method_name": "get_health",
+          "param_types": [],
+          "return_type": "string",
+          "protocol": "REST",
+          "endpoint": "GET /health"
+        },
+        {
+          "id": "main.get_topology",
+          "class_name": "main.go",
+          "method_name": "get_topology",
+          "param_types": [],
+          "return_type": "map[string]string",
+          "protocol": "REST",
+          "endpoint": "GET /topology"
+        }
+      ]
+    },
+    "checkout": {
+      "exposed_interfaces": [
+        {
+          "id": "AppController.health",
+          "class_name": "AppController",
+          "method_name": "health",
+          "param_types": [],
+          "return_type": "object",
+          "protocol": "REST",
+          "endpoint": "GET /health"
+        },
+        {
+          "id": "AppController.topology",
+          "class_name": "AppController",
+          "method_name": "topology",
+          "param_types": [],
+          "return_type": "object",
+          "protocol": "REST",
+          "endpoint": "GET /topology"
+        },
+        {
+          "id": "CheckoutController.getCheckout",
+          "class_name": "CheckoutController",
+          "method_name": "getCheckout",
+          "param_types": [
+            "string"
+          ],
+          "return_type": "Checkout",
+          "protocol": "REST",
+          "endpoint": "GET /checkout/{customerId}"
+        },
+        {
+          "id": "CheckoutController.updateCheckout",
+          "class_name": "CheckoutController",
+          "method_name": "updateCheckout",
+          "param_types": [
+            "string",
+            "CheckoutRequest"
+          ],
+          "return_type": "Checkout",
+          "protocol": "REST",
+          "endpoint": "POST /checkout/{customerId}/update"
+        },
+        {
+          "id": "CheckoutController.submitCheckout",
+          "class_name": "CheckoutController",
+          "method_name": "submitCheckout",
+          "param_types": [
+            "string"
+          ],
+          "return_type": "CheckoutSubmitted",
+          "protocol": "REST",
+          "endpoint": "POST /checkout/{customerId}/submit"
+        }
+      ]
+    },
+    "orders": {
+      "exposed_interfaces": [
+        {
+          "id": "OrderController.order",
+          "class_name": "com.amazon.sample.orders.web.OrderController",
+          "method_name": "order",
+          "param_types": [
+            "Order"
+          ],
+          "return_type": "ExistingOrder",
+          "protocol": "REST",
+          "endpoint": "POST /orders"
+        },
+        {
+          "id": "OrderController.orderList",
+          "class_name": "com.amazon.sample.orders.web.OrderController",
+          "method_name": "order",
+          "param_types": [],
+          "return_type": "List<ExistingOrder>",
+          "protocol": "REST",
+          "endpoint": "GET /orders"
+        },
+        {
+          "id": "TopologyController.info",
+          "class_name": "com.amazon.sample.orders.web.TopologyController",
+          "method_name": "info",
+          "param_types": [],
+          "return_type": "Map<String,String>",
+          "protocol": "REST",
+          "endpoint": "GET /topology"
+        }
+      ]
+    },
+    "ui": {
+      "exposed_interfaces": [
+        {
+          "id": "ChatController.streamEvents",
+          "class_name": "com.amazon.sample.ui.web.ChatController",
+          "method_name": "streamEvents",
+          "param_types": [
+            "ChatRequest"
+          ],
+          "return_type": "List<ServerSentEvent<String>>",
+          "protocol": "REST",
+          "endpoint": "POST /chat/submit"
+        },
+        {
+          "id": "ProxyController.catalogProxy",
+          "class_name": "com.amazon.sample.ui.web.ProxyController",
+          "method_name": "catalogProxy",
+          "param_types": [],
+          "return_type": "List<byte>",
+          "protocol": "REST",
+          "endpoint": "GET /proxy/catalog/**"
+        },
+        {
+          "id": "ProxyController.cartsProxy",
+          "class_name": "com.amazon.sample.ui.web.ProxyController",
+          "method_name": "cartsProxy",
+          "param_types": [],
+          "return_type": "List<byte>",
+          "protocol": "REST",
+          "endpoint": "GET /proxy/carts/**"
+        },
+        {
+          "id": "ProxyController.checkoutProxy",
+          "class_name": "com.amazon.sample.ui.web.ProxyController",
+          "method_name": "checkoutProxy",
+          "param_types": [],
+          "return_type": "List<byte>",
+          "protocol": "REST",
+          "endpoint": "GET /proxy/checkout/**"
+        },
+        {
+          "id": "ProxyController.ordersProxy",
+          "class_name": "com.amazon.sample.ui.web.ProxyController",
+          "method_name": "ordersProxy",
+          "param_types": [],
+          "return_type": "List<byte>",
+          "protocol": "REST",
+          "endpoint": "GET /proxy/orders/**"
+        },
+        {
+          "id": "UtilityController.statusHeaders",
+          "class_name": "com.amazon.sample.ui.web.UtilityController",
+          "method_name": "statusHeaders",
+          "param_types": [],
+          "return_type": "Map<String,List<String>>",
+          "protocol": "REST",
+          "endpoint": "GET /utility/headers"
+        },
+        {
+          "id": "UtilityController.echo",
+          "class_name": "com.amazon.sample.ui.web.UtilityController",
+          "method_name": "echo",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /utility/echo"
+        },
+        {
+          "id": "UtilityController.store",
+          "class_name": "com.amazon.sample.ui.web.UtilityController",
+          "method_name": "store",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /utility/store"
+        },
+        {
+          "id": "UtilityController.read",
+          "class_name": "com.amazon.sample.ui.web.UtilityController",
+          "method_name": "read",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /utility/store/{hash}"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.carts.KiotaCartsService",
+      "src_method": "getCart",
+      "dst_service": "cart",
+      "dst_class": "com.amazon.sample.carts.web.CartsController",
+      "dst_interface_id": "CartsController.get",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/carts/KiotaCartsService.java:47 this.cartClient.carts().byCustomerId(sessionId).get()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.carts.KiotaCartsService",
+      "src_method": "deleteCart",
+      "dst_service": "cart",
+      "dst_class": "com.amazon.sample.carts.web.CartsController",
+      "dst_interface_id": "CartsController.delete",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/carts/KiotaCartsService.java:54 this.cartClient.carts().byCustomerId(sessionId).delete()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.carts.KiotaCartsService",
+      "src_method": "addItem",
+      "dst_service": "cart",
+      "dst_class": "com.amazon.sample.carts.web.CartsController",
+      "dst_interface_id": "CartsController.addToCart",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/carts/KiotaCartsService.java:71 this.cartClient.carts().byCustomerId(sessionId).items().post(i)"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.carts.KiotaCartsService",
+      "src_method": "removeItem",
+      "dst_service": "cart",
+      "dst_class": "com.amazon.sample.carts.web.CartsController",
+      "dst_interface_id": "CartsController.removeItem",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/carts/KiotaCartsService.java:83 .delete();"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.catalog.KiotaCatalogService",
+      "src_method": "getProducts",
+      "dst_service": "catalog",
+      "dst_class": "controller.Controller",
+      "dst_interface_id": "Controller.CatalogSize",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/catalog/KiotaCatalogService.java:51 .size()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.catalog.KiotaCatalogService",
+      "src_method": "getProducts",
+      "dst_service": "catalog",
+      "dst_class": "controller.Controller",
+      "dst_interface_id": "Controller.GetProducts",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/catalog/KiotaCatalogService.java:59 .products()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.catalog.KiotaCatalogService",
+      "src_method": "getProduct",
+      "dst_service": "catalog",
+      "dst_class": "controller.Controller",
+      "dst_interface_id": "Controller.GetProduct",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/catalog/KiotaCatalogService.java:75 this.catalogClient.catalog().products().byId(productId).get()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.catalog.KiotaCatalogService",
+      "src_method": "getTags",
+      "dst_service": "catalog",
+      "dst_class": "controller.Controller",
+      "dst_interface_id": "Controller.ListTags",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/catalog/KiotaCatalogService.java:81 return Flux.fromIterable(this.catalogClient.catalog().tags().get()).map("
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.catalog.KiotaCatalogService",
+      "src_method": "catalogSearch",
+      "dst_service": "catalog",
+      "dst_class": "controller.Controller",
+      "dst_interface_id": "Controller.SearchProducts",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/catalog/KiotaCatalogService.java:90 .search()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "get",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.getCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:55 this.checkoutClient.checkout().byCustomerId(sessionId).get()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "create",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.updateCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:78 .update()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "shipping",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.getCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:90 this.checkoutClient.checkout().byCustomerId(sessionId).get()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "shipping",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.updateCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:103 .update()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "delivery",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.getCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:112 this.checkoutClient.checkout().byCustomerId(sessionId).get()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "delivery",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.updateCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:124 .update()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.services.checkout.KiotaCheckoutService",
+      "src_method": "submit",
+      "dst_service": "checkout",
+      "dst_class": "CheckoutController",
+      "dst_interface_id": "CheckoutController.submitCheckout",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/services/checkout/KiotaCheckoutService.java:133 this.checkoutClient.checkout().byCustomerId(sessionId).submit().post()"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "fetchTopology",
+      "dst_service": "catalog",
+      "dst_class": "main.go",
+      "dst_interface_id": "main.get_topology",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:101 .uri(joinPath(endpoint, \"topology\"))"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "fetchTopology",
+      "dst_service": "cart",
+      "dst_class": "com.amazon.sample.carts.web.TopologyController",
+      "dst_interface_id": "TopologyController.info",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:101 .uri(joinPath(endpoint, \"topology\"))"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "fetchTopology",
+      "dst_service": "checkout",
+      "dst_class": "AppController",
+      "dst_interface_id": "AppController.topology",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:101 .uri(joinPath(endpoint, \"topology\"))"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "fetchTopology",
+      "dst_service": "orders",
+      "dst_class": "com.amazon.sample.orders.web.TopologyController",
+      "dst_interface_id": "TopologyController.info",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:101 .uri(joinPath(endpoint, \"topology\"))"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "probeHealth",
+      "dst_service": "catalog",
+      "dst_class": "main.go",
+      "dst_interface_id": "main.get_health",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:115 .uri(url)"
+    },
+    {
+      "src_service": "ui",
+      "src_class": "com.amazon.sample.ui.web.util.TopologyService",
+      "src_method": "probeHealth",
+      "dst_service": "checkout",
+      "dst_class": "AppController",
+      "dst_interface_id": "AppController.health",
+      "protocol": "REST",
+      "evidence": "src/ui/src/main/java/com/amazon/sample/ui/web/util/TopologyService.java:115 .uri(url)"
+    },
+    {
+      "src_service": "checkout",
+      "src_class": "HttpOrdersService",
+      "src_method": "create",
+      "dst_service": "orders",
+      "dst_class": "com.amazon.sample.orders.web.OrderController",
+      "dst_interface_id": "OrderController.order",
+      "protocol": "REST",
+      "evidence": "src/checkout/src/checkout/orders/HttpOrdersService.ts:32 .createOrder({"
+    }
+  ]
+}

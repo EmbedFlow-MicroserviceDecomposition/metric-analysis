@@ -1,0 +1,1061 @@
+{
+  "system_id": "MS002",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "daytrader-accounts-service": {
+      "exposed_interfaces": [
+        {
+          "id": "AccountsController.testAPIRequest",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "testAPIRequest",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /accounts/test"
+        },
+        {
+          "id": "AccountsController.register",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "register",
+          "param_types": [
+            "AccountDataBean"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /accounts"
+        },
+        {
+          "id": "AccountsController.updateAccountProfile",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "updateAccountProfile",
+          "param_types": [
+            "String",
+            "AccountProfileDataBean"
+          ],
+          "return_type": "AccountProfileDataBean",
+          "protocol": "REST",
+          "endpoint": "PUT /accounts/{userId}/profiles"
+        },
+        {
+          "id": "AccountsController.getAccountProfileData",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "getAccountProfileData",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "AccountProfileDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /accounts/{userId}/profiles"
+        },
+        {
+          "id": "AccountsController.getAccountData",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "getAccountData",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /accounts/{userId}"
+        },
+        {
+          "id": "AccountsController.login",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "login",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "PATCH /login/{userId}"
+        },
+        {
+          "id": "AccountsController.logout",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "logout",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "PATCH /logout/{userId}"
+        },
+        {
+          "id": "AccountsController.tradeBuildDB",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "tradeBuildDB",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/tradeBuildDB"
+        },
+        {
+          "id": "AccountsController.recreateDBTables",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "recreateDBTables",
+          "param_types": [],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/recreateDBTables"
+        },
+        {
+          "id": "AccountsController.resetTrade",
+          "class_name": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+          "method_name": "resetTrade",
+          "param_types": [
+            "Boolean"
+          ],
+          "return_type": "RunStatsDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /admin/resetTrade"
+        }
+      ]
+    },
+    "daytrader-gateway-service": {
+      "exposed_interfaces": [
+        {
+          "id": "GatewayController.register",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "register",
+          "param_types": [
+            "AccountDataBean"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /accounts"
+        },
+        {
+          "id": "GatewayController.updateAccountProfile",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "updateAccountProfile",
+          "param_types": [
+            "String",
+            "AccountProfileDataBean"
+          ],
+          "return_type": "AccountProfileDataBean",
+          "protocol": "REST",
+          "endpoint": "PUT /accounts/{userId}/profiles"
+        },
+        {
+          "id": "GatewayController.getAccountProfileData",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getAccountProfileData",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "AccountProfileDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /accounts/{userId}/profiles"
+        },
+        {
+          "id": "GatewayController.getAccountData",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getAccountData",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /accounts/{userId}"
+        },
+        {
+          "id": "GatewayController.login",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "login",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "PATCH /login/{userId}"
+        },
+        {
+          "id": "GatewayController.logout",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "logout",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "PATCH /logout/{userId}"
+        },
+        {
+          "id": "GatewayController.testAPIRequest",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "testAPIRequest",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/test"
+        },
+        {
+          "id": "GatewayController.tradeBuildDB",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "tradeBuildDB",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/tradeBuildDB"
+        },
+        {
+          "id": "GatewayController.quotesBuildDB",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "quotesBuildDB",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/quotesBuildDB"
+        },
+        {
+          "id": "GatewayController.recreateDBTables",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "recreateDBTables",
+          "param_types": [],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/recreateDBTables"
+        },
+        {
+          "id": "GatewayController.resetTrade",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "resetTrade",
+          "param_types": [
+            "Boolean"
+          ],
+          "return_type": "RunStatsDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /admin/resetTrade"
+        },
+        {
+          "id": "GatewayController.getHoldings",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getHoldings",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<HoldingDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /portfolios/{userId}/holdings"
+        },
+        {
+          "id": "GatewayController.getOrders",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getOrders",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<OrderDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /portfolios/{userId}/orders"
+        },
+        {
+          "id": "GatewayController.getOrdersByStatus",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getOrdersByStatus",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "List<OrderDataBean>",
+          "protocol": "REST",
+          "endpoint": "PATCH /portfolios/{userId}/orders"
+        },
+        {
+          "id": "GatewayController.processOrder",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "processOrder",
+          "param_types": [
+            "String",
+            "OrderDataBean",
+            "Integer"
+          ],
+          "return_type": "OrderDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /portfolios/{userId}/orders"
+        },
+        {
+          "id": "GatewayController.getQuote",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getQuote",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /quotes/{symbol}"
+        },
+        {
+          "id": "GatewayController.getAllQuotes",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getAllQuotes",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "List<QuoteDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /quotes"
+        },
+        {
+          "id": "GatewayController.createQuote",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "createQuote",
+          "param_types": [
+            "QuoteDataBean"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /quotes"
+        },
+        {
+          "id": "GatewayController.updateQuotePriceVolume",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "updateQuotePriceVolume",
+          "param_types": [
+            "String",
+            "BigDecimal",
+            "double"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "PATCH /quotes/{symbol}"
+        },
+        {
+          "id": "GatewayController.getMarketSummary",
+          "class_name": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+          "method_name": "getMarketSummary",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "MarketSummaryDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /markets/{exchange}"
+        }
+      ]
+    },
+    "daytrader-portfolios-service": {
+      "exposed_interfaces": [
+        {
+          "id": "PortfoliosController.testAPIRequest",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "testAPIRequest",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /portfolios/test"
+        },
+        {
+          "id": "PortfoliosController.register",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "register",
+          "param_types": [
+            "AccountDataBean"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /portfolios"
+        },
+        {
+          "id": "PortfoliosController.getAccountData",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "getAccountData",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "AccountDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /portfolios/{userId}"
+        },
+        {
+          "id": "PortfoliosController.getHoldings",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "getHoldings",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<HoldingDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /portfolios/{userId}/holdings"
+        },
+        {
+          "id": "PortfoliosController.getOrders",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "getOrders",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<OrderDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /portfolios/{userId}/orders"
+        },
+        {
+          "id": "PortfoliosController.getOrdersByStatus",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "getOrdersByStatus",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "List<OrderDataBean>",
+          "protocol": "REST",
+          "endpoint": "PATCH /portfolios/{userId}/orders"
+        },
+        {
+          "id": "PortfoliosController.processOrder",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "processOrder",
+          "param_types": [
+            "String",
+            "OrderDataBean",
+            "Integer"
+          ],
+          "return_type": "OrderDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /portfolios/{userId}/orders"
+        },
+        {
+          "id": "PortfoliosController.tradeBuildDB",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "tradeBuildDB",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/tradeBuildDB"
+        },
+        {
+          "id": "PortfoliosController.recreateDBTables",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "recreateDBTables",
+          "param_types": [],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/recreateDBTables"
+        },
+        {
+          "id": "PortfoliosController.resetTrade",
+          "class_name": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+          "method_name": "resetTrade",
+          "param_types": [
+            "Boolean"
+          ],
+          "return_type": "RunStatsDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /admin/resetTrade"
+        }
+      ]
+    },
+    "daytrader-quotes-service": {
+      "exposed_interfaces": [
+        {
+          "id": "QuotesController.testAPIRequest",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "testAPIRequest",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /quotes/test"
+        },
+        {
+          "id": "QuotesController.getQuote",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "getQuote",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /quotes/{symbol}"
+        },
+        {
+          "id": "QuotesController.getAllQuotes",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "getAllQuotes",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "List<QuoteDataBean>",
+          "protocol": "REST",
+          "endpoint": "GET /quotes"
+        },
+        {
+          "id": "QuotesController.createQuote",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "createQuote",
+          "param_types": [
+            "QuoteDataBean"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "POST /quotes"
+        },
+        {
+          "id": "QuotesController.updateQuotePriceVolume",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "updateQuotePriceVolume",
+          "param_types": [
+            "String",
+            "BigDecimal",
+            "double"
+          ],
+          "return_type": "QuoteDataBean",
+          "protocol": "REST",
+          "endpoint": "PATCH /quotes/{symbol}"
+        },
+        {
+          "id": "QuotesController.getMarketSummary",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "getMarketSummary",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "MarketSummaryDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /markets/{exchange}"
+        },
+        {
+          "id": "QuotesController.tradeBuildDB",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "tradeBuildDB",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/tradeBuildDB"
+        },
+        {
+          "id": "QuotesController.recreateDBTables",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "recreateDBTables",
+          "param_types": [],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /admin/recreateDBTables"
+        },
+        {
+          "id": "QuotesController.resetTrade",
+          "class_name": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+          "method_name": "resetTrade",
+          "param_types": [
+            "Boolean"
+          ],
+          "return_type": "RunStatsDataBean",
+          "protocol": "REST",
+          "endpoint": "GET /admin/resetTrade"
+        }
+      ]
+    },
+    "daytrader-web-service": {
+      "exposed_interfaces": []
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "daytrader-accounts-service",
+      "src_class": "com.ibm.sample.daytrader.accounts.service.PortfoliosRemoteCallService",
+      "src_method": "getAccountData",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.getAccountData",
+      "protocol": "REST",
+      "evidence": "daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/service/PortfoliosRemoteCallService.java:72 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:120"
+    },
+    {
+      "src_service": "daytrader-accounts-service",
+      "src_class": "com.ibm.sample.daytrader.accounts.service.PortfoliosRemoteCallService",
+      "src_method": "register",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.register",
+      "protocol": "REST",
+      "evidence": "daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/service/PortfoliosRemoteCallService.java:88 String responseEntity = invokeEndpoint(url, \"POST\", accountDataInString); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:96"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "tradeBuildDB",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.tradeBuildDB",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:71 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:278"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "resetTrade",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.resetTrade",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:85 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:325"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "recreateDBTables",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.recreateDBTables",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:94 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:303"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "getAccountData",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.getAccountData",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:108 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:189"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "getAccountProfileData",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.getAccountProfileData",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:122 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:159"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "updateAccountProfile",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.updateAccountProfile",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:137 String responseEntity = invokeEndpoint(url, \"PUT\", profileDataInString); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:128"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "login",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.login",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:151 String responseEntity = invokeEndpoint(url, \"PATCH\", password); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:226"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "logout",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.logout",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:165 String responseEntity = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:253"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.AccountsRemoteCallService",
+      "src_method": "register",
+      "dst_service": "daytrader-accounts-service",
+      "dst_class": "com.ibm.sample.daytrader.accounts.controller.AccountsController",
+      "dst_interface_id": "AccountsController.register",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/AccountsRemoteCallService.java:193 String responseEntity = invokeEndpoint(url, \"POST\", accountDataInString); -> daytrader-accounts-service/src/main/java/com/ibm/sample/daytrader/accounts/controller/AccountsController.java:95"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "tradeBuildDB",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.tradeBuildDB",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:74 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:339"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "resetTrade",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.resetTrade",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:88 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:390"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "recreateDBTables",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.recreateDBTables",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:102 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:366"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "buy",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.processOrder",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:124 String responseEntity = invokeEndpoint(url, \"POST\", orderDataInString); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:265"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "sell",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.processOrder",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:145 String responseEntity = invokeEndpoint(url, \"POST\", orderDataInString); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:265"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "getOrders",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.getOrders",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:160 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:185"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "getClosedOrders",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.getOrdersByStatus",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:182 String responseString = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:221"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.PortfoliosRemoteCallService",
+      "src_method": "getHoldings",
+      "dst_service": "daytrader-portfolios-service",
+      "dst_class": "com.ibm.sample.daytrader.portfolios.controller.PortfoliosController",
+      "dst_interface_id": "PortfoliosController.getHoldings",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/PortfoliosRemoteCallService.java:197 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/controller/PortfoliosController.java:153"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "tradeBuildDB",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.tradeBuildDB",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:71 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:268"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "resetTrade",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.resetTrade",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:85 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:319"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "recreateDBTables",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.recreateDBTables",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:99 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:295"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "getMarketSummary",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.getMarketSummary",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:117 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:235"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "createQuote",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.createQuote",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:139 String responseEntity = invokeEndpoint(url, \"POST\", quoteDataInString); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:171"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "getQuote",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.getQuote",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:153 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:93"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "getAllQuotes",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.getAllQuotes",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:171 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:127"
+    },
+    {
+      "src_service": "daytrader-gateway-service",
+      "src_class": "com.ibm.sample.daytrader.gateway.service.QuotesRemoteCallService",
+      "src_method": "updateQuotePriceVolume",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.updateQuotePriceVolume",
+      "protocol": "REST",
+      "evidence": "daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/service/QuotesRemoteCallService.java:185 String responseEntity = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:199"
+    },
+    {
+      "src_service": "daytrader-portfolios-service",
+      "src_class": "com.ibm.sample.daytrader.portfolios.service.QuotesRemoteCallService",
+      "src_method": "getQuote",
+      "dst_service": "daytrader-quotes-service",
+      "dst_class": "com.ibm.sample.daytrader.quotes.controller.QuotesController",
+      "dst_interface_id": "QuotesController.getQuote",
+      "protocol": "REST",
+      "evidence": "daytrader-portfolios-service/src/main/java/com/ibm/sample/daytrader/portfolios/service/QuotesRemoteCallService.java:66 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-quotes-service/src/main/java/com/ibm/sample/daytrader/quotes/controller/QuotesController.java:93"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "resetTrade",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.resetTrade",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:84 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:375"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "tradeBuildDB",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.tradeBuildDB",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:98 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:297"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "quotesBuildDB",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.quotesBuildDB",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:113 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:324"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "recreateDBTables",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.recreateDBTables",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:127 String responseEntity = invokeEndpoint(url, \"POST\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:351"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getAccountData",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getAccountData",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:141 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:193"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getAccountProfileData",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getAccountProfileData",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:155 String responseEntity = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:163"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "updateAccountProfile",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.updateAccountProfile",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:170 String responseEntity = invokeEndpoint(url, \"PUT\", profileDataInString); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:130"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "login",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.login",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:184 String responseEntity = invokeEndpoint(url, \"PATCH\", password); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:228"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "logout",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.logout",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:198 String responseEntity = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:255"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "register",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.register",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:226 String responseEntity = invokeEndpoint(url, \"POST\", accountDataInString); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:98"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "buy",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.processOrder",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:248 String responseEntity = invokeEndpoint(url, \"POST\", orderDataInString); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:524"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "sell",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.processOrder",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:269 String responseEntity = invokeEndpoint(url, \"POST\", orderDataInString); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:524"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getOrders",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getOrders",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:284 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:443"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getClosedOrders",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getOrdersByStatus",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:306 String responseString = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:479"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getHoldings",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getHoldings",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:321 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:411"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getMarketSummary",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getMarketSummary",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:339 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:733"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "createQuote",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.createQuote",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:361 String responseEntity = invokeEndpoint(url, \"POST\", quoteDataInString); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:669"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getQuote",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getQuote",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:375 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:593"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "getAllQuotes",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.getAllQuotes",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:397 String responseString = invokeEndpoint(url, \"GET\", null); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:625"
+    },
+    {
+      "src_service": "daytrader-web-service",
+      "src_class": "com.ibm.sample.daytrader.web.service.GatewayRemoteCallService",
+      "src_method": "updateQuotePriceVolume",
+      "dst_service": "daytrader-gateway-service",
+      "dst_class": "com.ibm.sample.daytrader.gateway.controller.GatewayController",
+      "dst_interface_id": "GatewayController.updateQuotePriceVolume",
+      "protocol": "REST",
+      "evidence": "daytrader-web-service/src/main/java/com/ibm/sample/daytrader/web/service/GatewayRemoteCallService.java:411 String responseEntity = invokeEndpoint(url, \"PATCH\", \"\"); -> daytrader-gateway-service/src/main/java/com/ibm/sample/daytrader/gateway/controller/GatewayController.java:697"
+    }
+  ]
+}
