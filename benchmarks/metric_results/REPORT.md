@@ -16,7 +16,7 @@ On Windows, set `git config core.longpaths true` first. The DeathStarBench submo
 - Service source code is read from the pinned submodules. NED uses only the code; CHD, CHM and IFN use the extraction; SM and ICP- use both (references inside a service from code, calls between services from the extraction).
 - Two consecutive runs produced identical results.
 
-**Not computed:** MS076 (`bmo`, Perl). No classes were detected, so it has no partition. ICP- is also undefined for MS017, which has no call edges.
+**Not computed:** MS076 (`bmo`, Perl). No classes were detected, so it has no partition.
 
 ## Summary
 
@@ -31,7 +31,7 @@ Direction: CHD, CHM and SM higher is better; NED, IFN and ICP- lower is better.
 | CHM | 0.531 | 0.581 | 0.031 | 1.000 |
 | IFN | 3.410 | 1.292 | 0.000 | 65.167 |
 | SM | 0.058 | 0.058 | -0.167 | 0.226 |
-| ICP- (85 systems) | 0.115 | 0.026 | 0.000 | 1.000 |
+| ICP- | 0.114 | 0.026 | 0.000 | 1.000 |
 
 The other 15 systems have one service, so IFN and ICP- are 0 by construction.
 
@@ -46,7 +46,7 @@ MS002, MS003 and MS113–MS122 were added after the previous version of this rep
 | CHM | 0.572 | 0.277 |
 | IFN | 3.443 | 3.208 |
 | SM | 0.056 | 0.075 |
-| ICP- | 0.126 | 0.053 |
+| ICP- | 0.124 | 0.053 |
 
 Only 5 of the 98 added services have fewer than two interfaces, because most of these systems were selected for having more. CHD and CHM are therefore much lower for them (see limitation 1), and the two groups are not a like-for-like sample.
 
@@ -82,13 +82,15 @@ Because the bounds come from this corpus, NED measures how unusual a system's se
 
 `ICP- = edges crossing services / all edges`, over distinct (caller class, callee class) pairs. It is ICP without call frequencies. References inside a service come from source code and calls between services from the extraction.
 
+A system with no edges at all has nothing crossing a boundary, so its ICP- is 0 by convention (the ratio itself is 0/0). This applies only to MS017, where each service is a single file; `total_edges` is 0 in `summary.csv`.
+
 The two sides come from different methods, so where few references are found inside services, ICP- is high for that reason alone. Multi-service systems above 0.5: MS042, MS044, MS045, MS056, MS075, MS081, MS105 and MS108. Each has at most 13 references inside its services.
 
 ## Systems with no calls between services
 
 18 multi-service systems have none: MS009, MS011, MS017, MS018, MS024, MS028, MS059, MS068, MS069, MS073, MS078, MS079, MS080, MS084, MS089, MS096, MS097, MS110.
 
-**SM is not 1 for these systems.** SM is cohesion inside services minus coupling between them. With no calls between services the coupling term is 0, and SM equals the mean over services of `internal edges / classes²`, which is small (0.000 to 0.111 here). IFN is 0 and ICP- is 0, their best values; MS017 has no edges at all, so its ICP- is undefined.
+**SM is not 1 for these systems.** SM is cohesion inside services minus coupling between them. With no calls between services the coupling term is 0, and SM equals the mean over services of `internal edges / classes²`, which is small (0.000 to 0.111 here). IFN is 0 and ICP- is 0, their best values; MS017 has no edges at all, so its ICP- of 0 is the [no-edge convention](#icp-), not a measured ratio.
 
 A keyword search for HTTP, RPC and messaging clients in each service, plus a look at the likely cases, found no missed call. It was not a full code review.
 
@@ -186,7 +188,7 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 | MS011 | monolith-vs-microservices | 2 | 2 | 2 | 0 | 1.000 | 1.000 | 1.000 | 0.000 | 0.111 | 0.000 |
 | MS015 | eShop | 11 | 5 | 52 | 50 | 0.273 | 0.637 | 0.582 | 3.182 | 0.079 | 0.042 |
 | MS016 | pitstop | 9 | 6 | 18 | 33 | 0.222 | 0.751 | 0.715 | 1.889 | 0.152 | 0.075 |
-| MS017 | monolith-to-microservices | 3 | 1 | 4 | 0 | 1.000 | 0.833 | 0.333 | 0.000 | 0.000 | - |
+| MS017 | monolith-to-microservices | 3 | 1 | 4 | 0 | 1.000 | 0.833 | 0.333 | 0.000 | 0.000 | 0.000 |
 | MS018 | benchmarking-monolith-to-microservices | 2 | 1 | 3 | 0 | 1.000 | 0.650 | 0.833 | 0.000 | 0.062 | 0.000 |
 | MS019 | train-ticket | 45 | 7 | 234 | 158 | 0.111 | 0.447 | 0.684 | 2.222 | 0.100 | 0.203 |
 | MS020 | piggymetrics | 4 | 0 | 11 | 3 | 0.000 | 0.349 | 0.250 | 0.750 | 0.096 | 0.025 |
