@@ -8,7 +8,26 @@ All files pass schema, manifest-key, id, destination and evidence-line checks. T
 
 For each system with services in the manifest, use the `v4.2` file if it exists, otherwise the `v4.0` file. Ignore `v4.0` files for systems that now have no services.
 
-**90 systems** (41 from v4.2, 49 from v4.0): 13,223 interfaces, 3,106 calls.
+**102 systems** (53 from v4.2, 49 from v4.0): 17,877 interfaces, 4,201 calls.
+
+## Systems added later
+
+First extraction of MS002, MS003 and MS113–MS122, with prompt v4.2: one Sonnet subagent (medium effort) per system. None has ground truth. A separate check found no schema, target or evidence-line errors; accuracy is not measured. Judgement calls to review are listed in `../../../metric_results/REPORT.md`.
+
+| System | Name | Services | Interfaces | Calls |
+| :--- | :--- | ---: | ---: | ---: |
+| MS002 | sample.daytrader.microservices | 5 | 49 | 48 |
+| MS003 | acmeair-java | 4 | 33 | 3 |
+| MS113 | stocktrader | 11 | 42 | 34 |
+| MS114 | yas | 14 | 184 | 34 |
+| MS115 | yudao-cloud | 23 | 3735 | 800 |
+| MS116 | youlai-mall | 6 | 132 | 13 |
+| MS117 | quarkus-super-heroes | 6 | 44 | 10 |
+| MS118 | LakesideMutual | 5 | 45 | 15 |
+| MS119 | novel-cloud | 7 | 47 | 10 |
+| MS120 | retail-store-sample-app | 5 | 34 | 23 |
+| MS121 | mogu_blog_v2 | 6 | 234 | 75 |
+| MS122 | scblogs | 6 | 75 | 30 |
 
 ## Ground-truth check
 

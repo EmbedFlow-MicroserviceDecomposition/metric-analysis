@@ -1,0 +1,638 @@
+{
+  "system_id": "MS119",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "novel-author": {
+      "exposed_interfaces": [
+        {
+          "id": "AuthorController.register",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "register",
+          "param_types": [
+            "AuthorRegisterReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/author/register"
+        },
+        {
+          "id": "AuthorController.getStatus",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "getStatus",
+          "param_types": [],
+          "return_type": "Integer",
+          "protocol": "REST",
+          "endpoint": "GET /api/author/status"
+        },
+        {
+          "id": "AuthorController.publishBook",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "publishBook",
+          "param_types": [
+            "BookAddReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/author/book"
+        },
+        {
+          "id": "AuthorController.listBooks",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "listBooks",
+          "param_types": [
+            "BookPageReqDto"
+          ],
+          "return_type": "PageRespDto<BookInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/author/books"
+        },
+        {
+          "id": "AuthorController.publishBookChapter",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "publishBookChapter",
+          "param_types": [
+            "Long",
+            "ChapterAddReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/author/book/chapter/{bookId}"
+        },
+        {
+          "id": "AuthorController.listBookChapters",
+          "class_name": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+          "method_name": "listBookChapters",
+          "param_types": [
+            "Long",
+            "PageReqDto"
+          ],
+          "return_type": "PageRespDto<BookChapterRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/author/book/chapters/{bookId}"
+        }
+      ]
+    },
+    "novel-book": {
+      "exposed_interfaces": [
+        {
+          "id": "FrontBookController.listCategory",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listCategory",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "List<BookCategoryRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/category/list"
+        },
+        {
+          "id": "FrontBookController.getBookById",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "getBookById",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "BookInfoRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/{id}"
+        },
+        {
+          "id": "FrontBookController.addVisitCount",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "addVisitCount",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/book/visit"
+        },
+        {
+          "id": "FrontBookController.getLastChapterAbout",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "getLastChapterAbout",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "BookChapterAboutRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/last_chapter/about"
+        },
+        {
+          "id": "FrontBookController.listRecBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listRecBooks",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<BookInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/rec_list"
+        },
+        {
+          "id": "FrontBookController.listChapters",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listChapters",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<BookChapterRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/chapter/list"
+        },
+        {
+          "id": "FrontBookController.getBookContentAbout",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "getBookContentAbout",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "BookContentAboutRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/content/{chapterId}"
+        },
+        {
+          "id": "FrontBookController.getPreChapterId",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "getPreChapterId",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/pre_chapter_id/{chapterId}"
+        },
+        {
+          "id": "FrontBookController.getNextChapterId",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "getNextChapterId",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/next_chapter_id/{chapterId}"
+        },
+        {
+          "id": "FrontBookController.listVisitRankBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listVisitRankBooks",
+          "param_types": [],
+          "return_type": "List<BookRankRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/visit_rank"
+        },
+        {
+          "id": "FrontBookController.listNewestRankBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listNewestRankBooks",
+          "param_types": [],
+          "return_type": "List<BookRankRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/newest_rank"
+        },
+        {
+          "id": "FrontBookController.listUpdateRankBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listUpdateRankBooks",
+          "param_types": [],
+          "return_type": "List<BookRankRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/update_rank"
+        },
+        {
+          "id": "FrontBookController.listNewestComments",
+          "class_name": "io.github.xxyopen.novel.book.controller.front.FrontBookController",
+          "method_name": "listNewestComments",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "BookCommentRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/book/comment/newest_list"
+        },
+        {
+          "id": "InnerBookController.listNextEsBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "listNextEsBooks",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<BookEsRespDto>",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/listNextEsBooks"
+        },
+        {
+          "id": "InnerBookController.listBookInfoByIds",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "listBookInfoByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<BookInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/listBookInfoByIds"
+        },
+        {
+          "id": "InnerBookController.publishComment",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "publishComment",
+          "param_types": [
+            "BookCommentReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/publishComment"
+        },
+        {
+          "id": "InnerBookController.updateComment",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "updateComment",
+          "param_types": [
+            "BookCommentReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/updateComment"
+        },
+        {
+          "id": "InnerBookController.deleteComment",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "deleteComment",
+          "param_types": [
+            "BookCommentReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/deleteComment"
+        },
+        {
+          "id": "InnerBookController.publishBook",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "publishBook",
+          "param_types": [
+            "BookAddReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/publishBook"
+        },
+        {
+          "id": "InnerBookController.listPublishBooks",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "listPublishBooks",
+          "param_types": [
+            "BookPageReqDto"
+          ],
+          "return_type": "PageRespDto<BookInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/listPublishBooks"
+        },
+        {
+          "id": "InnerBookController.publishBookChapter",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "publishBookChapter",
+          "param_types": [
+            "ChapterAddReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/publishBookChapter"
+        },
+        {
+          "id": "InnerBookController.listPublishBookChapters",
+          "class_name": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+          "method_name": "listPublishBookChapters",
+          "param_types": [
+            "ChapterPageReqDto"
+          ],
+          "return_type": "PageRespDto<BookChapterRespDto>",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/book/listPublishBookChapters"
+        }
+      ]
+    },
+    "novel-home": {
+      "exposed_interfaces": [
+        {
+          "id": "HomeController.listHomeBooks",
+          "class_name": "io.github.xxyopen.novel.home.controller.front.HomeController",
+          "method_name": "listHomeBooks",
+          "param_types": [],
+          "return_type": "List<HomeBookRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/home/books"
+        },
+        {
+          "id": "HomeController.listHomeFriendLinks",
+          "class_name": "io.github.xxyopen.novel.home.controller.front.HomeController",
+          "method_name": "listHomeFriendLinks",
+          "param_types": [],
+          "return_type": "List<HomeFriendLinkRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/home/friend_Link/list"
+        }
+      ]
+    },
+    "novel-news": {
+      "exposed_interfaces": [
+        {
+          "id": "NewsController.listLatestNews",
+          "class_name": "io.github.xxyopen.novel.news.controller.NewsController",
+          "method_name": "listLatestNews",
+          "param_types": [],
+          "return_type": "List<NewsInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/news/latest_list"
+        },
+        {
+          "id": "NewsController.getNews",
+          "class_name": "io.github.xxyopen.novel.news.controller.NewsController",
+          "method_name": "getNews",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "NewsInfoRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/news/{id}"
+        }
+      ]
+    },
+    "novel-resource": {
+      "exposed_interfaces": [
+        {
+          "id": "ResourceController.getImgVerifyCode",
+          "class_name": "io.github.xxyopen.novel.resource.controller.ResourceController",
+          "method_name": "getImgVerifyCode",
+          "param_types": [],
+          "return_type": "ImgVerifyCodeRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/resource/img_verify_code"
+        },
+        {
+          "id": "ResourceController.uploadImage",
+          "class_name": "io.github.xxyopen.novel.resource.controller.ResourceController",
+          "method_name": "uploadImage",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/resource/image"
+        }
+      ]
+    },
+    "novel-search": {
+      "exposed_interfaces": [
+        {
+          "id": "SearchController.searchBooks",
+          "class_name": "io.github.xxyopen.novel.search.controller.front.SearchController",
+          "method_name": "searchBooks",
+          "param_types": [
+            "BookSearchReqDto"
+          ],
+          "return_type": "PageRespDto<BookInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/search/books"
+        },
+        {
+          "id": "BookToEsTask.saveToEs",
+          "class_name": "io.github.xxyopen.novel.search.task.BookToEsTask",
+          "method_name": "saveToEs",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "RPC",
+          "endpoint": "saveToEsJobHandler"
+        }
+      ]
+    },
+    "novel-user": {
+      "exposed_interfaces": [
+        {
+          "id": "FrontUserController.register",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "register",
+          "param_types": [
+            "UserRegisterReqDto"
+          ],
+          "return_type": "UserRegisterRespDto",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/user/register"
+        },
+        {
+          "id": "FrontUserController.login",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "login",
+          "param_types": [
+            "UserLoginReqDto"
+          ],
+          "return_type": "UserLoginRespDto",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/user/login"
+        },
+        {
+          "id": "FrontUserController.getUserInfo",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "getUserInfo",
+          "param_types": [],
+          "return_type": "UserInfoRespDto",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/user"
+        },
+        {
+          "id": "FrontUserController.updateUserInfo",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "updateUserInfo",
+          "param_types": [
+            "UserInfoUptReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/front/user"
+        },
+        {
+          "id": "FrontUserController.submitFeedback",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "submitFeedback",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/user/feedback"
+        },
+        {
+          "id": "FrontUserController.deleteFeedback",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "deleteFeedback",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/front/user/feedback/{id}"
+        },
+        {
+          "id": "FrontUserController.comment",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "comment",
+          "param_types": [
+            "BookCommentReqDto"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/front/user/comment"
+        },
+        {
+          "id": "FrontUserController.updateComment",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "updateComment",
+          "param_types": [
+            "Long",
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/front/user/comment/{id}"
+        },
+        {
+          "id": "FrontUserController.deleteComment",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "deleteComment",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/front/user/comment/{id}"
+        },
+        {
+          "id": "FrontUserController.getBookshelfStatus",
+          "class_name": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+          "method_name": "getBookshelfStatus",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Integer",
+          "protocol": "REST",
+          "endpoint": "GET /api/front/user/bookshelf_status"
+        },
+        {
+          "id": "InnerUserController.listUserInfoByIds",
+          "class_name": "io.github.xxyopen.novel.user.controller.inner.InnerUserController",
+          "method_name": "listUserInfoByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<UserInfoRespDto>",
+          "protocol": "REST",
+          "endpoint": "POST /api/inner/user/listUserInfoByIds"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "novel-author",
+      "src_class": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+      "src_method": "publishBook",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.publishBook",
+      "protocol": "REST",
+      "evidence": "novel-author/novel-author-service/src/main/java/io/github/xxyopen/novel/author/controller/author/AuthorController.java:69 bookFeignManager.publishBook( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:84"
+    },
+    {
+      "src_service": "novel-author",
+      "src_class": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+      "src_method": "listBooks",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.listPublishBooks",
+      "protocol": "REST",
+      "evidence": "novel-author/novel-author-service/src/main/java/io/github/xxyopen/novel/author/controller/author/AuthorController.java:79 bookFeignManager.listPublishBooks( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:93"
+    },
+    {
+      "src_service": "novel-author",
+      "src_class": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+      "src_method": "publishBookChapter",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.publishBookChapter",
+      "protocol": "REST",
+      "evidence": "novel-author/novel-author-service/src/main/java/io/github/xxyopen/novel/author/controller/author/AuthorController.java:92 bookFeignManager.publishBookChapter( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:102"
+    },
+    {
+      "src_service": "novel-author",
+      "src_class": "io.github.xxyopen.novel.author.controller.author.AuthorController",
+      "src_method": "listBookChapters",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.listPublishBookChapters",
+      "protocol": "REST",
+      "evidence": "novel-author/novel-author-service/src/main/java/io/github/xxyopen/novel/author/controller/author/AuthorController.java:107 bookFeignManager.listPublishBookChapters( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:111"
+    },
+    {
+      "src_service": "novel-user",
+      "src_class": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+      "src_method": "comment",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.publishComment",
+      "protocol": "REST",
+      "evidence": "novel-user/novel-user-service/src/main/java/io/github/xxyopen/novel/user/controller/front/FrontUserController.java:102 bookFeignManager.publishComment( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:57"
+    },
+    {
+      "src_service": "novel-user",
+      "src_class": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+      "src_method": "updateComment",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.updateComment",
+      "protocol": "REST",
+      "evidence": "novel-user/novel-user-service/src/main/java/io/github/xxyopen/novel/user/controller/front/FrontUserController.java:116 bookFeignManager.updateComment( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:66"
+    },
+    {
+      "src_service": "novel-user",
+      "src_class": "io.github.xxyopen.novel.user.controller.front.FrontUserController",
+      "src_method": "deleteComment",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.deleteComment",
+      "protocol": "REST",
+      "evidence": "novel-user/novel-user-service/src/main/java/io/github/xxyopen/novel/user/controller/front/FrontUserController.java:128 bookFeignManager.deleteComment( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:75"
+    },
+    {
+      "src_service": "novel-home",
+      "src_class": "io.github.xxyopen.novel.home.manager.cache.HomeBookCacheManager",
+      "src_method": "listHomeBooks",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.listBookInfoByIds",
+      "protocol": "REST",
+      "evidence": "novel-home/src/main/java/io/github/xxyopen/novel/home/manager/cache/HomeBookCacheManager.java:55 bookFeignManager.listBookInfoByIds( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:48"
+    },
+    {
+      "src_service": "novel-search",
+      "src_class": "io.github.xxyopen.novel.search.task.BookToEsTask",
+      "src_method": "saveToEs",
+      "dst_service": "novel-book",
+      "dst_class": "io.github.xxyopen.novel.book.controller.inner.InnerBookController",
+      "dst_interface_id": "InnerBookController.listNextEsBooks",
+      "protocol": "REST",
+      "evidence": "novel-search/src/main/java/io/github/xxyopen/novel/search/task/BookToEsTask.java:46 bookFeignManager.listEsBooks( -> novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/controller/inner/InnerBookController.java:39"
+    },
+    {
+      "src_service": "novel-book",
+      "src_class": "io.github.xxyopen.novel.book.service.impl.BookServiceImpl",
+      "src_method": "listNewestComments",
+      "dst_service": "novel-user",
+      "dst_class": "io.github.xxyopen.novel.user.controller.inner.InnerUserController",
+      "dst_interface_id": "InnerUserController.listUserInfoByIds",
+      "protocol": "REST",
+      "evidence": "novel-book/novel-book-service/src/main/java/io/github/xxyopen/novel/book/service/impl/BookServiceImpl.java:248 userFeignManager.listUserInfoByIds( -> novel-user/novel-user-service/src/main/java/io/github/xxyopen/novel/user/controller/inner/InnerUserController.java:33"
+    }
+  ]
+}

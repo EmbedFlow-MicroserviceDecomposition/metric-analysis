@@ -1,0 +1,3319 @@
+{
+  "system_id": "MS121",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "mogu_admin": {
+      "exposed_interfaces": [
+        {
+          "id": "AdminRestApi.getList",
+          "class_name": "AdminRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/getList"
+        },
+        {
+          "id": "AdminRestApi.restPwd",
+          "class_name": "AdminRestApi",
+          "method_name": "restPwd",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/restPwd"
+        },
+        {
+          "id": "AdminRestApi.add",
+          "class_name": "AdminRestApi",
+          "method_name": "add",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/add"
+        },
+        {
+          "id": "AdminRestApi.edit",
+          "class_name": "AdminRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/edit"
+        },
+        {
+          "id": "AdminRestApi.delete",
+          "class_name": "AdminRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/delete"
+        },
+        {
+          "id": "AdminRestApi.getOnlineAdminList",
+          "class_name": "AdminRestApi",
+          "method_name": "getOnlineAdminList",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/getOnlineAdminList"
+        },
+        {
+          "id": "AdminRestApi.forceLogout",
+          "class_name": "AdminRestApi",
+          "method_name": "forceLogout",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /admin/forceLogout"
+        },
+        {
+          "id": "BlogRestApi.getList",
+          "class_name": "BlogRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "BlogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/getList"
+        },
+        {
+          "id": "BlogRestApi.add",
+          "class_name": "BlogRestApi",
+          "method_name": "add",
+          "param_types": [
+            "BlogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/add"
+        },
+        {
+          "id": "BlogRestApi.uploadPics",
+          "class_name": "BlogRestApi",
+          "method_name": "uploadPics",
+          "param_types": [
+            "List<MultipartFile>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/uploadLocalBlog"
+        },
+        {
+          "id": "BlogRestApi.edit",
+          "class_name": "BlogRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "BlogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/edit"
+        },
+        {
+          "id": "BlogRestApi.editBatch",
+          "class_name": "BlogRestApi",
+          "method_name": "editBatch",
+          "param_types": [
+            "List<BlogVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/editBatch"
+        },
+        {
+          "id": "BlogRestApi.delete",
+          "class_name": "BlogRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "BlogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/delete"
+        },
+        {
+          "id": "BlogRestApi.deleteBatch",
+          "class_name": "BlogRestApi",
+          "method_name": "deleteBatch",
+          "param_types": [
+            "List<BlogVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/deleteBatch"
+        },
+        {
+          "id": "BlogSortRestApi.getList",
+          "class_name": "BlogSortRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "BlogSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/getList"
+        },
+        {
+          "id": "BlogSortRestApi.add",
+          "class_name": "BlogSortRestApi",
+          "method_name": "add",
+          "param_types": [
+            "BlogSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/add"
+        },
+        {
+          "id": "BlogSortRestApi.edit",
+          "class_name": "BlogSortRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "BlogSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/edit"
+        },
+        {
+          "id": "BlogSortRestApi.delete",
+          "class_name": "BlogSortRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<BlogSortVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/deleteBatch"
+        },
+        {
+          "id": "BlogSortRestApi.stick",
+          "class_name": "BlogSortRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "BlogSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/stick"
+        },
+        {
+          "id": "BlogSortRestApi.blogSortByClickCount",
+          "class_name": "BlogSortRestApi",
+          "method_name": "blogSortByClickCount",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/blogSortByClickCount"
+        },
+        {
+          "id": "BlogSortRestApi.blogSortByCite",
+          "class_name": "BlogSortRestApi",
+          "method_name": "blogSortByCite",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blogSort/blogSortByCite"
+        },
+        {
+          "id": "CategoryMenuRestApi.getList",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "CategoryMenuVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /categoryMenu/getList"
+        },
+        {
+          "id": "CategoryMenuRestApi.getAll",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "getAll",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /categoryMenu/getAll"
+        },
+        {
+          "id": "CategoryMenuRestApi.getButtonAll",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "getButtonAll",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /categoryMenu/getButtonAll"
+        },
+        {
+          "id": "CategoryMenuRestApi.add",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "add",
+          "param_types": [
+            "CategoryMenuVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /categoryMenu/add"
+        },
+        {
+          "id": "CategoryMenuRestApi.edit",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "CategoryMenuVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /categoryMenu/edit"
+        },
+        {
+          "id": "CategoryMenuRestApi.delete",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "CategoryMenuVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /categoryMenu/delete"
+        },
+        {
+          "id": "CategoryMenuRestApi.stick",
+          "class_name": "CategoryMenuRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "CategoryMenuVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /categoryMenu/stick"
+        },
+        {
+          "id": "CommentRestApi.getList",
+          "class_name": "CommentRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /comment/getList"
+        },
+        {
+          "id": "CommentRestApi.add",
+          "class_name": "CommentRestApi",
+          "method_name": "add",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /comment/add"
+        },
+        {
+          "id": "CommentRestApi.edit",
+          "class_name": "CommentRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /comment/edit"
+        },
+        {
+          "id": "CommentRestApi.delete",
+          "class_name": "CommentRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /comment/delete"
+        },
+        {
+          "id": "CommentRestApi.deleteBatch",
+          "class_name": "CommentRestApi",
+          "method_name": "deleteBatch",
+          "param_types": [
+            "List<CommentVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /comment/deleteBatch"
+        },
+        {
+          "id": "CreatCodeRestApi.validCode",
+          "class_name": "CreatCodeRestApi",
+          "method_name": "validCode",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /creatCode/validCode"
+        },
+        {
+          "id": "FeedbackRestApi.getList",
+          "class_name": "FeedbackRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "FeedbackVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /feedback/getList"
+        },
+        {
+          "id": "FeedbackRestApi.edit",
+          "class_name": "FeedbackRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "FeedbackVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /feedback/edit"
+        },
+        {
+          "id": "FeedbackRestApi.delete",
+          "class_name": "FeedbackRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<FeedbackVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /feedback/deleteBatch"
+        },
+        {
+          "id": "IndexRestApi.init",
+          "class_name": "IndexRestApi",
+          "method_name": "init",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/init"
+        },
+        {
+          "id": "IndexRestApi.getVisitByWeek",
+          "class_name": "IndexRestApi",
+          "method_name": "getVisitByWeek",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getVisitByWeek"
+        },
+        {
+          "id": "IndexRestApi.getBlogCountByTag",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogCountByTag",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogCountByTag"
+        },
+        {
+          "id": "IndexRestApi.getBlogCountByBlogSort",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogCountByBlogSort",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogCountByBlogSort"
+        },
+        {
+          "id": "IndexRestApi.getBlogContributeCount",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogContributeCount",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogContributeCount"
+        },
+        {
+          "id": "LinkRestApi.getList",
+          "class_name": "LinkRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "LinkPageDTO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /link/getList"
+        },
+        {
+          "id": "LinkRestApi.add",
+          "class_name": "LinkRestApi",
+          "method_name": "add",
+          "param_types": [
+            "LinkVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /link/add"
+        },
+        {
+          "id": "LinkRestApi.edit",
+          "class_name": "LinkRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "LinkVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /link/edit"
+        },
+        {
+          "id": "LinkRestApi.delete",
+          "class_name": "LinkRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "LinkVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /link/delete"
+        },
+        {
+          "id": "LinkRestApi.stick",
+          "class_name": "LinkRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "LinkVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /link/stick"
+        },
+        {
+          "id": "LoginRestApi.login",
+          "class_name": "LoginRestApi",
+          "method_name": "login",
+          "param_types": [
+            "String",
+            "String",
+            "Boolean"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /auth/login"
+        },
+        {
+          "id": "LoginRestApi.info",
+          "class_name": "LoginRestApi",
+          "method_name": "info",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /auth/info"
+        },
+        {
+          "id": "LoginRestApi.getMenu",
+          "class_name": "LoginRestApi",
+          "method_name": "getMenu",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /auth/getMenu"
+        },
+        {
+          "id": "LoginRestApi.getWebSiteName",
+          "class_name": "LoginRestApi",
+          "method_name": "getWebSiteName",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /auth/getWebSiteName"
+        },
+        {
+          "id": "LoginRestApi.logout",
+          "class_name": "LoginRestApi",
+          "method_name": "logout",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /auth/logout"
+        },
+        {
+          "id": "LogRestApi.getLogList",
+          "class_name": "LogRestApi",
+          "method_name": "getLogList",
+          "param_types": [
+            "SysLogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /log/getLogList"
+        },
+        {
+          "id": "LogRestApi.getExceptionList",
+          "class_name": "LogRestApi",
+          "method_name": "getExceptionList",
+          "param_types": [
+            "ExceptionLogVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /log/getExceptionList"
+        },
+        {
+          "id": "PictureRestApi.getList",
+          "class_name": "PictureRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "PictureVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /picture/getList"
+        },
+        {
+          "id": "PictureRestApi.add",
+          "class_name": "PictureRestApi",
+          "method_name": "add",
+          "param_types": [
+            "List<PictureVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /picture/add"
+        },
+        {
+          "id": "PictureRestApi.edit",
+          "class_name": "PictureRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "PictureVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /picture/edit"
+        },
+        {
+          "id": "PictureRestApi.delete",
+          "class_name": "PictureRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "PictureVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /picture/delete"
+        },
+        {
+          "id": "PictureRestApi.setCover",
+          "class_name": "PictureRestApi",
+          "method_name": "setCover",
+          "param_types": [
+            "PictureVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /picture/setCover"
+        },
+        {
+          "id": "PictureSortRestApi.getList",
+          "class_name": "PictureSortRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/getList"
+        },
+        {
+          "id": "PictureSortRestApi.add",
+          "class_name": "PictureSortRestApi",
+          "method_name": "add",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/add"
+        },
+        {
+          "id": "PictureSortRestApi.edit",
+          "class_name": "PictureSortRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/edit"
+        },
+        {
+          "id": "PictureSortRestApi.delete",
+          "class_name": "PictureSortRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/delete"
+        },
+        {
+          "id": "PictureSortRestApi.stick",
+          "class_name": "PictureSortRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/stick"
+        },
+        {
+          "id": "PictureSortRestApi.getPictureSortByUid",
+          "class_name": "PictureSortRestApi",
+          "method_name": "getPictureSortByUid",
+          "param_types": [
+            "PictureSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /pictureSort/getPictureSortByUid"
+        },
+        {
+          "id": "ResourceSortRestApi.getList",
+          "class_name": "ResourceSortRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "ResourceSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /resourceSort/getList"
+        },
+        {
+          "id": "ResourceSortRestApi.add",
+          "class_name": "ResourceSortRestApi",
+          "method_name": "add",
+          "param_types": [
+            "ResourceSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /resourceSort/add"
+        },
+        {
+          "id": "ResourceSortRestApi.edit",
+          "class_name": "ResourceSortRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "ResourceSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /resourceSort/edit"
+        },
+        {
+          "id": "ResourceSortRestApi.delete",
+          "class_name": "ResourceSortRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<ResourceSortVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /resourceSort/deleteBatch"
+        },
+        {
+          "id": "ResourceSortRestApi.stick",
+          "class_name": "ResourceSortRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "ResourceSortVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /resourceSort/stick"
+        },
+        {
+          "id": "RoleRestApi.getList",
+          "class_name": "RoleRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "RolePageDTO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /role/getList"
+        },
+        {
+          "id": "RoleRestApi.add",
+          "class_name": "RoleRestApi",
+          "method_name": "add",
+          "param_types": [
+            "RoleVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /role/add"
+        },
+        {
+          "id": "RoleRestApi.update",
+          "class_name": "RoleRestApi",
+          "method_name": "update",
+          "param_types": [
+            "RoleVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /role/edit"
+        },
+        {
+          "id": "RoleRestApi.delete",
+          "class_name": "RoleRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "RoleVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /role/delete"
+        },
+        {
+          "id": "SearchIndexRestApi.initElasticIndex",
+          "class_name": "SearchIndexRestApi",
+          "method_name": "initElasticIndex",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/initElasticIndex"
+        },
+        {
+          "id": "SearchIndexRestApi.initSolrIndex",
+          "class_name": "SearchIndexRestApi",
+          "method_name": "initSolrIndex",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/initSolrIndex"
+        },
+        {
+          "id": "ServerMonitorRestApi.getInfo",
+          "class_name": "ServerMonitorRestApi",
+          "method_name": "getInfo",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /monitor/getServerInfo"
+        },
+        {
+          "id": "StudyVideoRestApi.getList",
+          "class_name": "StudyVideoRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "StudyVideoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /studyVideo/getList"
+        },
+        {
+          "id": "StudyVideoRestApi.add",
+          "class_name": "StudyVideoRestApi",
+          "method_name": "add",
+          "param_types": [
+            "StudyVideoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /studyVideo/add"
+        },
+        {
+          "id": "StudyVideoRestApi.edit",
+          "class_name": "StudyVideoRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "StudyVideoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /studyVideo/edit"
+        },
+        {
+          "id": "StudyVideoRestApi.deleteBatch",
+          "class_name": "StudyVideoRestApi",
+          "method_name": "deleteBatch",
+          "param_types": [
+            "List<StudyVideoVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /studyVideo/deleteBatch"
+        },
+        {
+          "id": "SubjectItemRestApi.getList",
+          "class_name": "SubjectItemRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SubjectItemVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subjectItem/getList"
+        },
+        {
+          "id": "SubjectItemRestApi.add",
+          "class_name": "SubjectItemRestApi",
+          "method_name": "add",
+          "param_types": [
+            "List<SubjectItemVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subjectItem/add"
+        },
+        {
+          "id": "SubjectItemRestApi.edit",
+          "class_name": "SubjectItemRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "List<SubjectItemVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subjectItem/edit"
+        },
+        {
+          "id": "SubjectItemRestApi.delete",
+          "class_name": "SubjectItemRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<SubjectItemVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subjectItem/deleteBatch"
+        },
+        {
+          "id": "SubjectItemRestApi.sortByCreateTime",
+          "class_name": "SubjectItemRestApi",
+          "method_name": "sortByCreateTime",
+          "param_types": [
+            "String",
+            "Boolean"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subjectItem/sortByCreateTime"
+        },
+        {
+          "id": "SubjectRestApi.getList",
+          "class_name": "SubjectRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SubjectVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/getList"
+        },
+        {
+          "id": "SubjectRestApi.add",
+          "class_name": "SubjectRestApi",
+          "method_name": "add",
+          "param_types": [
+            "SubjectVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/add"
+        },
+        {
+          "id": "SubjectRestApi.edit",
+          "class_name": "SubjectRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "SubjectVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/edit"
+        },
+        {
+          "id": "SubjectRestApi.delete",
+          "class_name": "SubjectRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<SubjectVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/deleteBatch"
+        },
+        {
+          "id": "SysDictDataRestApi.getList",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SysDictDataVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/getList"
+        },
+        {
+          "id": "SysDictDataRestApi.add",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "add",
+          "param_types": [
+            "SysDictDataVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/add"
+        },
+        {
+          "id": "SysDictDataRestApi.edit",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "SysDictDataVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/edit"
+        },
+        {
+          "id": "SysDictDataRestApi.delete",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<SysDictDataVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/deleteBatch"
+        },
+        {
+          "id": "SysDictDataRestApi.getListByDictType",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "getListByDictType",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/getListByDictType"
+        },
+        {
+          "id": "SysDictDataRestApi.getListByDictTypeList",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "getListByDictTypeList",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/getListByDictTypeList"
+        },
+        {
+          "id": "SysDictTypeRestApi.getList",
+          "class_name": "SysDictTypeRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SysDictTypeVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictType/getList"
+        },
+        {
+          "id": "SysDictTypeRestApi.add",
+          "class_name": "SysDictTypeRestApi",
+          "method_name": "add",
+          "param_types": [
+            "SysDictTypeVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictType/add"
+        },
+        {
+          "id": "SysDictTypeRestApi.edit",
+          "class_name": "SysDictTypeRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "SysDictTypeVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictType/edit"
+        },
+        {
+          "id": "SysDictTypeRestApi.delete",
+          "class_name": "SysDictTypeRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<SysDictTypeVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictType/deleteBatch"
+        },
+        {
+          "id": "SysParamsRestApi.getList",
+          "class_name": "SysParamsRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SysParamsPageDTO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysParams/getList"
+        },
+        {
+          "id": "SysParamsRestApi.add",
+          "class_name": "SysParamsRestApi",
+          "method_name": "add",
+          "param_types": [
+            "SysParamsVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysParams/add"
+        },
+        {
+          "id": "SysParamsRestApi.edit",
+          "class_name": "SysParamsRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "SysParamsVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysParams/edit"
+        },
+        {
+          "id": "SysParamsRestApi.delete",
+          "class_name": "SysParamsRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<SysParamsVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysParams/deleteBatch"
+        },
+        {
+          "id": "SystemConfigRestApi.getSystemConfig",
+          "class_name": "SystemConfigRestApi",
+          "method_name": "getSystemConfig",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /systemConfig/getSystemConfig"
+        },
+        {
+          "id": "SystemConfigRestApi.cleanRedisByKey",
+          "class_name": "SystemConfigRestApi",
+          "method_name": "cleanRedisByKey",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /systemConfig/cleanRedisByKey"
+        },
+        {
+          "id": "SystemConfigRestApi.editSystemConfig",
+          "class_name": "SystemConfigRestApi",
+          "method_name": "editSystemConfig",
+          "param_types": [
+            "SystemConfigVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /systemConfig/editSystemConfig"
+        },
+        {
+          "id": "SystemRestApi.getMe",
+          "class_name": "SystemRestApi",
+          "method_name": "getMe",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /system/getMe"
+        },
+        {
+          "id": "SystemRestApi.editMe",
+          "class_name": "SystemRestApi",
+          "method_name": "editMe",
+          "param_types": [
+            "AdminVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /system/editMe"
+        },
+        {
+          "id": "SystemRestApi.changePwd",
+          "class_name": "SystemRestApi",
+          "method_name": "changePwd",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /system/changePwd"
+        },
+        {
+          "id": "TagRestApi.getList",
+          "class_name": "TagRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "TagVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/getList"
+        },
+        {
+          "id": "TagRestApi.add",
+          "class_name": "TagRestApi",
+          "method_name": "add",
+          "param_types": [
+            "TagVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/add"
+        },
+        {
+          "id": "TagRestApi.edit",
+          "class_name": "TagRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "TagVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/edit"
+        },
+        {
+          "id": "TagRestApi.delete",
+          "class_name": "TagRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "List<TagVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/deleteBatch"
+        },
+        {
+          "id": "TagRestApi.stick",
+          "class_name": "TagRestApi",
+          "method_name": "stick",
+          "param_types": [
+            "TagVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/stick"
+        },
+        {
+          "id": "TagRestApi.tagSortByClickCount",
+          "class_name": "TagRestApi",
+          "method_name": "tagSortByClickCount",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/tagSortByClickCount"
+        },
+        {
+          "id": "TagRestApi.tagSortByCite",
+          "class_name": "TagRestApi",
+          "method_name": "tagSortByCite",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /tag/tagSortByCite"
+        },
+        {
+          "id": "TodoRestApi.getList",
+          "class_name": "TodoRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "TodoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /todo/getList"
+        },
+        {
+          "id": "TodoRestApi.add",
+          "class_name": "TodoRestApi",
+          "method_name": "add",
+          "param_types": [
+            "TodoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /todo/add"
+        },
+        {
+          "id": "TodoRestApi.edit",
+          "class_name": "TodoRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "TodoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /todo/edit"
+        },
+        {
+          "id": "TodoRestApi.delete",
+          "class_name": "TodoRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "TodoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /todo/delete"
+        },
+        {
+          "id": "TodoRestApi.toggleAll",
+          "class_name": "TodoRestApi",
+          "method_name": "toggleAll",
+          "param_types": [
+            "TodoVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /todo/toggleAll"
+        },
+        {
+          "id": "UserRestApi.getList",
+          "class_name": "UserRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /user/getList"
+        },
+        {
+          "id": "UserRestApi.add",
+          "class_name": "UserRestApi",
+          "method_name": "add",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /user/add"
+        },
+        {
+          "id": "UserRestApi.edit",
+          "class_name": "UserRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /user/edit"
+        },
+        {
+          "id": "UserRestApi.delete",
+          "class_name": "UserRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /user/delete"
+        },
+        {
+          "id": "UserRestApi.resetUserPassword",
+          "class_name": "UserRestApi",
+          "method_name": "resetUserPassword",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /user/resetUserPassword"
+        },
+        {
+          "id": "WebConfigRestApi.getWebConfig",
+          "class_name": "WebConfigRestApi",
+          "method_name": "getWebConfig",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /webConfig/getWebConfig"
+        },
+        {
+          "id": "WebConfigRestApi.editWebConfig",
+          "class_name": "WebConfigRestApi",
+          "method_name": "editWebConfig",
+          "param_types": [
+            "WebConfigVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /webConfig/editWebConfig"
+        },
+        {
+          "id": "WebNavbarRestApi.getList",
+          "class_name": "WebNavbarRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "WebNavbarVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /webNavbar/getList"
+        },
+        {
+          "id": "WebNavbarRestApi.getAllList",
+          "class_name": "WebNavbarRestApi",
+          "method_name": "getAllList",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /webNavbar/getAllList"
+        },
+        {
+          "id": "WebNavbarRestApi.add",
+          "class_name": "WebNavbarRestApi",
+          "method_name": "add",
+          "param_types": [
+            "WebNavbarVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /webNavbar/add"
+        },
+        {
+          "id": "WebNavbarRestApi.edit",
+          "class_name": "WebNavbarRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "WebNavbarVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /webNavbar/edit"
+        },
+        {
+          "id": "WebNavbarRestApi.delete",
+          "class_name": "WebNavbarRestApi",
+          "method_name": "delete",
+          "param_types": [
+            "WebNavbarVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /webNavbar/delete"
+        },
+        {
+          "id": "WebVisitRestApi.getList",
+          "class_name": "WebVisitRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "WebVisitVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /webVisit/getList"
+        }
+      ]
+    },
+    "mogu_picture": {
+      "exposed_interfaces": [
+        {
+          "id": "FileRestApi.cropperPicture",
+          "class_name": "FileRestApi",
+          "method_name": "cropperPicture",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /file/cropperPicture"
+        },
+        {
+          "id": "FileRestApi.getPicture",
+          "class_name": "FileRestApi",
+          "method_name": "getPicture",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /file/getPicture"
+        },
+        {
+          "id": "FileRestApi.uploadPics",
+          "class_name": "FileRestApi",
+          "method_name": "uploadPics",
+          "param_types": [
+            "List<MultipartFile>"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "POST /file/pictures"
+        },
+        {
+          "id": "FileRestApi.uploadPicsByUrl",
+          "class_name": "FileRestApi",
+          "method_name": "uploadPicsByUrl",
+          "param_types": [
+            "FileVO"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "POST /file/uploadPicsByUrl"
+        },
+        {
+          "id": "FileRestApi.ckeditorUploadFile",
+          "class_name": "FileRestApi",
+          "method_name": "ckeditorUploadFile",
+          "param_types": [
+            "String",
+            "List<MultipartFile>"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "POST /file/ckeditorUploadFile"
+        },
+        {
+          "id": "FileRestApi.ckeditorUploadCopyFile",
+          "class_name": "FileRestApi",
+          "method_name": "ckeditorUploadCopyFile",
+          "param_types": [],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "POST /file/ckeditorUploadCopyFile"
+        },
+        {
+          "id": "FileRestApi.ckeditorUploadToolFile",
+          "class_name": "FileRestApi",
+          "method_name": "ckeditorUploadToolFile",
+          "param_types": [
+            "String",
+            "List<MultipartFile>"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "POST /file/ckeditorUploadToolFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.createFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "createFile",
+          "param_types": [
+            "NetworkDisk"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/createFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.getFileList",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "getFileList",
+          "param_types": [
+            "NetworkDisk"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/getFileList"
+        },
+        {
+          "id": "NetworkDiskRestApi.edit",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "NetworkDiskVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/edit"
+        },
+        {
+          "id": "NetworkDiskRestApi.batchDeleteFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "batchDeleteFile",
+          "param_types": [
+            "List<NetworkDiskVO>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/batchDeleteFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.deleteFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "deleteFile",
+          "param_types": [
+            "NetworkDiskVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/deleteFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.unzipFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "unzipFile",
+          "param_types": [
+            "NetworkDisk"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/unzipFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.moveFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "moveFile",
+          "param_types": [
+            "NetworkDiskVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/moveFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.batchMoveFile",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "batchMoveFile",
+          "param_types": [
+            "NetworkDiskVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/batchMoveFile"
+        },
+        {
+          "id": "NetworkDiskRestApi.selectFileByFileType",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "selectFileByFileType",
+          "param_types": [
+            "NetworkDisk"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /networkDisk/selectFileByFileType"
+        },
+        {
+          "id": "NetworkDiskRestApi.getFileTree",
+          "class_name": "NetworkDiskRestApi",
+          "method_name": "getFileTree",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /networkDisk/getFileTree"
+        },
+        {
+          "id": "StorageRestApi.initStorageSize",
+          "class_name": "StorageRestApi",
+          "method_name": "initStorageSize",
+          "param_types": [
+            "String",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /storage/initStorageSize"
+        },
+        {
+          "id": "StorageRestApi.editStorageSize",
+          "class_name": "StorageRestApi",
+          "method_name": "editStorageSize",
+          "param_types": [
+            "String",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /storage/editStorageSize"
+        },
+        {
+          "id": "StorageRestApi.getStorageByAdminUid",
+          "class_name": "StorageRestApi",
+          "method_name": "getStorageByAdminUid",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /storage/getStorageByAdminUid"
+        },
+        {
+          "id": "StorageRestApi.uploadFile",
+          "class_name": "StorageRestApi",
+          "method_name": "uploadFile",
+          "param_types": [
+            "NetworkDisk",
+            "List<MultipartFile>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /storage/uploadFile"
+        },
+        {
+          "id": "StorageRestApi.getStorage",
+          "class_name": "StorageRestApi",
+          "method_name": "getStorage",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /storage/getStorage"
+        }
+      ]
+    },
+    "mogu_search": {
+      "exposed_interfaces": [
+        {
+          "id": "ElasticSearchRestApi.searchBlog",
+          "class_name": "ElasticSearchRestApi",
+          "method_name": "searchBlog",
+          "param_types": [
+            "String",
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/elasticSearchBlog"
+        },
+        {
+          "id": "ElasticSearchRestApi.deleteElasticSearchByUids",
+          "class_name": "ElasticSearchRestApi",
+          "method_name": "deleteElasticSearchByUids",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/deleteElasticSearchByUids"
+        },
+        {
+          "id": "ElasticSearchRestApi.deleteElasticSearchByUid",
+          "class_name": "ElasticSearchRestApi",
+          "method_name": "deleteElasticSearchByUid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/deleteElasticSearchByUid"
+        },
+        {
+          "id": "ElasticSearchRestApi.addElasticSearchIndexByUid",
+          "class_name": "ElasticSearchRestApi",
+          "method_name": "addElasticSearchIndexByUid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/addElasticSearchIndexByUid"
+        },
+        {
+          "id": "ElasticSearchRestApi.initElasticSearchIndex",
+          "class_name": "ElasticSearchRestApi",
+          "method_name": "initElasticSearchIndex",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /search/initElasticSearchIndex"
+        }
+      ]
+    },
+    "mogu_sms": {
+      "exposed_interfaces": [
+        {
+          "id": "BlogListener.updateRedis",
+          "class_name": "BlogListener",
+          "method_name": "updateRedis",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "mogu.blog"
+        },
+        {
+          "id": "MailListener.sendMail",
+          "class_name": "MailListener",
+          "method_name": "sendMail",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "mogu.email"
+        }
+      ]
+    },
+    "mogu_spider": {
+      "exposed_interfaces": [
+        {
+          "id": "BlogSpiderRestApi.startSpiderCsdn",
+          "class_name": "BlogSpiderRestApi",
+          "method_name": "startSpiderCsdn",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /spider/startSpiderCsdn"
+        },
+        {
+          "id": "BlogSpiderRestApi.stopSpiderCsdn",
+          "class_name": "BlogSpiderRestApi",
+          "method_name": "stopSpiderCsdn",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /spider/stopSpiderCsdn"
+        },
+        {
+          "id": "PictureSpiderRestApi.spiderPicture",
+          "class_name": "PictureSpiderRestApi",
+          "method_name": "spiderPicture",
+          "param_types": [
+            "PictureSpider"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /spider/spiderPicture"
+        }
+      ]
+    },
+    "mogu_web": {
+      "exposed_interfaces": [
+        {
+          "id": "FreemarkerController.getAllHtml",
+          "class_name": "FreemarkerController",
+          "method_name": "getAllHtml",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "ANY /freemarker/getAllHtml"
+        },
+        {
+          "id": "AboutMeRestApi.getMe",
+          "class_name": "AboutMeRestApi",
+          "method_name": "getMe",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /about/getMe"
+        },
+        {
+          "id": "AboutMeRestApi.getContact",
+          "class_name": "AboutMeRestApi",
+          "method_name": "getContact",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /about/getContact"
+        },
+        {
+          "id": "AuthRestApi.renderAuth",
+          "class_name": "AuthRestApi",
+          "method_name": "renderAuth",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "ANY /oauth/render"
+        },
+        {
+          "id": "AuthRestApi.login",
+          "class_name": "AuthRestApi",
+          "method_name": "login",
+          "param_types": [
+            "String",
+            "AuthCallback"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "ANY /oauth/callback/{source}"
+        },
+        {
+          "id": "AuthRestApi.decryptData",
+          "class_name": "AuthRestApi",
+          "method_name": "decryptData",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /oauth/decryptData"
+        },
+        {
+          "id": "AuthRestApi.revokeAuth",
+          "class_name": "AuthRestApi",
+          "method_name": "revokeAuth",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "ANY /oauth/revoke/{source}/{token}"
+        },
+        {
+          "id": "AuthRestApi.refreshAuth",
+          "class_name": "AuthRestApi",
+          "method_name": "refreshAuth",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Object",
+          "protocol": "REST",
+          "endpoint": "ANY /oauth/refresh/{source}"
+        },
+        {
+          "id": "AuthRestApi.verifyUser",
+          "class_name": "AuthRestApi",
+          "method_name": "verifyUser",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /oauth/verify/{accessToken}"
+        },
+        {
+          "id": "AuthRestApi.deleteUserAccessToken",
+          "class_name": "AuthRestApi",
+          "method_name": "deleteUserAccessToken",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "ANY /oauth/delete/{accessToken}"
+        },
+        {
+          "id": "AuthRestApi.getSystemConfig",
+          "class_name": "AuthRestApi",
+          "method_name": "getSystemConfig",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /oauth/getSystemConfig"
+        },
+        {
+          "id": "AuthRestApi.editUser",
+          "class_name": "AuthRestApi",
+          "method_name": "editUser",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /oauth/editUser"
+        },
+        {
+          "id": "AuthRestApi.updateUserPwd",
+          "class_name": "AuthRestApi",
+          "method_name": "updateUserPwd",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /oauth/updateUserPwd"
+        },
+        {
+          "id": "AuthRestApi.replyBlogLink",
+          "class_name": "AuthRestApi",
+          "method_name": "replyBlogLink",
+          "param_types": [
+            "LinkVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /oauth/replyBlogLink"
+        },
+        {
+          "id": "AuthRestApi.getFeedbackList",
+          "class_name": "AuthRestApi",
+          "method_name": "getFeedbackList",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /oauth/getFeedbackList"
+        },
+        {
+          "id": "AuthRestApi.edit",
+          "class_name": "AuthRestApi",
+          "method_name": "edit",
+          "param_types": [
+            "FeedbackVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /oauth/addFeedback"
+        },
+        {
+          "id": "AuthRestApi.bindUserEmail",
+          "class_name": "AuthRestApi",
+          "method_name": "bindUserEmail",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /oauth/bindUserEmail/{token}/{code}"
+        },
+        {
+          "id": "BlogContentRestApi.getBlogByUid",
+          "class_name": "BlogContentRestApi",
+          "method_name": "getBlogByUid",
+          "param_types": [
+            "String",
+            "Integer"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /content/getBlogByUid"
+        },
+        {
+          "id": "BlogContentRestApi.getBlogPraiseCountByUid",
+          "class_name": "BlogContentRestApi",
+          "method_name": "getBlogPraiseCountByUid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /content/getBlogPraiseCountByUid"
+        },
+        {
+          "id": "BlogContentRestApi.praiseBlogByUid",
+          "class_name": "BlogContentRestApi",
+          "method_name": "praiseBlogByUid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /content/praiseBlogByUid"
+        },
+        {
+          "id": "BlogContentRestApi.getSameBlogByTagUid",
+          "class_name": "BlogContentRestApi",
+          "method_name": "getSameBlogByTagUid",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /content/getSameBlogByTagUid"
+        },
+        {
+          "id": "BlogContentRestApi.getSameBlogByBlogUid",
+          "class_name": "BlogContentRestApi",
+          "method_name": "getSameBlogByBlogUid",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /content/getSameBlogByBlogUid"
+        },
+        {
+          "id": "ClassifyRestApi.getBlogSortList",
+          "class_name": "ClassifyRestApi",
+          "method_name": "getBlogSortList",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /classify/getBlogSortList"
+        },
+        {
+          "id": "ClassifyRestApi.getArticleByBlogSortUid",
+          "class_name": "ClassifyRestApi",
+          "method_name": "getArticleByBlogSortUid",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /classify/getArticleByBlogSortUid"
+        },
+        {
+          "id": "CommentRestApi.getList",
+          "class_name": "CommentRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/getList"
+        },
+        {
+          "id": "CommentRestApi.getListByApp",
+          "class_name": "CommentRestApi",
+          "method_name": "getListByApp",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/getListByApp"
+        },
+        {
+          "id": "CommentRestApi.getListByUser",
+          "class_name": "CommentRestApi",
+          "method_name": "getListByUser",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/getListByUser"
+        },
+        {
+          "id": "CommentRestApi.getPraiseListByUser",
+          "class_name": "CommentRestApi",
+          "method_name": "getPraiseListByUser",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/getPraiseListByUser"
+        },
+        {
+          "id": "CommentRestApi.add",
+          "class_name": "CommentRestApi",
+          "method_name": "add",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/add"
+        },
+        {
+          "id": "CommentRestApi.reportComment",
+          "class_name": "CommentRestApi",
+          "method_name": "reportComment",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/report"
+        },
+        {
+          "id": "CommentRestApi.deleteBatch",
+          "class_name": "CommentRestApi",
+          "method_name": "deleteBatch",
+          "param_types": [
+            "CommentVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/delete"
+        },
+        {
+          "id": "CommentRestApi.bindUserEmail",
+          "class_name": "CommentRestApi",
+          "method_name": "bindUserEmail",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /web/comment/closeEmailNotification/{userUid}"
+        },
+        {
+          "id": "CommentRestApi.getUserReceiveCommentCount",
+          "class_name": "CommentRestApi",
+          "method_name": "getUserReceiveCommentCount",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /web/comment/getUserReceiveCommentCount"
+        },
+        {
+          "id": "CommentRestApi.readUserReceiveCommentCount",
+          "class_name": "CommentRestApi",
+          "method_name": "readUserReceiveCommentCount",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /web/comment/readUserReceiveCommentCount"
+        },
+        {
+          "id": "IndexRestApi.getBlogByLevel",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogByLevel",
+          "param_types": [
+            "Integer",
+            "Long",
+            "Integer"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogByLevel"
+        },
+        {
+          "id": "IndexRestApi.getHotBlog",
+          "class_name": "IndexRestApi",
+          "method_name": "getHotBlog",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getHotBlog"
+        },
+        {
+          "id": "IndexRestApi.getNewBlog",
+          "class_name": "IndexRestApi",
+          "method_name": "getNewBlog",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getNewBlog"
+        },
+        {
+          "id": "IndexRestApi.getBlogBySearch",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogBySearch",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogBySearch"
+        },
+        {
+          "id": "IndexRestApi.getBlogByTime",
+          "class_name": "IndexRestApi",
+          "method_name": "getBlogByTime",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getBlogByTime"
+        },
+        {
+          "id": "IndexRestApi.getHotTag",
+          "class_name": "IndexRestApi",
+          "method_name": "getHotTag",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getHotTag"
+        },
+        {
+          "id": "IndexRestApi.getLink",
+          "class_name": "IndexRestApi",
+          "method_name": "getLink",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getLink"
+        },
+        {
+          "id": "IndexRestApi.addLinkCount",
+          "class_name": "IndexRestApi",
+          "method_name": "addLinkCount",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/addLinkCount"
+        },
+        {
+          "id": "IndexRestApi.getWebConfig",
+          "class_name": "IndexRestApi",
+          "method_name": "getWebConfig",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getWebConfig"
+        },
+        {
+          "id": "IndexRestApi.getWebNavbar",
+          "class_name": "IndexRestApi",
+          "method_name": "getWebNavbar",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/getWebNavbar"
+        },
+        {
+          "id": "IndexRestApi.recorderVisitPage",
+          "class_name": "IndexRestApi",
+          "method_name": "recorderVisitPage",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /index/recorderVisitPage"
+        },
+        {
+          "id": "LoginRestApi.login",
+          "class_name": "LoginRestApi",
+          "method_name": "login",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /login/login"
+        },
+        {
+          "id": "LoginRestApi.register",
+          "class_name": "LoginRestApi",
+          "method_name": "register",
+          "param_types": [
+            "UserVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /login/register"
+        },
+        {
+          "id": "LoginRestApi.bindUserEmail",
+          "class_name": "LoginRestApi",
+          "method_name": "bindUserEmail",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /login/activeUser/{token}"
+        },
+        {
+          "id": "LoginRestApi.logout",
+          "class_name": "LoginRestApi",
+          "method_name": "logout",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /login/logout"
+        },
+        {
+          "id": "ResourceRestApi.getBlogByUid",
+          "class_name": "ResourceRestApi",
+          "method_name": "getBlogByUid",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /resource/getStudyVideoBySort"
+        },
+        {
+          "id": "SearchRestApi.sqlSearchBlog",
+          "class_name": "SearchRestApi",
+          "method_name": "sqlSearchBlog",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/sqlSearchBlog"
+        },
+        {
+          "id": "SearchRestApi.searchBlogByTag",
+          "class_name": "SearchRestApi",
+          "method_name": "searchBlogByTag",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/searchBlogByTag"
+        },
+        {
+          "id": "SearchRestApi.searchBlogBySort",
+          "class_name": "SearchRestApi",
+          "method_name": "searchBlogBySort",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/searchBlogBySort"
+        },
+        {
+          "id": "SearchRestApi.searchBlogByAuthor",
+          "class_name": "SearchRestApi",
+          "method_name": "searchBlogByAuthor",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/searchBlogByAuthor"
+        },
+        {
+          "id": "SearchRestApi.getSearchModel",
+          "class_name": "SearchRestApi",
+          "method_name": "getSearchModel",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /search/getSearchModel"
+        },
+        {
+          "id": "SortRestApi.getSortList",
+          "class_name": "SortRestApi",
+          "method_name": "getSortList",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /sort/getSortList"
+        },
+        {
+          "id": "SortRestApi.getArticleByMonth",
+          "class_name": "SortRestApi",
+          "method_name": "getArticleByMonth",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /sort/getArticleByMonth"
+        },
+        {
+          "id": "SubjectRestApi.getList",
+          "class_name": "SubjectRestApi",
+          "method_name": "getList",
+          "param_types": [
+            "SubjectVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/getList"
+        },
+        {
+          "id": "SubjectRestApi.getItemList",
+          "class_name": "SubjectRestApi",
+          "method_name": "getItemList",
+          "param_types": [
+            "SubjectItemVO"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /subject/getItemList"
+        },
+        {
+          "id": "SysDictDataRestApi.getListByDictType",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "getListByDictType",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/getListByDictType"
+        },
+        {
+          "id": "SysDictDataRestApi.getListByDictTypeList",
+          "class_name": "SysDictDataRestApi",
+          "method_name": "getListByDictTypeList",
+          "param_types": [
+            "List<String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /sysDictData/getListByDictTypeList"
+        },
+        {
+          "id": "TagRestApi.getTagList",
+          "class_name": "TagRestApi",
+          "method_name": "getTagList",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /tag/getTagList"
+        },
+        {
+          "id": "TagRestApi.getArticleByTagUid",
+          "class_name": "TagRestApi",
+          "method_name": "getArticleByTagUid",
+          "param_types": [
+            "String",
+            "Long",
+            "Long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /tag/getArticleByTagUid"
+        },
+        {
+          "id": "WechatRestApi.wechatCheck",
+          "class_name": "WechatRestApi",
+          "method_name": "wechatCheck",
+          "param_types": [
+            "String",
+            "String",
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /wechat/wechatCheck"
+        },
+        {
+          "id": "WechatRestApi.index",
+          "class_name": "WechatRestApi",
+          "method_name": "index",
+          "param_types": [
+            "Map<String,String>"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /wechat/wechatCheck"
+        },
+        {
+          "id": "WechatRestApi.getWechatOrCodeTicket",
+          "class_name": "WechatRestApi",
+          "method_name": "getWechatOrCodeTicket",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /wechat/getWechatOrCodeTicket"
+        },
+        {
+          "id": "WechatRestApi.getUserLoginStatus",
+          "class_name": "WechatRestApi",
+          "method_name": "getUserLoginStatus",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /wechat/getUserLoginStatus"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "mogu_admin",
+      "src_class": "AdminRestApi",
+      "src_method": "add",
+      "dst_service": "mogu_picture",
+      "dst_class": "StorageRestApi",
+      "dst_interface_id": "StorageRestApi.initStorageSize",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/AdminRestApi.java:64 return adminService.addAdmin(adminVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/StorageRestApi.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "AdminRestApi",
+      "src_method": "edit",
+      "dst_service": "mogu_picture",
+      "dst_class": "StorageRestApi",
+      "dst_interface_id": "StorageRestApi.editStorageSize",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/AdminRestApi.java:74 return adminService.editAdmin(adminVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/StorageRestApi.java:52"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "AdminRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/AdminRestApi.java:44 return adminService.getList(adminVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "AdminRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "StorageRestApi",
+      "dst_interface_id": "StorageRestApi.getStorageByAdminUid",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/AdminRestApi.java:44 return adminService.getList(adminVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/StorageRestApi.java:63"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "add",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:64 return blogService.addBlog(blogVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "delete",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:102 return blogService.deleteBlog(blogVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "deleteBatch",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:110 return blogService.deleteBatchBlog(blogVoList); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "edit",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:84 return blogService.editBlog(blogVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "editBatch",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:92 return blogService.editBatch(blogVOList); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:52 return ResultUtil.successWithData(blogService.getPageList(blogVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "BlogRestApi",
+      "src_method": "uploadPics",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/BlogRestApi.java:73 return blogService.uploadLocalBlog(filedatas); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "CommentRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/CommentRestApi.java:51 return ResultUtil.successWithData(commentService.getPageList(commentVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "CreatCodeRestApi",
+      "src_method": "validCode",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/CreatCodeRestApi.java:110 rabbitTemplate.convertAndSend(\"exchange.direct\", \"mogu.email\", map); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "LinkRestApi",
+      "src_method": "add",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/LinkRestApi.java:62 return linkService.addLink(linkVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "LinkRestApi",
+      "src_method": "edit",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/LinkRestApi.java:73 return linkService.editLink(linkVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "LinkRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/LinkRestApi.java:50 return ResultUtil.successWithData(linkService.getPageList(pageDTO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "LoginRestApi",
+      "src_method": "info",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/LoginRestApi.java:176 String pictureList = this.pictureFeignClient.getPicture(admin.getAvatar(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "PictureRestApi",
+      "src_method": "edit",
+      "dst_service": "mogu_sms",
+      "dst_class": "BlogListener",
+      "dst_interface_id": "BlogListener.updateRedis",
+      "protocol": "Messaging",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/PictureRestApi.java:71 return pictureService.editPicture(pictureVO); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:41"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "PictureRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/PictureRestApi.java:49 return ResultUtil.successWithData(pictureService.getPageList(pictureVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "PictureSortRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/PictureSortRestApi.java:50 return ResultUtil.result(SysConf.SUCCESS, pictureSortService.getPageList(pictureSortVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "ResourceSortRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/ResourceSortRestApi.java:50 return ResultUtil.successWithData(resourceSortService.getPageList(resourceSortVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "SearchIndexRestApi",
+      "src_method": "initElasticIndex",
+      "dst_service": "mogu_search",
+      "dst_class": "ElasticSearchRestApi",
+      "dst_interface_id": "ElasticSearchRestApi.initElasticSearchIndex",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/SearchIndexRestApi.java:41 String result = searchFeignClient.initElasticSearchIndex(); -> mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:100"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "StudyVideoRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/StudyVideoRestApi.java:51 return ResultUtil.successWithData(studyVideoService.getPageList(studyVideoVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "SubjectItemRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/SubjectItemRestApi.java:43 return ResultUtil.successWithData(subjectItemService.getPageList(subjectItemVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "SubjectRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/SubjectRestApi.java:49 return ResultUtil.successWithData(subjectService.getPageList(subjectVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "SystemRestApi",
+      "src_method": "getMe",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/SystemRestApi.java:39 return ResultUtil.successWithData(adminService.getMe()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "UserRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/UserRestApi.java:48 return ResultUtil.successWithData(userService.getPageList(userVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_admin",
+      "src_class": "WebConfigRestApi",
+      "src_method": "getWebConfig",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/WebConfigRestApi.java:37 return ResultUtil.successWithData(webConfigService.getWebConfig()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_picture",
+      "src_class": "FeignUtil",
+      "src_method": "getSystemConfigByWebToken",
+      "dst_service": "mogu_web",
+      "dst_class": "AuthRestApi",
+      "dst_interface_id": "AuthRestApi.getSystemConfig",
+      "protocol": "REST",
+      "evidence": "mogu_picture/src/main/java/com/moxi/mogublog/picture/util/FeignUtil.java:319 String resultStr = webFeignClient.getSystemConfig(token); -> mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:491"
+    },
+    {
+      "src_service": "mogu_picture",
+      "src_class": "FeignUtil",
+      "src_method": "getSystemConfigMap",
+      "dst_service": "mogu_admin",
+      "dst_class": "SystemConfigRestApi",
+      "dst_interface_id": "SystemConfigRestApi.getSystemConfig",
+      "protocol": "REST",
+      "evidence": "mogu_picture/src/main/java/com/moxi/mogublog/picture/util/FeignUtil.java:66 String resultStr = adminFeignClient.getSystemConfig(); -> mogu_admin/src/main/java/com/moxi/mogublog/admin/restapi/SystemConfigRestApi.java:35"
+    },
+    {
+      "src_service": "mogu_search",
+      "src_class": "ElasticSearchRestApi",
+      "src_method": "addElasticSearchIndexByUid",
+      "dst_service": "mogu_web",
+      "dst_class": "BlogContentRestApi",
+      "dst_interface_id": "BlogContentRestApi.getBlogByUid",
+      "protocol": "REST",
+      "evidence": "mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:87 String result = webFeignClient.getBlogByUid(uid); -> mogu_web/src/main/java/com/moxi/mogublog/web/restapi/BlogContentRestApi.java:70"
+    },
+    {
+      "src_service": "mogu_search",
+      "src_class": "ElasticSearchRestApi",
+      "src_method": "initElasticSearchIndex",
+      "dst_service": "mogu_web",
+      "dst_class": "IndexRestApi",
+      "dst_interface_id": "IndexRestApi.getBlogBySearch",
+      "protocol": "REST",
+      "evidence": "mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:111 String result = webFeignClient.getBlogBySearch(page, row); -> mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:90"
+    },
+    {
+      "src_service": "mogu_sms",
+      "src_class": "BlogListener",
+      "src_method": "updateRedis",
+      "dst_service": "mogu_web",
+      "dst_class": "SearchRestApi",
+      "dst_interface_id": "SearchRestApi.getSearchModel",
+      "protocol": "REST",
+      "evidence": "mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:59 String resultStr = webFeignClient.getSearchModel(); -> mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SearchRestApi.java:96"
+    },
+    {
+      "src_service": "mogu_sms",
+      "src_class": "BlogListener",
+      "src_method": "updateRedis",
+      "dst_service": "mogu_search",
+      "dst_class": "ElasticSearchRestApi",
+      "dst_interface_id": "ElasticSearchRestApi.deleteElasticSearchByUids",
+      "protocol": "REST",
+      "evidence": "mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:81 searchFeignClient.deleteElasticSearchByUids(uid); -> mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:65"
+    },
+    {
+      "src_service": "mogu_sms",
+      "src_class": "BlogListener",
+      "src_method": "updateRedis",
+      "dst_service": "mogu_search",
+      "dst_class": "ElasticSearchRestApi",
+      "dst_interface_id": "ElasticSearchRestApi.addElasticSearchIndexByUid",
+      "protocol": "REST",
+      "evidence": "mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:101 searchFeignClient.addElasticSearchIndexByUid(uid); -> mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:85"
+    },
+    {
+      "src_service": "mogu_sms",
+      "src_class": "BlogListener",
+      "src_method": "updateRedis",
+      "dst_service": "mogu_search",
+      "dst_class": "ElasticSearchRestApi",
+      "dst_interface_id": "ElasticSearchRestApi.deleteElasticSearchByUid",
+      "protocol": "REST",
+      "evidence": "mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/BlogListener.java:127 searchFeignClient.deleteElasticSearchByUid(uid); -> mogu_search/src/main/java/com/moxi/mogublog/search/restapi/ElasticSearchRestApi.java:78"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "FreemarkerController",
+      "src_method": "generateHtml",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/controller/FreemarkerController.java:143 map.put(\"webConfig\", webConfigService.getWebConfig()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "FreemarkerController",
+      "src_method": "getAllHtml",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/controller/FreemarkerController.java:189 List<Blog> hotBlogList = blogService.getBlogListByTop(SysConf.FIVE); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "FreemarkerController",
+      "src_method": "index",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/controller/FreemarkerController.java:101 map.put(\"webConfig\", webConfigService.getWebConfig()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "FreemarkerController",
+      "src_method": "setBlog",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/controller/FreemarkerController.java:272 pictureList = this.pictureFeignClient.getPicture(fileUids.toString(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AboutMeRestApi",
+      "src_method": "getContact",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AboutMeRestApi.java:52 return ResultUtil.result(SysConf.SUCCESS, webConfigService.getWebConfigByShowList()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AboutMeRestApi",
+      "src_method": "getMe",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AboutMeRestApi.java:45 return ResultUtil.result(SysConf.SUCCESS, adminService.getAdminByUser(SysConf.ADMIN)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "decryptData",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:383 String pictureList = this.pictureFeignClient.getPicture(user.getAvatar(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "edit",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:698 rabbitMqUtil.sendSimpleEmail(systemConfig.getEmail(), feedback); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "editUser",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:545 rabbitMqUtil.sendRegisterEmail(user, token); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "login",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:206 String pictureList = this.pictureFeignClient.getPicture(user.getAvatar(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "replyBlogLink",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:603 rabbitMqUtil.sendSimpleEmail(systemConfig.getEmail(), feedback); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "AuthRestApi",
+      "src_method": "updateUserPhoto",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.uploadPicsByUrl",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/AuthRestApi.java:292 String res = this.pictureFeignClient.uploadPicsByUrl(fileVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:97"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "BlogContentRestApi",
+      "src_method": "setPhotoListByBlog",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/BlogContentRestApi.java:169 String result = this.pictureFeignClient.getPicture(blog.getFileUid(), Constants.SYMBOL_COMMA); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "ClassifyRestApi",
+      "src_method": "getArticleByBlogSortUid",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/ClassifyRestApi.java:66 return ResultUtil.result(SysConf.SUCCESS, blogService.getListByBlogSortUid(blogSortUid, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "CommentRestApi",
+      "src_method": "add",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/CommentRestApi.java:570 rabbitMqUtil.sendCommentEmail(map); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "CommentRestApi",
+      "src_method": "add",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/CommentRestApi.java:617 String pictureList = this.pictureFeignClient.getPicture(user.getAvatar(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "CommentRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/CommentRestApi.java:165 pictureList = this.pictureFeignClient.getPicture(fileUids.toString(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "CommentRestApi",
+      "src_method": "getListByApp",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/CommentRestApi.java:288 pictureList = this.pictureFeignClient.getPicture(fileUids.toString(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "CommentRestApi",
+      "src_method": "getListByUser",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/CommentRestApi.java:387 pictureList = this.pictureFeignClient.getPicture(fileUids.toString(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getBlogByLevel",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:67 return ResultUtil.result(SysConf.SUCCESS, blogService.getBlogPageByLevel(level, currentPage, useSort)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getBlogBySearch",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:95 return ResultUtil.result(SysConf.SUCCESS, blogService.getBlogBySearch(currentPage, null)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getBlogByTime",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:106 return ResultUtil.result(SysConf.SUCCESS, blogService.getBlogByTime(currentPage, Long.valueOf(blogNewCount))); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getHotBlog",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:75 return ResultUtil.result(SysConf.SUCCESS, blogService.getHotBlog()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getNewBlog",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:85 return ResultUtil.result(SysConf.SUCCESS, blogService.getNewBlog(currentPage, null)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "IndexRestApi",
+      "src_method": "getWebConfig",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/IndexRestApi.java:155 return ResultUtil.result(SysConf.SUCCESS, webConfigService.getWebConfigByShowList()); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "LoginRestApi",
+      "src_method": "login",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/LoginRestApi.java:110 String avatarResult = pictureFeignClient.getPicture(user.getAvatar(), \",\"); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "LoginRestApi",
+      "src_method": "register",
+      "dst_service": "mogu_sms",
+      "dst_class": "MailListener",
+      "dst_interface_id": "MailListener.sendMail",
+      "protocol": "Messaging",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/LoginRestApi.java:184 rabbitMqUtil.sendActivateEmail(user, token); -> mogu_sms/src/main/java/com/moxi/mogublog/sms/listener/MailListener.java:25"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "ResourceRestApi",
+      "src_method": "getBlogByUid",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/ResourceRestApi.java:83 String result = this.pictureFeignClient.getPicture(fileIds, \",\"); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SearchRestApi",
+      "src_method": "searchBlogByAuthor",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SearchRestApi.java:91 return ResultUtil.result(SysConf.SUCCESS, blogService.searchBlogByAuthor(author, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SearchRestApi",
+      "src_method": "searchBlogBySort",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SearchRestApi.java:78 return ResultUtil.result(SysConf.SUCCESS, blogService.searchBlogByBlogSort(blogSortUid, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SearchRestApi",
+      "src_method": "searchBlogByTag",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SearchRestApi.java:65 return ResultUtil.result(SysConf.SUCCESS, blogService.searchBlogByTag(tagUid, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SearchRestApi",
+      "src_method": "sqlSearchBlog",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SearchRestApi.java:51 return ResultUtil.result(SysConf.SUCCESS, blogService.getBlogByKeyword(keywords, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SortRestApi",
+      "src_method": "getArticleByMonth",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SortRestApi.java:47 return blogService.getArticleByMonth(monthDate); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SortRestApi",
+      "src_method": "getSortList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SortRestApi.java:39 return blogService.getBlogTimeSortList(); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SubjectRestApi",
+      "src_method": "getItemList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SubjectRestApi.java:53 return ResultUtil.result(SysConf.SUCCESS, subjectItemService.getPageList(subjectItemVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "SubjectRestApi",
+      "src_method": "getList",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/SubjectRestApi.java:45 return ResultUtil.result(SysConf.SUCCESS, subjectService.getPageList(subjectVO)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "TagRestApi",
+      "src_method": "getArticleByTagUid",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/TagRestApi.java:72 return ResultUtil.result(SysConf.SUCCESS, blogService.searchBlogByTag(tagUid, currentPage, pageSize)); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "WechatRestApi",
+      "src_method": "index",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.getPicture",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/WechatRestApi.java:143 String pictureList = this.pictureFeignClient.getPicture(user.getAvatar(), SysConf.FILE_SEGMENTATION); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:58"
+    },
+    {
+      "src_service": "mogu_web",
+      "src_class": "WechatRestApi",
+      "src_method": "updateUserPhoto",
+      "dst_service": "mogu_picture",
+      "dst_class": "FileRestApi",
+      "dst_interface_id": "FileRestApi.uploadPicsByUrl",
+      "protocol": "REST",
+      "evidence": "mogu_web/src/main/java/com/moxi/mogublog/web/restapi/WechatRestApi.java:272 String res = this.pictureFeignClient.uploadPicsByUrl(fileVO); -> mogu_picture/src/main/java/com/moxi/mogublog/picture/restapi/FileRestApi.java:97"
+    }
+  ]
+}

@@ -1,0 +1,591 @@
+{
+  "system_id": "MS117",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "event-statistics": {
+      "exposed_interfaces": [
+        {
+          "id": "SuperStats.processFight",
+          "class_name": "SuperStats",
+          "method_name": "processFight",
+          "param_types": [
+            "List<Fight>"
+          ],
+          "return_type": "List<List<Score>>",
+          "protocol": "Messaging",
+          "endpoint": "fights"
+        },
+        {
+          "id": "TeamStatsWebSocket.onOpen",
+          "class_name": "TeamStatsWebSocket",
+          "method_name": "onOpen",
+          "param_types": [],
+          "return_type": "List<TeamScore>",
+          "protocol": "WebSocket",
+          "endpoint": "/stats/team"
+        },
+        {
+          "id": "TopWinnerWebSocket.onOpen",
+          "class_name": "TopWinnerWebSocket",
+          "method_name": "onOpen",
+          "param_types": [],
+          "return_type": "List<List<Score>>",
+          "protocol": "WebSocket",
+          "endpoint": "/stats/winners"
+        }
+      ]
+    },
+    "grpc-locations": {
+      "exposed_interfaces": [
+        {
+          "id": "LocationGrpcService.getRandomLocation",
+          "class_name": "LocationGrpcService",
+          "method_name": "getRandomLocation",
+          "param_types": [
+            "RandomLocationRequest"
+          ],
+          "return_type": "Location",
+          "protocol": "gRPC",
+          "endpoint": "Locations/GetRandomLocation"
+        },
+        {
+          "id": "LocationGrpcService.getLocationByName",
+          "class_name": "LocationGrpcService",
+          "method_name": "getLocationByName",
+          "param_types": [
+            "GetLocationRequest"
+          ],
+          "return_type": "Location",
+          "protocol": "gRPC",
+          "endpoint": "Locations/GetLocationByName"
+        },
+        {
+          "id": "LocationGrpcService.replaceAllLocations",
+          "class_name": "LocationGrpcService",
+          "method_name": "replaceAllLocations",
+          "param_types": [
+            "LocationsList"
+          ],
+          "return_type": "ReplaceAllLocationsResponse",
+          "protocol": "gRPC",
+          "endpoint": "Locations/ReplaceAllLocations"
+        },
+        {
+          "id": "LocationGrpcService.getAllLocations",
+          "class_name": "LocationGrpcService",
+          "method_name": "getAllLocations",
+          "param_types": [
+            "AllLocationsRequest"
+          ],
+          "return_type": "LocationsList",
+          "protocol": "gRPC",
+          "endpoint": "Locations/GetAllLocations"
+        },
+        {
+          "id": "LocationGrpcService.deleteAllLocations",
+          "class_name": "LocationGrpcService",
+          "method_name": "deleteAllLocations",
+          "param_types": [
+            "DeleteAllLocationsRequest"
+          ],
+          "return_type": "DeleteAllLocationsResponse",
+          "protocol": "gRPC",
+          "endpoint": "Locations/DeleteAllLocations"
+        },
+        {
+          "id": "LocationGrpcService.hello",
+          "class_name": "LocationGrpcService",
+          "method_name": "hello",
+          "param_types": [
+            "HelloRequest"
+          ],
+          "return_type": "HelloReply",
+          "protocol": "gRPC",
+          "endpoint": "Locations/Hello"
+        }
+      ]
+    },
+    "rest-fights": {
+      "exposed_interfaces": [
+        {
+          "id": "FightResource.getAllFights",
+          "class_name": "FightResource",
+          "method_name": "getAllFights",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "List<Fight>",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights"
+        },
+        {
+          "id": "FightResource.getRandomFighters",
+          "class_name": "FightResource",
+          "method_name": "getRandomFighters",
+          "param_types": [],
+          "return_type": "Fighters",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/randomfighters"
+        },
+        {
+          "id": "FightResource.getRandomLocation",
+          "class_name": "FightResource",
+          "method_name": "getRandomLocation",
+          "param_types": [],
+          "return_type": "FightLocation",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/randomlocation"
+        },
+        {
+          "id": "FightResource.getFight",
+          "class_name": "FightResource",
+          "method_name": "getFight",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Fight",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/{id}"
+        },
+        {
+          "id": "FightResource.performFight",
+          "class_name": "FightResource",
+          "method_name": "performFight",
+          "param_types": [
+            "FightRequest"
+          ],
+          "return_type": "Fight",
+          "protocol": "REST",
+          "endpoint": "POST /api/fights"
+        },
+        {
+          "id": "FightResource.narrateFight",
+          "class_name": "FightResource",
+          "method_name": "narrateFight",
+          "param_types": [
+            "FightToNarrate"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /api/fights/narrate"
+        },
+        {
+          "id": "FightResource.generateImageFromNarration",
+          "class_name": "FightResource",
+          "method_name": "generateImageFromNarration",
+          "param_types": [
+            "ImageGenerationRequest"
+          ],
+          "return_type": "FightImage",
+          "protocol": "REST",
+          "endpoint": "POST /api/fights/narrate/image"
+        },
+        {
+          "id": "HelloFightResource.hello",
+          "class_name": "HelloFightResource",
+          "method_name": "hello",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/hello"
+        },
+        {
+          "id": "HelloFightResource.helloHeroes",
+          "class_name": "HelloFightResource",
+          "method_name": "helloHeroes",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/hello/heroes"
+        },
+        {
+          "id": "HelloFightResource.helloVillains",
+          "class_name": "HelloFightResource",
+          "method_name": "helloVillains",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/hello/villains"
+        },
+        {
+          "id": "HelloFightResource.helloNarration",
+          "class_name": "HelloFightResource",
+          "method_name": "helloNarration",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/hello/narration"
+        },
+        {
+          "id": "HelloFightResource.helloLocations",
+          "class_name": "HelloFightResource",
+          "method_name": "helloLocations",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/fights/hello/locations"
+        }
+      ]
+    },
+    "rest-heroes": {
+      "exposed_interfaces": [
+        {
+          "id": "HeroResource.getRandomHero",
+          "class_name": "HeroResource",
+          "method_name": "getRandomHero",
+          "param_types": [],
+          "return_type": "Hero",
+          "protocol": "REST",
+          "endpoint": "GET /api/heroes/random"
+        },
+        {
+          "id": "HeroResource.getAllHeroes",
+          "class_name": "HeroResource",
+          "method_name": "getAllHeroes",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<Hero>",
+          "protocol": "REST",
+          "endpoint": "GET /api/heroes"
+        },
+        {
+          "id": "HeroResource.getHero",
+          "class_name": "HeroResource",
+          "method_name": "getHero",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "Hero",
+          "protocol": "REST",
+          "endpoint": "GET /api/heroes/{id}"
+        },
+        {
+          "id": "HeroResource.createHero",
+          "class_name": "HeroResource",
+          "method_name": "createHero",
+          "param_types": [
+            "Hero"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/heroes"
+        },
+        {
+          "id": "HeroResource.fullyUpdateHero",
+          "class_name": "HeroResource",
+          "method_name": "fullyUpdateHero",
+          "param_types": [
+            "Long",
+            "Hero"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/heroes/{id}"
+        },
+        {
+          "id": "HeroResource.replaceAllHeroes",
+          "class_name": "HeroResource",
+          "method_name": "replaceAllHeroes",
+          "param_types": [
+            "List<Hero>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/heroes"
+        },
+        {
+          "id": "HeroResource.partiallyUpdateHero",
+          "class_name": "HeroResource",
+          "method_name": "partiallyUpdateHero",
+          "param_types": [
+            "Long",
+            "HeroPatch"
+          ],
+          "return_type": "Hero",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/heroes/{id}"
+        },
+        {
+          "id": "HeroResource.deleteAllHeroes",
+          "class_name": "HeroResource",
+          "method_name": "deleteAllHeroes",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/heroes"
+        },
+        {
+          "id": "HeroResource.deleteHero",
+          "class_name": "HeroResource",
+          "method_name": "deleteHero",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/heroes/{id}"
+        },
+        {
+          "id": "HelloHeroResource.hello",
+          "class_name": "HelloHeroResource",
+          "method_name": "hello",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/heroes/hello"
+        }
+      ]
+    },
+    "rest-narration": {
+      "exposed_interfaces": [
+        {
+          "id": "NarrationResource.narrate",
+          "class_name": "NarrationResource",
+          "method_name": "narrate",
+          "param_types": [
+            "Fight"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /api/narration"
+        },
+        {
+          "id": "NarrationResource.generateImageFromNarration",
+          "class_name": "NarrationResource",
+          "method_name": "generateImageFromNarration",
+          "param_types": [
+            "ImageGenerationRequest"
+          ],
+          "return_type": "FightImage",
+          "protocol": "REST",
+          "endpoint": "POST /api/narration/image"
+        },
+        {
+          "id": "HelloNarrationResource.hello",
+          "class_name": "HelloNarrationResource",
+          "method_name": "hello",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/narration/hello"
+        }
+      ]
+    },
+    "rest-villains": {
+      "exposed_interfaces": [
+        {
+          "id": "VillainResource.getRandomVillain",
+          "class_name": "VillainResource",
+          "method_name": "getRandomVillain",
+          "param_types": [],
+          "return_type": "Villain",
+          "protocol": "REST",
+          "endpoint": "GET /api/villains/random"
+        },
+        {
+          "id": "VillainResource.getAllVillains",
+          "class_name": "VillainResource",
+          "method_name": "getAllVillains",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<Villain>",
+          "protocol": "REST",
+          "endpoint": "GET /api/villains"
+        },
+        {
+          "id": "VillainResource.getVillain",
+          "class_name": "VillainResource",
+          "method_name": "getVillain",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "Villain",
+          "protocol": "REST",
+          "endpoint": "GET /api/villains/{id}"
+        },
+        {
+          "id": "VillainResource.createVillain",
+          "class_name": "VillainResource",
+          "method_name": "createVillain",
+          "param_types": [
+            "Villain"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /api/villains"
+        },
+        {
+          "id": "VillainResource.fullyUpdateVillain",
+          "class_name": "VillainResource",
+          "method_name": "fullyUpdateVillain",
+          "param_types": [
+            "Long",
+            "Villain"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/villains/{id}"
+        },
+        {
+          "id": "VillainResource.replaceAllVillains",
+          "class_name": "VillainResource",
+          "method_name": "replaceAllVillains",
+          "param_types": [
+            "List<Villain>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /api/villains"
+        },
+        {
+          "id": "VillainResource.partiallyUpdateVillain",
+          "class_name": "VillainResource",
+          "method_name": "partiallyUpdateVillain",
+          "param_types": [
+            "Long",
+            "VillainPatch"
+          ],
+          "return_type": "Villain",
+          "protocol": "REST",
+          "endpoint": "PATCH /api/villains/{id}"
+        },
+        {
+          "id": "VillainResource.deleteAllVillains",
+          "class_name": "VillainResource",
+          "method_name": "deleteAllVillains",
+          "param_types": [],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/villains"
+        },
+        {
+          "id": "VillainResource.deleteVillain",
+          "class_name": "VillainResource",
+          "method_name": "deleteVillain",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /api/villains/{id}"
+        },
+        {
+          "id": "HelloVillainResource.hello",
+          "class_name": "HelloVillainResource",
+          "method_name": "hello",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /api/villains/hello"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "findRandomHero",
+      "dst_service": "rest-heroes",
+      "dst_class": "HeroResource",
+      "dst_interface_id": "HeroResource.getRandomHero",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:143 return this.heroClient.findRandomHero()"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "helloHeroes",
+      "dst_service": "rest-heroes",
+      "dst_class": "HelloHeroResource",
+      "dst_interface_id": "HelloHeroResource.hello",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:160 return this.heroClient.helloHeroes()"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "VillainClient",
+      "src_method": "findRandomVillain",
+      "dst_service": "rest-villains",
+      "dst_class": "VillainResource",
+      "dst_interface_id": "VillainResource.getRandomVillain",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/client/VillainClient.java:59 .get(Villain.class)"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "VillainClient",
+      "src_method": "helloVillains",
+      "dst_service": "rest-villains",
+      "dst_class": "HelloVillainResource",
+      "dst_interface_id": "HelloVillainResource.hello",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/client/VillainClient.java:76 .get(String.class)"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "narrateFight",
+      "dst_service": "rest-narration",
+      "dst_class": "NarrationResource",
+      "dst_interface_id": "NarrationResource.narrate",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:285 return this.narrationClient.narrate(fight);"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "generateImageFromNarration",
+      "dst_service": "rest-narration",
+      "dst_class": "NarrationResource",
+      "dst_interface_id": "NarrationResource.generateImageFromNarration",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:296 return this.narrationClient.generateImageFromNarration("
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "helloNarration",
+      "dst_service": "rest-narration",
+      "dst_class": "HelloNarrationResource",
+      "dst_interface_id": "HelloNarrationResource.hello",
+      "protocol": "REST",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:169 return this.narrationClient.hello()"
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "LocationClient",
+      "src_method": "findRandomLocation",
+      "dst_service": "grpc-locations",
+      "dst_class": "LocationGrpcService",
+      "dst_interface_id": "LocationGrpcService.getRandomLocation",
+      "protocol": "gRPC",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/client/LocationClient.java:46 return this.locationClient.getRandomLocation("
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "LocationClient",
+      "src_method": "helloLocations",
+      "dst_service": "grpc-locations",
+      "dst_class": "LocationGrpcService",
+      "dst_interface_id": "LocationGrpcService.hello",
+      "protocol": "gRPC",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/client/LocationClient.java:56 return this.locationClient.hello("
+    },
+    {
+      "src_service": "rest-fights",
+      "src_class": "FightService",
+      "src_method": "persistFight",
+      "dst_service": "event-statistics",
+      "dst_class": "SuperStats",
+      "dst_interface_id": "SuperStats.processFight",
+      "protocol": "Messaging",
+      "evidence": "rest-fights/src/main/java/io/quarkus/sample/superheroes/fight/service/FightService.java:305 .invoke(this.emitter::sendAndForget)"
+    }
+  ]
+}
