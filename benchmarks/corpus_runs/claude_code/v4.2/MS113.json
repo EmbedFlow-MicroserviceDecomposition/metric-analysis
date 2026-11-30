@@ -1,0 +1,876 @@
+{
+  "system_id": "MS113",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "account": {
+      "exposed_interfaces": [
+        {
+          "id": "AccountService.getAccounts",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "getAccounts",
+          "param_types": [
+            "int",
+            "int",
+            "List<String>"
+          ],
+          "return_type": "List<Account>",
+          "protocol": "REST",
+          "endpoint": "GET /account"
+        },
+        {
+          "id": "AccountService.createAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "createAccount",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Account",
+          "protocol": "REST",
+          "endpoint": "POST /account/{owner}"
+        },
+        {
+          "id": "AccountService.getAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "getAccount",
+          "param_types": [
+            "String",
+            "double"
+          ],
+          "return_type": "Account",
+          "protocol": "REST",
+          "endpoint": "GET /account/{id}"
+        },
+        {
+          "id": "AccountService.updateAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "updateAccount",
+          "param_types": [
+            "String",
+            "double"
+          ],
+          "return_type": "Account",
+          "protocol": "REST",
+          "endpoint": "PUT /account/{id}"
+        },
+        {
+          "id": "AccountService.deleteAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "deleteAccount",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Account",
+          "protocol": "REST",
+          "endpoint": "DELETE /account/{id}"
+        },
+        {
+          "id": "AccountService.submitFeedback",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+          "method_name": "submitFeedback",
+          "param_types": [
+            "String",
+            "WatsonInput"
+          ],
+          "return_type": "Feedback",
+          "protocol": "REST",
+          "endpoint": "POST /account/{id}/feedback"
+        }
+      ]
+    },
+    "broker": {
+      "exposed_interfaces": [
+        {
+          "id": "BrokerService.getBrokers",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "getBrokers",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "List<Broker>",
+          "protocol": "REST",
+          "endpoint": "GET /"
+        },
+        {
+          "id": "BrokerService.createBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "createBroker",
+          "param_types": [
+            "String",
+            "double",
+            "String"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "POST /{owner}"
+        },
+        {
+          "id": "BrokerService.getBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "getBroker",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "GET /{owner}"
+        },
+        {
+          "id": "BrokerService.getPortfolioReturns",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "getPortfolioReturns",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /{owner}/returns"
+        },
+        {
+          "id": "BrokerService.updateBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "updateBroker",
+          "param_types": [
+            "String",
+            "String",
+            "int"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "PUT /{owner}"
+        },
+        {
+          "id": "BrokerService.deleteBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "deleteBroker",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "DELETE /{owner}"
+        },
+        {
+          "id": "BrokerService.submitFeedback",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+          "method_name": "submitFeedback",
+          "param_types": [
+            "String",
+            "WatsonInput"
+          ],
+          "return_type": "Feedback",
+          "protocol": "REST",
+          "endpoint": "POST /{owner}/feedback"
+        }
+      ]
+    },
+    "broker-query": {
+      "exposed_interfaces": [
+        {
+          "id": "BrokerQuery.getBrokers",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerQuery",
+          "method_name": "getBrokers",
+          "param_types": [],
+          "return_type": "List<Broker>",
+          "protocol": "REST",
+          "endpoint": "GET /"
+        },
+        {
+          "id": "BrokerQuery.createBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerQuery",
+          "method_name": "createBroker",
+          "param_types": [
+            "String",
+            "Broker"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "POST /{owner}"
+        },
+        {
+          "id": "BrokerQuery.getBroker",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerQuery",
+          "method_name": "getBroker",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Broker",
+          "protocol": "REST",
+          "endpoint": "GET /{owner}"
+        }
+      ]
+    },
+    "cash-account": {
+      "exposed_interfaces": [
+        {
+          "id": "CashAccountController.getConversion",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "getConversion",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Double",
+          "protocol": "REST",
+          "endpoint": "GET /cash-account/{owner}/currency"
+        },
+        {
+          "id": "CashAccountController.GetCashAccountByOwner",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "GetCashAccountByOwner",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "GET /cash-account/{owner}"
+        },
+        {
+          "id": "CashAccountController.createCashAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "createCashAccount",
+          "param_types": [
+            "String",
+            "CashAccount"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "POST /cash-account/{owner}"
+        },
+        {
+          "id": "CashAccountController.updateCashAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "updateCashAccount",
+          "param_types": [
+            "String",
+            "CashAccount"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "PUT /cash-account/{owner}"
+        },
+        {
+          "id": "CashAccountController.debitBalance",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "debitBalance",
+          "param_types": [
+            "String",
+            "double"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "PUT /cash-account/{owner}/debit"
+        },
+        {
+          "id": "CashAccountController.creditBalance",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "creditBalance",
+          "param_types": [
+            "String",
+            "double"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "PUT /cash-account/{owner}/credit"
+        },
+        {
+          "id": "CashAccountController.deleteCashAccount",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+          "method_name": "deleteCashAccount",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CashAccount",
+          "protocol": "REST",
+          "endpoint": "DELETE /cash-account/{owner}"
+        }
+      ]
+    },
+    "messaging": {
+      "exposed_interfaces": [
+        {
+          "id": "MessagingMDB.onMessage",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.messaging.MessagingMDB",
+          "method_name": "onMessage",
+          "param_types": [
+            "LoyaltyChange"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "jms/StockTrader/NotificationQueue"
+        }
+      ]
+    },
+    "notification-slack": {
+      "exposed_interfaces": [
+        {
+          "id": "NotificationSlack.notifyLoyaltyLevelChange",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.notification.NotificationSlack",
+          "method_name": "notifyLoyaltyLevelChange",
+          "param_types": [
+            "LoyaltyChange"
+          ],
+          "return_type": "NotificationResult",
+          "protocol": "REST",
+          "endpoint": "POST /"
+        }
+      ]
+    },
+    "notification-twitter": {
+      "exposed_interfaces": [
+        {
+          "id": "NotificationTwitter.notifyLoyaltyLevelChange",
+          "class_name": "com.ibm.hybrid.cloud.sample.portfolio.NotificationTwitter",
+          "method_name": "notifyLoyaltyLevelChange",
+          "param_types": [
+            "JsonObject"
+          ],
+          "return_type": "JsonObject",
+          "protocol": "REST",
+          "endpoint": "POST /"
+        }
+      ]
+    },
+    "portfolio": {
+      "exposed_interfaces": [
+        {
+          "id": "PortfolioService.getPortfolios",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+          "method_name": "getPortfolios",
+          "param_types": [
+            "int",
+            "int",
+            "List<String>"
+          ],
+          "return_type": "List<Portfolio>",
+          "protocol": "REST",
+          "endpoint": "GET /"
+        },
+        {
+          "id": "PortfolioService.createPortfolio",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+          "method_name": "createPortfolio",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Portfolio",
+          "protocol": "REST",
+          "endpoint": "POST /{owner}"
+        },
+        {
+          "id": "PortfolioService.getPortfolio",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+          "method_name": "getPortfolio",
+          "param_types": [
+            "String",
+            "boolean"
+          ],
+          "return_type": "Portfolio",
+          "protocol": "REST",
+          "endpoint": "GET /{owner}"
+        },
+        {
+          "id": "PortfolioService.updatePortfolio",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+          "method_name": "updatePortfolio",
+          "param_types": [
+            "String",
+            "String",
+            "int",
+            "double"
+          ],
+          "return_type": "Portfolio",
+          "protocol": "REST",
+          "endpoint": "PUT /{owner}"
+        },
+        {
+          "id": "PortfolioService.deletePortfolio",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+          "method_name": "deletePortfolio",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Portfolio",
+          "protocol": "REST",
+          "endpoint": "DELETE /{owner}"
+        }
+      ]
+    },
+    "stock-quote": {
+      "exposed_interfaces": [
+        {
+          "id": "StockQuote.getAllCachedQuotes",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.stockquote.StockQuote",
+          "method_name": "getAllCachedQuotes",
+          "param_types": [],
+          "return_type": "List<Quote>",
+          "protocol": "REST",
+          "endpoint": "GET /"
+        },
+        {
+          "id": "StockQuote.updateCache",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.stockquote.StockQuote",
+          "method_name": "updateCache",
+          "param_types": [
+            "String",
+            "double"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /{symbol}"
+        },
+        {
+          "id": "StockQuote.getStockQuote",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.stockquote.StockQuote",
+          "method_name": "getStockQuote",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Quote",
+          "protocol": "REST",
+          "endpoint": "GET /{symbol}"
+        }
+      ]
+    },
+    "trade-history": {
+      "exposed_interfaces": [
+        {
+          "id": "Trades.latestBuy",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "latestBuy",
+          "param_types": [],
+          "return_type": "Transaction",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/latestBuy"
+        },
+        {
+          "id": "Trades.getTradesByOwner",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getTradesByOwner",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Transactions",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/trades/{owner}"
+        },
+        {
+          "id": "Trades.getTradesByOwnerAndSymbol",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getTradesByOwnerAndSymbol",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Transactions",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/trades/{owner}/{symbol}"
+        },
+        {
+          "id": "Trades.getCurrentShares",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getCurrentShares",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "Share",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/shares/{owner}/{symbol}"
+        },
+        {
+          "id": "Trades.getPortfolioShares",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getPortfolioShares",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Shares",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/shares/{owner}"
+        },
+        {
+          "id": "Trades.getNotional",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getNotional",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "Double",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/notional/{owner}"
+        },
+        {
+          "id": "Trades.getReturns",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+          "method_name": "getReturns",
+          "param_types": [
+            "String",
+            "Double"
+          ],
+          "return_type": "Double",
+          "protocol": "REST",
+          "endpoint": "GET /trade-history/returns/{owner}"
+        },
+        {
+          "id": "MPReactiveConsumer.consume",
+          "class_name": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.kafka.MPReactiveConsumer",
+          "method_name": "consume",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "stocktrader"
+        }
+      ]
+    },
+    "trader": {
+      "exposed_interfaces": []
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getBrokers",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.getPortfolios",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:170 portfolioClient.getPortfolios("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getBrokers",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.getAccounts",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:193 accountClient.getAccounts("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "createBroker",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.createAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:341 accountClient.createAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "createBroker",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.createPortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:348 portfolioClient.createPortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "createBroker",
+      "dst_service": "cash-account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+      "dst_interface_id": "CashAccountController.createCashAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:362 cashAccountClient.createCashAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getBroker",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.getPortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:385 portfolioClient.getPortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getBroker",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.getAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:394 accountClient.getAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getBroker",
+      "dst_service": "cash-account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+      "dst_interface_id": "CashAccountController.GetCashAccountByOwner",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:404 cashAccountClient.getCashAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getPortfolioReturns",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.getPortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:431 portfolioClient.getPortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "getPortfolioReturns",
+      "dst_service": "trade-history",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.rest.Trades",
+      "dst_interface_id": "Trades.getReturns",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:436 tradeHistoryClient.getReturns("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.getPortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:461 portfolioClient.getPortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.getAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:465 accountClient.getAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.updatePortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:472 portfolioClient.updatePortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.updateAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:480 accountClient.updateAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "cash-account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+      "dst_interface_id": "CashAccountController.debitBalance",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:494 cashAccountClient.debit("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "updateBroker",
+      "dst_service": "cash-account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+      "dst_interface_id": "CashAccountController.creditBalance",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:497 cashAccountClient.credit("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "deleteBroker",
+      "dst_service": "portfolio",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "dst_interface_id": "PortfolioService.deletePortfolio",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:524 portfolioClient.deletePortfolio("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "deleteBroker",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.deleteAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:532 accountClient.deleteAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "deleteBroker",
+      "dst_service": "cash-account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.cashaccount.controllers.CashAccountController",
+      "dst_interface_id": "CashAccountController.deleteCashAccount",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:541 cashAccountClient.deleteCashAccount("
+    },
+    {
+      "src_service": "broker",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "src_method": "submitFeedback",
+      "dst_service": "account",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountService",
+      "dst_interface_id": "AccountService.submitFeedback",
+      "protocol": "REST",
+      "evidence": "broker/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/broker/BrokerService.java:566 accountClient.submitFeedback("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.AddPortfolio",
+      "src_method": "doPost",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.createBroker",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/AddPortfolio.java:89 brokerClient.createBroker("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.AddStock",
+      "src_method": "doPost",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.updateBroker",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/AddStock.java:115 brokerClient.updateBroker("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.AddStock",
+      "src_method": "getCommission",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.getBroker",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/AddStock.java:128 brokerClient.getBroker("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.SubmitFeedback",
+      "src_method": "doPost",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.submitFeedback",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/SubmitFeedback.java:102 brokerClient.submitFeedback("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.Summary",
+      "src_method": "doGet",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.getBrokers",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/Summary.java:151 brokerClient.getBrokers("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.Summary",
+      "src_method": "doPost",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.deleteBroker",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/Summary.java:227 brokerClient.deleteBroker("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.ViewPortfolio",
+      "src_method": "doGet",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.getBroker",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/ViewPortfolio.java:100 brokerClient.getBroker("
+    },
+    {
+      "src_service": "trader",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.trader.ViewPortfolio",
+      "src_method": "doGet",
+      "dst_service": "broker",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.broker.BrokerService",
+      "dst_interface_id": "BrokerService.getPortfolioReturns",
+      "protocol": "REST",
+      "evidence": "trader/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/trader/ViewPortfolio.java:114 brokerClient.getReturnOnInvestment("
+    },
+    {
+      "src_service": "portfolio",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.PortfolioService",
+      "src_method": "getPortfolio",
+      "dst_service": "stock-quote",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.stockquote.StockQuote",
+      "dst_interface_id": "StockQuote.getStockQuote",
+      "protocol": "REST",
+      "evidence": "portfolio/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/portfolio/PortfolioService.java:313 stockQuoteClient.getStockQuote("
+    },
+    {
+      "src_service": "portfolio",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.portfolio.EventStreamsProducer",
+      "src_method": "produce",
+      "dst_service": "trade-history",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.kafka.MPReactiveConsumer",
+      "dst_interface_id": "MPReactiveConsumer.consume",
+      "protocol": "Messaging",
+      "evidence": "portfolio/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/portfolio/EventStreamsProducer.java:113 kafkaProducer.send(record)"
+    },
+    {
+      "src_service": "trade-history",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.tradehistory.mongo.MongoConnector",
+      "src_method": "getSymbolPrice",
+      "dst_service": "stock-quote",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.stockquote.StockQuote",
+      "dst_interface_id": "StockQuote.getStockQuote",
+      "protocol": "REST",
+      "evidence": "trade-history/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/tradehistory/mongo/MongoConnector.java:305 stockQuoteClient.getStockQuote("
+    },
+    {
+      "src_service": "account",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.account.AccountUtilities",
+      "src_method": "invokeJMS",
+      "dst_service": "messaging",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.messaging.MessagingMDB",
+      "dst_interface_id": "MessagingMDB.onMessage",
+      "protocol": "Messaging",
+      "evidence": "account/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/account/AccountUtilities.java:192 .send(queue, message)"
+    },
+    {
+      "src_service": "messaging",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.messaging.MessagingMDB",
+      "src_method": "onMessage",
+      "dst_service": "notification-slack",
+      "dst_class": "com.ibm.hybrid.cloud.sample.stocktrader.notification.NotificationSlack",
+      "dst_interface_id": "NotificationSlack.notifyLoyaltyLevelChange",
+      "protocol": "REST",
+      "evidence": "messaging/messaging-ejb/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/messaging/MessagingMDB.java:93 notificationClient.notify("
+    },
+    {
+      "src_service": "messaging",
+      "src_class": "com.ibm.hybrid.cloud.sample.stocktrader.messaging.MessagingMDB",
+      "src_method": "onMessage",
+      "dst_service": "notification-twitter",
+      "dst_class": "com.ibm.hybrid.cloud.sample.portfolio.NotificationTwitter",
+      "dst_interface_id": "NotificationTwitter.notifyLoyaltyLevelChange",
+      "protocol": "REST",
+      "evidence": "messaging/messaging-ejb/src/main/java/com/ibm/hybrid/cloud/sample/stocktrader/messaging/MessagingMDB.java:93 notificationClient.notify("
+    }
+  ]
+}
