@@ -99,6 +99,8 @@ git submodule add --depth 1 https://github.com/spring-petclinic/spring-petclinic
 git submodule add --depth 1 https://github.com/spring-projects/spring-petclinic.git codebases/monoliths/P01_spring-petclinic
 ```
 
+Systems split across several repositories (`MS002`, `MS003`, `MS113`) use one folder per system, with one submodule per repository inside it. The manifest `path` points to that folder.
+
 ---
 
 ## 📊 Benchmark Results
