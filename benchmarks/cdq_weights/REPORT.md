@@ -19,8 +19,6 @@ Weights derived from the **84 systems marked `yes`** in [`ms_results_review.csv`
 - **BCP has no weight here** because the corpus does not compute it. These are six-metric weights.
 - Before using CDQ to rank systems, read [finding 5](#5-systems-with-little-evidence-rank-highest): the top of the ranking is driven by missing evidence.
 
-System rankings by CDQ and TOPSIS are in [RANKING.md](RANKING.md).
-
 ## Formulation
 
 ### CDQ
@@ -190,7 +188,6 @@ The two earlier columns come from a preliminary analysis that is not part of thi
 
 ```bash
 uv run python scripts/cdq_weights.py
-uv run python scripts/cdq_topsis.py
 ```
 
 The seed is fixed; two runs printed identical output.
