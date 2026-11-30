@@ -18,7 +18,7 @@
 # %% [markdown]
 # # Interface Number of Operations (IFN) Analysis across Microservice Architectures
 #
-# This notebook ingests IFN evaluation results from the `outputs/` directory to analyze
+# This notebook ingests IFN evaluation results from the `benchmarks/metric_results/claude_code/` directory to analyze
 # interface surface area, exposed API complexity, and service coupling across open-source microservices.
 #
 # ### Metric Definition:
@@ -52,7 +52,7 @@ plt.rcParams["figure.dpi"] = 120
 plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent if "__file__" in globals() else Path(".").resolve()
-OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+OUTPUTS_DIR = PROJECT_ROOT / "benchmarks" / "metric_results" / "claude_code"
 MANIFEST_PATH = PROJECT_ROOT / "codebases" / "microservices" / "microservices.json"
 
 print(f"Project root: {PROJECT_ROOT}")
@@ -60,13 +60,13 @@ print(f"Outputs dir:  {OUTPUTS_DIR}")
 print(f"Manifest:     {MANIFEST_PATH}")
 
 # %% [markdown]
-# ## 1. Ingesting Evaluation Outputs from `outputs/`
+# ## 1. Ingesting Evaluation Outputs from `benchmarks/metric_results/claude_code/`
 #
-# We scan each system directory in `outputs/` for `ifn_score.json` and `output.json`.
+# We scan each system directory in `benchmarks/metric_results/claude_code/` for `ifn_score.json` and `output.json`.
 
 # %%
 def load_ifn_dataset(outputs_dir: Path, manifest_path: Path) -> pd.DataFrame:
-    """Ingests IFN evaluation results directly from outputs/ into a pandas DataFrame."""
+    """Ingests IFN evaluation results directly from the results folder into a pandas DataFrame."""
     manifest = {}
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:

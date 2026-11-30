@@ -1,12 +1,13 @@
 """ICP- (unweighted Inter-partition Communication) decomposition quality metric evaluator."""
 
 import argparse
+import json
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from fyp_cdq.extractors.agent_loader import load_agent_extraction, resolve_agent_extraction_path
 from fyp_cdq.metrics.base import BaseMetric
-from fyp_cdq.metrics.common import Edge, load_edges_from_dataset
+from fyp_cdq.metrics.common import Edge, load_edges_from_dataset, resolve_partition_with_clusters
 from fyp_cdq.metrics.sm import build_extraction_edges
 from fyp_cdq.models import MetricResult, Partition
 
@@ -84,8 +85,8 @@ class ICPMinusMetric(BaseMetric):
         elif dataset_path:
             ds_file = dataset_path if dataset_path.is_file() else dataset_path / "dataset.json"
             edges = load_edges_from_dataset(ds_file)
-            class_to_service = {c: cid for cid, members in partition.microservices.items() for c in members}
-            get_cluster = class_to_service.get
+            dataset_methods = json.loads(ds_file.read_text(encoding="utf-8")).get("methods")
+            _, get_cluster = resolve_partition_with_clusters(partition.microservices, dataset_methods)
             source = "dataset_json"
         else:
             raise ValueError("Metric 'ICP-' requires an 'agent_extraction.json' file or --dataset-path.")
