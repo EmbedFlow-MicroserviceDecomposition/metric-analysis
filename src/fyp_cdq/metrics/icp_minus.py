@@ -22,8 +22,9 @@ def calculate_icp_minus(
     Edge weights (call frequencies) are ignored, as are edges with an endpoint outside
     `clusters` and self-edges. Range [0, 1], lower is better.
     Per-service scores are the crossing fraction of the edges leaving that service's classes.
+    With no edges at all nothing crosses a boundary, so the score is 0 by convention;
+    total_edges = 0 tells this case apart from a measured 0.
     Returns (score, service_scores, crossing_edges, total_edges).
-    Raises ValueError when there are no edges, because the ratio is undefined.
     """
     total = {cid: 0 for cid in clusters}
     crossing = {cid: 0 for cid in clusters}
@@ -37,7 +38,7 @@ def calculate_icp_minus(
 
     all_edges = sum(total.values())
     if not all_edges:
-        raise ValueError("ICP- is undefined: no call edges were found.")
+        return 0.0, {}, 0, 0
     service_scores = {cid: crossing[cid] / total[cid] for cid in clusters if total[cid]}
     return sum(crossing.values()) / all_edges, service_scores, sum(crossing.values()), all_edges
 

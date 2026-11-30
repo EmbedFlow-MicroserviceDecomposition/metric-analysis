@@ -1,0 +1,1161 @@
+{
+  "system_id": "MS122",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "blink-server": {
+      "exposed_interfaces": [
+        {
+          "id": "BlinkController.getBlink",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "getBlink",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "BlinkView",
+          "protocol": "REST",
+          "endpoint": "GET /blink"
+        },
+        {
+          "id": "BlinkController.createBlink",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "createBlink",
+          "param_types": [
+            "String",
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /blink"
+        },
+        {
+          "id": "BlinkController.updateBlink",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "updateBlink",
+          "param_types": [
+            "UpdateBlinkBO"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /blink"
+        },
+        {
+          "id": "BlinkController.deleteBlink",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "deleteBlink",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /blink"
+        },
+        {
+          "id": "BlinkController.getList",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "getList",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "BlinkViewListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blink/list"
+        },
+        {
+          "id": "BlinkController.getSelfList",
+          "class_name": "cn.sticki.blink.controller.BlinkController",
+          "method_name": "getSelfList",
+          "param_types": [
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "BlinkViewListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blink/list/self"
+        }
+      ]
+    },
+    "blog-server": {
+      "exposed_interfaces": [
+        {
+          "id": "BlogActionController.likeBlog",
+          "class_name": "cn.sticki.blog.controller.BlogActionController",
+          "method_name": "likeBlog",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Map<String,Object>",
+          "protocol": "REST",
+          "endpoint": "POST /blog/action/like"
+        },
+        {
+          "id": "BlogActionController.collectBlog",
+          "class_name": "cn.sticki.blog.controller.BlogActionController",
+          "method_name": "collectBlog",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Map<String,Object>",
+          "protocol": "REST",
+          "endpoint": "POST /blog/action/collect"
+        },
+        {
+          "id": "BlogActionController.getLikeList",
+          "class_name": "cn.sticki.blog.controller.BlogActionController",
+          "method_name": "getLikeList",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "BlogListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/action/like"
+        },
+        {
+          "id": "BlogActionController.getCollectList",
+          "class_name": "cn.sticki.blog.controller.BlogActionController",
+          "method_name": "getCollectList",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "BlogListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/action/collect"
+        },
+        {
+          "id": "BlogConsoleController.getStatisticsData",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "getStatisticsData",
+          "param_types": [],
+          "return_type": "BlogStatisticsDataVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/console/statistics-data"
+        },
+        {
+          "id": "BlogConsoleController.getBlogList",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "getBlogList",
+          "param_types": [
+            "int",
+            "int",
+            "int",
+            "Integer"
+          ],
+          "return_type": "BlogListConsoleVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/console/list"
+        },
+        {
+          "id": "BlogConsoleController.saveBlog",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "saveBlog",
+          "param_types": [
+            "BlogSaveBO",
+            "MultipartFile"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /blog/console/blog"
+        },
+        {
+          "id": "BlogConsoleController.recoveryBlog",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "recoveryBlog",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "DELETE /blog/console/blog"
+        },
+        {
+          "id": "BlogConsoleController.completelyDeleteBlog",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "completelyDeleteBlog",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "DELETE /blog/console/blog/delete"
+        },
+        {
+          "id": "BlogConsoleController.uploadBlogImg",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "uploadBlogImg",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /blog/console/image"
+        },
+        {
+          "id": "BlogConsoleController.getBlogContent",
+          "class_name": "cn.sticki.blog.controller.BlogConsoleController",
+          "method_name": "getBlogContent",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "BlogContent",
+          "protocol": "REST",
+          "endpoint": "GET /blog/console/content"
+        },
+        {
+          "id": "BlogController.getRecommendBlog",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getRecommendBlog",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "BlogStatusListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/list/recommend"
+        },
+        {
+          "id": "BlogController.getNewBlog",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getNewBlog",
+          "param_types": [
+            "int",
+            "Integer"
+          ],
+          "return_type": "BlogStatusListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/list/new"
+        },
+        {
+          "id": "BlogController.getFollowBlog",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getFollowBlog",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "BlogStatusListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/list/follow"
+        },
+        {
+          "id": "BlogController.getBlogContentVO",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getBlogContentVO",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "BlogContentVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/detail"
+        },
+        {
+          "id": "BlogController.getBlog",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getBlog",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Blog",
+          "protocol": "REST",
+          "endpoint": "GET /blog/blog"
+        },
+        {
+          "id": "BlogController.getBlogUserGeneral",
+          "class_name": "cn.sticki.blog.controller.BlogController",
+          "method_name": "getBlogUserGeneral",
+          "param_types": [
+            "List<Integer>"
+          ],
+          "return_type": "List<BlogUserGeneral>",
+          "protocol": "REST",
+          "endpoint": "GET /blog/general"
+        },
+        {
+          "id": "BlogRankController.getTodayHotRank",
+          "class_name": "cn.sticki.blog.controller.BlogRankController",
+          "method_name": "getTodayHotRank",
+          "param_types": [],
+          "return_type": "List<RankHotVO>",
+          "protocol": "REST",
+          "endpoint": "GET /blog/rank/hot/today"
+        },
+        {
+          "id": "BlogRankController.getWeekHotRank",
+          "class_name": "cn.sticki.blog.controller.BlogRankController",
+          "method_name": "getWeekHotRank",
+          "param_types": [],
+          "return_type": "List<RankHotVO>",
+          "protocol": "REST",
+          "endpoint": "GET /blog/rank/hot/week"
+        },
+        {
+          "id": "BlogRankController.getWeekAuthorRank",
+          "class_name": "cn.sticki.blog.controller.BlogRankController",
+          "method_name": "getWeekAuthorRank",
+          "param_types": [],
+          "return_type": "List<RankAuthorVO>",
+          "protocol": "REST",
+          "endpoint": "GET /blog/rank/author/week"
+        },
+        {
+          "id": "BlogRankController.getTotalAuthorRank",
+          "class_name": "cn.sticki.blog.controller.BlogRankController",
+          "method_name": "getTotalAuthorRank",
+          "param_types": [],
+          "return_type": "List<RankAuthorVO>",
+          "protocol": "REST",
+          "endpoint": "GET /blog/rank/author/total"
+        },
+        {
+          "id": "BlogListener.seeAddRankHotScore",
+          "class_name": "cn.sticki.blog.listener.BlogListener",
+          "method_name": "seeAddRankHotScore",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.rank.see"
+        },
+        {
+          "id": "BlogListener.collectAddRankHotScore",
+          "class_name": "cn.sticki.blog.listener.BlogListener",
+          "method_name": "collectAddRankHotScore",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.rank.collect"
+        },
+        {
+          "id": "BlogListener.likeAddRankHotScore",
+          "class_name": "cn.sticki.blog.listener.BlogListener",
+          "method_name": "likeAddRankHotScore",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.rank.like"
+        },
+        {
+          "id": "CommentListener.commentNumberIncreaseListener",
+          "class_name": "cn.sticki.blog.listener.CommentListener",
+          "method_name": "commentNumberIncreaseListener",
+          "param_types": [
+            "CommentDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.comment.increase"
+        },
+        {
+          "id": "CommentListener.commentNumberDecreaseListener",
+          "class_name": "cn.sticki.blog.listener.CommentListener",
+          "method_name": "commentNumberDecreaseListener",
+          "param_types": [
+            "CommentDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.comment.decrease"
+        }
+      ]
+    },
+    "blog-content-server": {
+      "exposed_interfaces": [
+        {
+          "id": "BlogContentController.searchBlog",
+          "class_name": "cn.sticki.blog.content.controller.BlogContentController",
+          "method_name": "searchBlog",
+          "param_types": [
+            "SearchQuery"
+          ],
+          "return_type": "BlogListVO",
+          "protocol": "REST",
+          "endpoint": "GET /blog/content/search"
+        },
+        {
+          "id": "BlogServerListener.saveListener",
+          "class_name": "cn.sticki.blog.content.listener.BlogServerListener",
+          "method_name": "saveListener",
+          "param_types": [
+            "BlogDoc"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.save.es.queue"
+        },
+        {
+          "id": "BlogServerListener.refreshBlog",
+          "class_name": "cn.sticki.blog.content.listener.BlogServerListener",
+          "method_name": "refreshBlog",
+          "param_types": [
+            "List<BlogDoc>"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.refresh.es.queue"
+        },
+        {
+          "id": "BlogServerListener.deleteListener",
+          "class_name": "cn.sticki.blog.content.listener.BlogServerListener",
+          "method_name": "deleteListener",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "blog.delete.es.queue"
+        }
+      ]
+    },
+    "comment-server": {
+      "exposed_interfaces": [
+        {
+          "id": "CommentController.createComment",
+          "class_name": "cn.sticki.comment.controller.CommentController",
+          "method_name": "createComment",
+          "param_types": [
+            "Comment"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /comment"
+        },
+        {
+          "id": "CommentController.deleteComment",
+          "class_name": "cn.sticki.comment.controller.CommentController",
+          "method_name": "deleteComment",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /comment"
+        },
+        {
+          "id": "CommentController.getCommentList",
+          "class_name": "cn.sticki.comment.controller.CommentController",
+          "method_name": "getCommentList",
+          "param_types": [
+            "Integer",
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "CommentListVO",
+          "protocol": "REST",
+          "endpoint": "GET /comment/list"
+        }
+      ]
+    },
+    "resource-server": {
+      "exposed_interfaces": [
+        {
+          "id": "DownloadController.getAvatar",
+          "class_name": "cn.sticki.resource.controller.DownloadController",
+          "method_name": "getAvatar",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /resource/avatar/{file}"
+        },
+        {
+          "id": "DownloadController.getImage",
+          "class_name": "cn.sticki.resource.controller.DownloadController",
+          "method_name": "getImage",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /resource/image/{file}"
+        },
+        {
+          "id": "SendMassageController.sendMail",
+          "class_name": "cn.sticki.resource.controller.SendMassageController",
+          "method_name": "sendMail",
+          "param_types": [
+            "Mail"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /send/mail"
+        },
+        {
+          "id": "UniversityController.getProvinceList",
+          "class_name": "cn.sticki.resource.controller.UniversityController",
+          "method_name": "getProvinceList",
+          "param_types": [],
+          "return_type": "List<Province>",
+          "protocol": "REST",
+          "endpoint": "GET /resource/province"
+        },
+        {
+          "id": "UniversityController.getCityList",
+          "class_name": "cn.sticki.resource.controller.UniversityController",
+          "method_name": "getCityList",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<City>",
+          "protocol": "REST",
+          "endpoint": "GET /resource/city"
+        },
+        {
+          "id": "UniversityController.getUniversityList",
+          "class_name": "cn.sticki.resource.controller.UniversityController",
+          "method_name": "getUniversityList",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<University>",
+          "protocol": "REST",
+          "endpoint": "GET /resource/university"
+        },
+        {
+          "id": "UniversityController.getUniversityName",
+          "class_name": "cn.sticki.resource.controller.UniversityController",
+          "method_name": "getUniversityName",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /resource/university/name"
+        },
+        {
+          "id": "UploadController.uploadBlogImage",
+          "class_name": "cn.sticki.resource.controller.UploadController",
+          "method_name": "uploadBlogImage",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /private/resource/image"
+        },
+        {
+          "id": "UploadController.uploadAvatar",
+          "class_name": "cn.sticki.resource.controller.UploadController",
+          "method_name": "uploadAvatar",
+          "param_types": [
+            "MultipartFile",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /private/resource/avatar"
+        }
+      ]
+    },
+    "user-server": {
+      "exposed_interfaces": [
+        {
+          "id": "FollowController.getFollowList",
+          "class_name": "cn.sticki.user.controller.FollowController",
+          "method_name": "getFollowList",
+          "param_types": [
+            "int",
+            "Integer"
+          ],
+          "return_type": "FollowViewListVO",
+          "protocol": "REST",
+          "endpoint": "GET /user/follow"
+        },
+        {
+          "id": "FollowController.getFansList",
+          "class_name": "cn.sticki.user.controller.FollowController",
+          "method_name": "getFansList",
+          "param_types": [
+            "int",
+            "Integer"
+          ],
+          "return_type": "FansViewListVO",
+          "protocol": "REST",
+          "endpoint": "GET /user/fans"
+        },
+        {
+          "id": "FollowController.doFollow",
+          "class_name": "cn.sticki.user.controller.FollowController",
+          "method_name": "doFollow",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /user/follow"
+        },
+        {
+          "id": "FollowController.getFollowIdList",
+          "class_name": "cn.sticki.user.controller.FollowController",
+          "method_name": "getFollowIdList",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "List<Integer>",
+          "protocol": "REST",
+          "endpoint": "GET /user/followId"
+        },
+        {
+          "id": "LoginController.loginHandle",
+          "class_name": "cn.sticki.user.controller.LoginController",
+          "method_name": "loginHandle",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "UserLoginBO",
+          "protocol": "REST",
+          "endpoint": "POST /login/login"
+        },
+        {
+          "id": "RegisterController.sendMailVerify",
+          "class_name": "cn.sticki.user.controller.RegisterController",
+          "method_name": "sendMailVerify",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /register/send-mail-verify"
+        },
+        {
+          "id": "RegisterController.register",
+          "class_name": "cn.sticki.user.controller.RegisterController",
+          "method_name": "register",
+          "param_types": [
+            "UserRegisterBO"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /register/register"
+        },
+        {
+          "id": "UserController.getByUserId",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "getByUserId",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "User",
+          "protocol": "REST",
+          "endpoint": "GET /user"
+        },
+        {
+          "id": "UserController.getUserList",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "getUserList",
+          "param_types": [
+            "List<Integer>"
+          ],
+          "return_type": "Map<Integer,UserView>",
+          "protocol": "REST",
+          "endpoint": "POST /user/list"
+        },
+        {
+          "id": "UserController.getUserGeneral",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "getUserGeneral",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "UserGeneral",
+          "protocol": "REST",
+          "endpoint": "GET /user/general"
+        },
+        {
+          "id": "UserController.getUserGeneralList",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "getUserGeneralList",
+          "param_types": [
+            "List<Integer>"
+          ],
+          "return_type": "Map<Integer,UserGeneral>",
+          "protocol": "REST",
+          "endpoint": "GET /user/general/map"
+        },
+        {
+          "id": "UserController.updateNickname",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "updateNickname",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /user/nickname"
+        },
+        {
+          "id": "UserController.updateAvatar",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "updateAvatar",
+          "param_types": [
+            "MultipartFile"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "PUT /user/avatar"
+        },
+        {
+          "id": "UserController.updatePassword",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "updatePassword",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "boolean",
+          "protocol": "REST",
+          "endpoint": "PUT /user/password"
+        },
+        {
+          "id": "UserController.updateSchoolCode",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "updateSchoolCode",
+          "param_types": [
+            "Integer"
+          ],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "PUT /user/school/code"
+        },
+        {
+          "id": "UserController.updateMail",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "updateMail",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "boolean",
+          "protocol": "REST",
+          "endpoint": "PUT /user/mail"
+        },
+        {
+          "id": "UserController.sendMailVerifyForUpdateMail",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "sendMailVerifyForUpdateMail",
+          "param_types": [],
+          "return_type": "Boolean",
+          "protocol": "REST",
+          "endpoint": "POST /user/mail/send-mail-verify"
+        },
+        {
+          "id": "UserController.delete",
+          "class_name": "cn.sticki.user.controller.UserController",
+          "method_name": "delete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /user/user"
+        },
+        {
+          "id": "BlogListener.seeAddUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "seeAddUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.see"
+        },
+        {
+          "id": "BlogListener.collectAddUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "collectAddUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.collect"
+        },
+        {
+          "id": "BlogListener.collectReduceUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "collectReduceUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.collect.cancel"
+        },
+        {
+          "id": "BlogListener.likeAddUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "likeAddUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.like"
+        },
+        {
+          "id": "BlogListener.likeReduceUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "likeReduceUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.like.cancel"
+        },
+        {
+          "id": "BlogListener.publishAddUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "publishAddUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.publish"
+        },
+        {
+          "id": "BlogListener.publishReduceUserGeneral",
+          "class_name": "cn.sticki.user.listener.BlogListener",
+          "method_name": "publishReduceUserGeneral",
+          "param_types": [
+            "BlogOperateDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.publish.cancel"
+        },
+        {
+          "id": "CommentListener.commentAddUserGeneral",
+          "class_name": "cn.sticki.user.listener.CommentListener",
+          "method_name": "commentAddUserGeneral",
+          "param_types": [
+            "CommentDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.comment"
+        },
+        {
+          "id": "CommentListener.commentreduceUserGeneral",
+          "class_name": "cn.sticki.user.listener.CommentListener",
+          "method_name": "commentreduceUserGeneral",
+          "param_types": [
+            "CommentDTO"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "user.operate.comment.cancel"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "blink-server",
+      "src_class": "cn.sticki.blink.service.impl.BlinkViewServiceImpl",
+      "src_method": "getPage",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserList",
+      "protocol": "REST",
+      "evidence": "blink-service/blink-server/src/main/java/cn/sticki/blink/service/impl/BlinkViewServiceImpl.java:73 userClient.getUserList(userIdSet) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:59"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogViewServiceImpl",
+      "src_method": "getFollowBlogList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.FollowController",
+      "dst_interface_id": "FollowController.getFollowIdList",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogViewServiceImpl.java:98 userClient.getFollowIdList(userId) -> user-service/user-server/src/main/java/cn/sticki/user/controller/FollowController.java:85"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogViewServiceImpl",
+      "src_method": "getBlogContentHtml",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getByUserId",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogViewServiceImpl.java:156 userClient.getByUserId(blogView.getAuthorId()) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:44"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogViewServiceImpl",
+      "src_method": "addAuthorNameToList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserList",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogViewServiceImpl.java:213 userClient.getUserList(userIdList) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:59"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.RankServiceImpl",
+      "src_method": "getRankAuthorVOList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserList",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/RankServiceImpl.java:167 userClient.getUserList(userIdList) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:59"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.RankServiceImpl",
+      "src_method": "getRankAuthorVOList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserGeneralList",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/RankServiceImpl.java:169 userClient.getUserGeneralList(userIdList) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:81"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.RankServiceImpl",
+      "src_method": "getRankHotVOList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserList",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/RankServiceImpl.java:218 userClient.getUserList(userIdList) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:59"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "uploadImage",
+      "dst_service": "resource-server",
+      "dst_class": "cn.sticki.resource.controller.UploadController",
+      "dst_interface_id": "UploadController.uploadBlogImage",
+      "protocol": "REST",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:217 resourceClient.uploadBlogImage(coverImage) -> resource-service/resource-server/src/main/java/cn/sticki/resource/controller/UploadController.java:39"
+    },
+    {
+      "src_service": "comment-server",
+      "src_class": "cn.sticki.comment.service.impl.CommentServiceImpl",
+      "src_method": "create",
+      "dst_service": "blog-server",
+      "dst_class": "cn.sticki.blog.controller.BlogController",
+      "dst_interface_id": "BlogController.getBlog",
+      "protocol": "REST",
+      "evidence": "comment-service/comment-server/src/main/java/cn/sticki/comment/service/impl/CommentServiceImpl.java:69 blogClient.getBlogInfo(comment.getBlogId()) -> blog-service/blog-server/src/main/java/cn/sticki/blog/controller/BlogController.java:85"
+    },
+    {
+      "src_service": "comment-server",
+      "src_class": "cn.sticki.comment.service.impl.CommentServiceImpl",
+      "src_method": "checkAndDelete",
+      "dst_service": "blog-server",
+      "dst_class": "cn.sticki.blog.controller.BlogController",
+      "dst_interface_id": "BlogController.getBlog",
+      "protocol": "REST",
+      "evidence": "comment-service/comment-server/src/main/java/cn/sticki/comment/service/impl/CommentServiceImpl.java:102 blogClient.getBlogInfo(comment.getBlogId()) -> blog-service/blog-server/src/main/java/cn/sticki/blog/controller/BlogController.java:85"
+    },
+    {
+      "src_service": "comment-server",
+      "src_class": "cn.sticki.comment.service.impl.CommentServiceImpl",
+      "src_method": "getList",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.controller.UserController",
+      "dst_interface_id": "UserController.getUserList",
+      "protocol": "REST",
+      "evidence": "comment-service/comment-server/src/main/java/cn/sticki/comment/service/impl/CommentServiceImpl.java:180 userClient.getUserList(userIdList) -> user-service/user-server/src/main/java/cn/sticki/user/controller/UserController.java:59"
+    },
+    {
+      "src_service": "user-server",
+      "src_class": "cn.sticki.user.config.UserGeneralScheduleTask",
+      "src_method": "checkUserGeneralData",
+      "dst_service": "blog-server",
+      "dst_class": "cn.sticki.blog.controller.BlogController",
+      "dst_interface_id": "BlogController.getBlogUserGeneral",
+      "protocol": "REST",
+      "evidence": "user-service/user-server/src/main/java/cn/sticki/user/config/UserGeneralScheduleTask.java:70 blogClient.getBlogUserGeneral(userAllIds) -> blog-service/blog-server/src/main/java/cn/sticki/blog/controller/BlogController.java:98"
+    },
+    {
+      "src_service": "user-server",
+      "src_class": "cn.sticki.user.service.impl.LoginServiceImpl",
+      "src_method": "login",
+      "dst_service": "resource-server",
+      "dst_class": "cn.sticki.resource.controller.UniversityController",
+      "dst_interface_id": "UniversityController.getUniversityName",
+      "protocol": "REST",
+      "evidence": "user-service/user-server/src/main/java/cn/sticki/user/service/impl/LoginServiceImpl.java:50 resourceClient.getUniversityName(userView.getSchoolCode()) -> resource-service/resource-server/src/main/java/cn/sticki/resource/controller/UniversityController.java:63"
+    },
+    {
+      "src_service": "user-server",
+      "src_class": "cn.sticki.user.service.impl.RegisterServiceImpl",
+      "src_method": "sendMailVerify",
+      "dst_service": "resource-server",
+      "dst_class": "cn.sticki.resource.controller.SendMassageController",
+      "dst_interface_id": "SendMassageController.sendMail",
+      "protocol": "REST",
+      "evidence": "user-service/user-server/src/main/java/cn/sticki/user/service/impl/RegisterServiceImpl.java:96 messageClient.sendMail(mailDTO) -> resource-service/resource-server/src/main/java/cn/sticki/resource/controller/SendMassageController.java:27"
+    },
+    {
+      "src_service": "user-server",
+      "src_class": "cn.sticki.user.service.impl.UserServiceImpl",
+      "src_method": "updateAvatar",
+      "dst_service": "resource-server",
+      "dst_class": "cn.sticki.resource.controller.UploadController",
+      "dst_interface_id": "UploadController.uploadAvatar",
+      "protocol": "REST",
+      "evidence": "user-service/user-server/src/main/java/cn/sticki/user/service/impl/UserServiceImpl.java:169 resourceClient.uploadAvatarImage(avatarFile, user.getAvatarUrl()) -> resource-service/resource-server/src/main/java/cn/sticki/resource/controller/UploadController.java:52"
+    },
+    {
+      "src_service": "user-server",
+      "src_class": "cn.sticki.user.service.impl.UserServiceImpl",
+      "src_method": "sendMailVerify",
+      "dst_service": "resource-server",
+      "dst_class": "cn.sticki.resource.controller.SendMassageController",
+      "dst_interface_id": "SendMassageController.sendMail",
+      "protocol": "REST",
+      "evidence": "user-service/user-server/src/main/java/cn/sticki/user/service/impl/UserServiceImpl.java:222 messageClient.sendMail(mailDTO) -> resource-service/resource-server/src/main/java/cn/sticki/resource/controller/SendMassageController.java:27"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "saveBlog",
+      "dst_service": "blog-content-server",
+      "dst_class": "cn.sticki.blog.content.listener.BlogServerListener",
+      "dst_interface_id": "BlogServerListener.saveListener",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:123 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_UPDATE_KEY, -> blog-service/blog-content-server/src/main/java/cn/sticki/blog/content/listener/BlogServerListener.java:52"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "createBlog",
+      "dst_service": "blog-content-server",
+      "dst_class": "cn.sticki.blog.content.listener.BlogServerListener",
+      "dst_interface_id": "BlogServerListener.saveListener",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:173 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_INSERT_KEY, -> blog-service/blog-content-server/src/main/java/cn/sticki/blog/content/listener/BlogServerListener.java:52"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "createBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.publishAddUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:173 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_INSERT_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:128"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "createBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.publishReduceUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:173 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_INSERT_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:143"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "deleteBlog",
+      "dst_service": "blog-content-server",
+      "dst_class": "cn.sticki.blog.content.listener.BlogServerListener",
+      "dst_interface_id": "BlogServerListener.saveListener",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:266 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_UPDATE_KEY, -> blog-service/blog-content-server/src/main/java/cn/sticki/blog/content/listener/BlogServerListener.java:52"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogServiceImpl",
+      "src_method": "completelyDeleteBlog",
+      "dst_service": "blog-content-server",
+      "dst_class": "cn.sticki.blog.content.listener.BlogServerListener",
+      "dst_interface_id": "BlogServerListener.deleteListener",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogServiceImpl.java:294 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_DELETE_KEY, -> blog-service/blog-content-server/src/main/java/cn/sticki/blog/content/listener/BlogServerListener.java:72"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.utils.BlogContentUtils",
+      "src_method": "refreshBlogs",
+      "dst_service": "blog-content-server",
+      "dst_class": "cn.sticki.blog.content.listener.BlogServerListener",
+      "dst_interface_id": "BlogServerListener.refreshBlog",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/utils/BlogContentUtils.java:38 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_REFRESH_ES_KEY, -> blog-service/blog-content-server/src/main/java/cn/sticki/blog/content/listener/BlogServerListener.java:62"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.BlogViewServiceImpl",
+      "src_method": "increaseViewNum",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.seeAddUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/BlogViewServiceImpl.java:181 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_OPERATE_READ_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:52"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.CollectBlogServiceImpl",
+      "src_method": "collectBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.collectReduceUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/CollectBlogServiceImpl.java:72 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_OPERATE_COLLECT_CANCEL_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:83"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.CollectBlogServiceImpl",
+      "src_method": "collectBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.collectAddUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/CollectBlogServiceImpl.java:82 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_OPERATE_COLLECT_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:68"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.LikeBlogServiceImpl",
+      "src_method": "likeBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.likeReduceUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/LikeBlogServiceImpl.java:71 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_OPERATE_LIKE_CANCEL_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:113"
+    },
+    {
+      "src_service": "blog-server",
+      "src_class": "cn.sticki.blog.service.impl.LikeBlogServiceImpl",
+      "src_method": "likeBlog",
+      "dst_service": "user-server",
+      "dst_class": "cn.sticki.user.listener.BlogListener",
+      "dst_interface_id": "BlogListener.likeAddUserGeneral",
+      "protocol": "Messaging",
+      "evidence": "blog-service/blog-server/src/main/java/cn/sticki/blog/service/impl/LikeBlogServiceImpl.java:82 rabbitTemplate.convertAndSend(BLOG_TOPIC_EXCHANGE, BLOG_OPERATE_LIKE_KEY, -> user-service/user-server/src/main/java/cn/sticki/user/listener/BlogListener.java:98"
+    },
+    {
+      "src_service": "comment-server",
+      "src_class": "cn.sticki.comment.service.impl.CommentServiceImpl",
+      "src_method": "create",
+      "dst_service": "blog-server",
+      "dst_class": "cn.sticki.blog.listener.CommentListener",
+      "dst_interface_id": "CommentListener.commentNumberIncreaseListener",
+      "protocol": "Messaging",
+      "evidence": "comment-service/comment-server/src/main/java/cn/sticki/comment/service/impl/CommentServiceImpl.java:86 rabbitTemplate.convertAndSend(COMMENT_TOPIC_EXCHANGE, BLOG_COMMENT_INCREASE_KEY, -> blog-service/blog-server/src/main/java/cn/sticki/blog/listener/CommentListener.java:50"
+    },
+    {
+      "src_service": "comment-server",
+      "src_class": "cn.sticki.comment.service.impl.CommentServiceImpl",
+      "src_method": "checkAndDelete",
+      "dst_service": "blog-server",
+      "dst_class": "cn.sticki.blog.listener.CommentListener",
+      "dst_interface_id": "CommentListener.commentNumberDecreaseListener",
+      "protocol": "Messaging",
+      "evidence": "comment-service/comment-server/src/main/java/cn/sticki/comment/service/impl/CommentServiceImpl.java:108 rabbitTemplate.convertAndSend(COMMENT_TOPIC_EXCHANGE, BLOG_COMMENT_DECREASE_KEY, -> blog-service/blog-server/src/main/java/cn/sticki/blog/listener/CommentListener.java:71"
+    }
+  ]
+}
