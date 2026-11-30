@@ -173,6 +173,8 @@ The five files marked `pending_manual_review` (MS007, MS011, MS015, MS030, MS043
 
 ## All results
 
+For six-metric correlations, use the 84 rows marked `yes` in [ms_results_review.csv](ms_results_review.csv). The 18 rows marked `no` are the 15 systems with one scored partition, MS076 with no computed metrics, MS011 with independent benchmark workloads and default CHD/CHM, and MS017 with no detected class edges (ICP- is 0 by convention). Exclusion reasons are recorded in `review_notes`.
+
 `Thin` is the number of services with fewer than two interfaces (see limitation 1).
 
 | System | Name | Services | Thin | Interfaces | Calls | NED | CHD | CHM | IFN | SM | ICP- |
