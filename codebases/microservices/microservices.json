@@ -13,15 +13,32 @@
   },
   "MS002": {
     "name": "sample.daytrader.microservices",
-    "path": "MS002_sample.daytrader.microservices",
-    "language": "Polyglot",
-    "services": {}
+    "path": "MS002_daytrader",
+    "language": "Java",
+    "services": {
+      "daytrader-accounts-service": "daytrader-accounts-service",
+      "daytrader-gateway-service": "daytrader-gateway-service",
+      "daytrader-portfolios-service": "daytrader-portfolios-service",
+      "daytrader-quotes-service": "daytrader-quotes-service",
+      "daytrader-web-service": "daytrader-web-service"
+    },
+    "non_services": {
+      "sample.daytrader.microservices": "Compose, Helm and Makefile files only; no application code."
+    }
   },
   "MS003": {
-    "name": "acmeair-mainservice-java",
-    "path": "MS003_acmeair-mainservice-java",
+    "name": "acmeair-java",
+    "path": "MS003_acmeair",
     "language": "Java",
-    "services": {}
+    "services": {
+      "acmeair-authservice-java": "acmeair-authservice-java",
+      "acmeair-bookingservice-java": "acmeair-bookingservice-java",
+      "acmeair-customerservice-java": "acmeair-customerservice-java",
+      "acmeair-flightservice-java": "acmeair-flightservice-java"
+    },
+    "non_services": {
+      "acmeair-mainservice-java": "Static web front end and deployment files; no application code."
+    }
   },
   "MS004": {
     "name": "ftgo-application",
@@ -979,14 +996,6 @@
       "indexer": "apps/indexer"
     }
   },
-  "MS076": {
-    "name": "bmo",
-    "path": "MS076_bmo",
-    "language": "Perl",
-    "services": {
-      "bmo": "."
-    }
-  },
   "MS077": {
     "name": "Mayan-EDMS",
     "path": "MS077_Mayan-EDMS",
@@ -1351,6 +1360,217 @@
     "language": "Python",
     "services": {
       "rasa_sdk": "rasa_sdk"
+    }
+  },
+  "MS113": {
+    "name": "stocktrader",
+    "path": "MS113_stocktrader",
+    "language": "Java",
+    "services": {
+      "account": "account",
+      "broker": "broker",
+      "broker-query": "broker-query",
+      "cash-account": "cash-account",
+      "messaging": "messaging",
+      "notification-slack": "notification-slack",
+      "notification-twitter": "notification-twitter",
+      "portfolio": "portfolio",
+      "stock-quote": "stock-quote",
+      "trade-history": "trade-history",
+      "trader": "trader"
+    }
+  },
+  "MS114": {
+    "name": "yas",
+    "path": "MS114_yas",
+    "language": "Java",
+    "services": {
+      "cart": "cart",
+      "customer": "customer",
+      "inventory": "inventory",
+      "location": "location",
+      "media": "media",
+      "order": "order",
+      "payment": "payment",
+      "product": "product",
+      "promotion": "promotion",
+      "rating": "rating",
+      "recommendation": "recommendation",
+      "search": "search",
+      "tax": "tax",
+      "webhook": "webhook"
+    },
+    "non_services": {
+      "backoffice-bff": "Gateway with only an authentication endpoint.",
+      "storefront-bff": "Gateway with only an authentication endpoint.",
+      "delivery": "Empty skeleton: controller and service classes have no methods.",
+      "payment-paypal": "Library with no application entry point.",
+      "common-library": "Shared library.",
+      "sampledata": "Data seeding tool.",
+      "automation-ui": "UI tests.",
+      "backoffice": "Browser front end.",
+      "storefront": "Browser front end."
+    }
+  },
+  "MS115": {
+    "name": "yudao-cloud",
+    "path": "MS115_yudao-cloud",
+    "language": "Java",
+    "services": {
+      "ai-server": "yudao-module-ai/yudao-module-ai-server",
+      "bpm-server": "yudao-module-bpm/yudao-module-bpm-server",
+      "crm-server": "yudao-module-crm/yudao-module-crm-server",
+      "erp-server": "yudao-module-erp/yudao-module-erp-server",
+      "fms-server": "yudao-module-fms/yudao-module-fms-server",
+      "hrm-server": "yudao-module-hrm/yudao-module-hrm-server",
+      "im-server": "yudao-module-im/yudao-module-im-server",
+      "infra-server": "yudao-module-infra/yudao-module-infra-server",
+      "iot-gateway": "yudao-module-iot/yudao-module-iot-gateway",
+      "iot-server": "yudao-module-iot/yudao-module-iot-server",
+      "member-server": "yudao-module-member/yudao-module-member-server",
+      "mes-server": "yudao-module-mes/yudao-module-mes-server",
+      "mp-server": "yudao-module-mp/yudao-module-mp-server",
+      "oa-server": "yudao-module-oa/yudao-module-oa-server",
+      "pay-server": "yudao-module-pay/yudao-module-pay-server",
+      "pms-server": "yudao-module-pms/yudao-module-pms-server",
+      "product-server": "yudao-module-mall/yudao-module-product-server",
+      "promotion-server": "yudao-module-mall/yudao-module-promotion-server",
+      "report-server": "yudao-module-report/yudao-module-report-server",
+      "statistics-server": "yudao-module-mall/yudao-module-statistics-server",
+      "system-server": "yudao-module-system/yudao-module-system-server",
+      "trade-server": "yudao-module-mall/yudao-module-trade-server",
+      "wms-server": "yudao-module-wms/yudao-module-wms-server"
+    },
+    "non_services": {
+      "yudao-gateway": "Routing gateway with cross-cutting filters only.",
+      "yudao-server": "Aggregator that packages the modules into one process.",
+      "yudao-framework": "Shared libraries."
+    }
+  },
+  "MS116": {
+    "name": "youlai-mall",
+    "path": "MS116_youlai-mall",
+    "language": "Java",
+    "services": {
+      "mall-oms": "mall-oms/oms-boot",
+      "mall-pms": "mall-pms/pms-boot",
+      "mall-sms": "mall-sms/sms-boot",
+      "mall-ums": "mall-ums/ums-boot",
+      "youlai-system": "youlai-system/system-boot",
+      "youlai-auth": "youlai-auth"
+    },
+    "non_services": {
+      "youlai-gateway": "Routing gateway only.",
+      "youlai-common": "Shared libraries."
+    }
+  },
+  "MS117": {
+    "name": "quarkus-super-heroes",
+    "path": "MS117_quarkus-super-heroes",
+    "language": "Java / Kotlin",
+    "services": {
+      "event-statistics": "event-statistics",
+      "grpc-locations": "grpc-locations",
+      "rest-fights": "rest-fights",
+      "rest-heroes": "rest-heroes",
+      "rest-narration": "rest-narration",
+      "rest-villains": "rest-villains"
+    },
+    "non_services": {
+      "ui-super-heroes": "Browser front end with a configuration endpoint only."
+    }
+  },
+  "MS118": {
+    "name": "LakesideMutual",
+    "path": "MS118_LakesideMutual",
+    "language": "Java",
+    "services": {
+      "customer-core": "customer-core",
+      "customer-management-backend": "customer-management-backend",
+      "customer-self-service-backend": "customer-self-service-backend",
+      "policy-management-backend": "policy-management-backend",
+      "risk-management-server": "risk-management-server"
+    },
+    "non_services": {
+      "customer-management-frontend": "Browser front end.",
+      "customer-self-service-frontend": "Browser front end.",
+      "policy-management-frontend": "Browser front end.",
+      "risk-management-client": "Command-line client.",
+      "spring-boot-admin": "Monitoring server."
+    }
+  },
+  "MS119": {
+    "name": "novel-cloud",
+    "path": "MS119_novel-cloud",
+    "language": "Java",
+    "services": {
+      "novel-author": "novel-author/novel-author-service",
+      "novel-book": "novel-book/novel-book-service",
+      "novel-home": "novel-home",
+      "novel-news": "novel-news/novel-news-service",
+      "novel-resource": "novel-resource",
+      "novel-search": "novel-search",
+      "novel-user": "novel-user/novel-user-service"
+    },
+    "non_services": {
+      "novel-gateway": "Routing gateway only.",
+      "novel-monitor": "Monitoring server.",
+      "novel-core": "Shared libraries."
+    }
+  },
+  "MS120": {
+    "name": "retail-store-sample-app",
+    "path": "MS120_retail-store-sample-app",
+    "language": "Polyglot",
+    "services": {
+      "cart": "src/cart",
+      "catalog": "src/catalog",
+      "checkout": "src/checkout",
+      "orders": "src/orders",
+      "ui": "src/ui"
+    },
+    "non_services": {
+      "src/e2e": "End-to-end tests.",
+      "src/load-generator": "Load generator."
+    }
+  },
+  "MS121": {
+    "name": "mogu_blog_v2",
+    "path": "MS121_mogu_blog_v2",
+    "language": "Java",
+    "services": {
+      "mogu_admin": "mogu_admin",
+      "mogu_picture": "mogu_picture",
+      "mogu_search": "mogu_search",
+      "mogu_sms": "mogu_sms",
+      "mogu_spider": "mogu_spider",
+      "mogu_web": "mogu_web"
+    },
+    "non_services": {
+      "mogu_gateway": "Routing gateway only.",
+      "mogu_monitor": "Monitoring server.",
+      "mogu_zipkin": "Tracing server.",
+      "mogu_base": "Shared library.",
+      "mogu_commons": "Shared library.",
+      "mogu_utils": "Shared library.",
+      "mogu_xo": "Shared data and service library."
+    }
+  },
+  "MS122": {
+    "name": "scblogs",
+    "path": "MS122_scblogs",
+    "language": "Java",
+    "services": {
+      "blink-server": "blink-service/blink-server",
+      "blog-server": "blog-service/blog-server",
+      "blog-content-server": "blog-service/blog-content-server",
+      "comment-server": "comment-service/comment-server",
+      "resource-server": "resource-service/resource-server",
+      "user-server": "user-service/user-server"
+    },
+    "non_services": {
+      "gateway-service": "Gateway with filtering and visit logging; no endpoints of its own.",
+      "common": "Shared libraries."
     }
   }
 }

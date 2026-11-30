@@ -2,8 +2,6 @@
 
 import json
 
-import pytest
-
 from fyp_cdq.metrics.common import Edge
 from fyp_cdq.metrics.icp_minus import ICPMinusMetric, calculate_icp_minus
 from fyp_cdq.models import Partition
@@ -29,9 +27,13 @@ def test_icp_minus_ignores_frequency():
     assert calculate_icp_minus(_cluster, {"a", "b"}, edges)[0] == 0.5
 
 
-def test_icp_minus_ignores_unknown_services_and_needs_edges():
-    with pytest.raises(ValueError):
-        calculate_icp_minus(_cluster, {"a"}, [Edge("a::X", "gone::Y")])
+def test_icp_minus_ignores_unknown_services():
+    edges = [Edge("a::X", "a::Y"), Edge("a::X", "gone::Y")]
+    assert calculate_icp_minus(_cluster, {"a"}, edges) == (0.0, {"a": 0.0}, 0, 1)
+
+
+def test_icp_minus_is_zero_without_edges():
+    assert calculate_icp_minus(_cluster, {"a", "b"}, []) == (0.0, {}, 0, 0)
 
 
 def test_icp_minus_dataset_resolves_simple_class_names(tmp_path):

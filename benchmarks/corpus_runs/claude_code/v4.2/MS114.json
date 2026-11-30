@@ -1,0 +1,2488 @@
+{
+  "system_id": "MS114",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "cart": {
+      "exposed_interfaces": [
+        {
+          "id": "CartItemController.addCartItem",
+          "class_name": "com.yas.cart.controller.CartItemController",
+          "method_name": "addCartItem",
+          "param_types": [
+            "CartItemPostVm"
+          ],
+          "return_type": "CartItemGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/cart/items"
+        },
+        {
+          "id": "CartItemController.updateCartItem",
+          "class_name": "com.yas.cart.controller.CartItemController",
+          "method_name": "updateCartItem",
+          "param_types": [
+            "Long",
+            "CartItemPutVm"
+          ],
+          "return_type": "CartItemGetVm",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/cart/items/{productId}"
+        },
+        {
+          "id": "CartItemController.getCartItems",
+          "class_name": "com.yas.cart.controller.CartItemController",
+          "method_name": "getCartItems",
+          "param_types": [],
+          "return_type": "List<CartItemGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/cart/items"
+        },
+        {
+          "id": "CartItemController.removeCartItems",
+          "class_name": "com.yas.cart.controller.CartItemController",
+          "method_name": "removeCartItems",
+          "param_types": [
+            "List<CartItemDeleteVm>"
+          ],
+          "return_type": "List<CartItemGetVm>",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/cart/items/remove"
+        },
+        {
+          "id": "CartItemController.deleteCartItem",
+          "class_name": "com.yas.cart.controller.CartItemController",
+          "method_name": "deleteCartItem",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /storefront/cart/items/{productId}"
+        }
+      ]
+    },
+    "customer": {
+      "exposed_interfaces": [
+        {
+          "id": "CustomerController.getCustomers",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "getCustomers",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "CustomerListVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/customers"
+        },
+        {
+          "id": "CustomerController.getCustomerByEmail",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "getCustomerByEmail",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CustomerAdminVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/customers/{email}"
+        },
+        {
+          "id": "CustomerController.getCustomerById",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "getCustomerById",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CustomerVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/customers/profile/{id}"
+        },
+        {
+          "id": "CustomerController.updateCustomer",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "updateCustomer",
+          "param_types": [
+            "String",
+            "CustomerProfileRequestVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/customers/profile/{id}"
+        },
+        {
+          "id": "CustomerController.deleteCustomer",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "deleteCustomer",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/customers/profile/{id}"
+        },
+        {
+          "id": "CustomerController.createCustomer",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "createCustomer",
+          "param_types": [
+            "CustomerPostVm"
+          ],
+          "return_type": "CustomerVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/customers"
+        },
+        {
+          "id": "CustomerController.getCustomerProfile",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "getCustomerProfile",
+          "param_types": [],
+          "return_type": "CustomerVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/customer/profile"
+        },
+        {
+          "id": "CustomerController.createGuestUser",
+          "class_name": "com.yas.customer.controller.CustomerController",
+          "method_name": "createGuestUser",
+          "param_types": [],
+          "return_type": "GuestUserVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/customer/guest-user"
+        },
+        {
+          "id": "UserAddressController.getUserAddresses",
+          "class_name": "com.yas.customer.controller.UserAddressController",
+          "method_name": "getUserAddresses",
+          "param_types": [],
+          "return_type": "List<ActiveAddressVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/user-address"
+        },
+        {
+          "id": "UserAddressController.getDefaultAddress",
+          "class_name": "com.yas.customer.controller.UserAddressController",
+          "method_name": "getDefaultAddress",
+          "param_types": [],
+          "return_type": "AddressDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/user-address/default-address"
+        },
+        {
+          "id": "UserAddressController.createAddress",
+          "class_name": "com.yas.customer.controller.UserAddressController",
+          "method_name": "createAddress",
+          "param_types": [
+            "AddressPostVm"
+          ],
+          "return_type": "UserAddressVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/user-address"
+        },
+        {
+          "id": "UserAddressController.deleteAddress",
+          "class_name": "com.yas.customer.controller.UserAddressController",
+          "method_name": "deleteAddress",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /storefront/user-address/{id}"
+        },
+        {
+          "id": "UserAddressController.chooseDefaultAddress",
+          "class_name": "com.yas.customer.controller.UserAddressController",
+          "method_name": "chooseDefaultAddress",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/user-address/{id}"
+        }
+      ]
+    },
+    "inventory": {
+      "exposed_interfaces": [
+        {
+          "id": "StockController.addProductIntoWarehouse",
+          "class_name": "com.yas.inventory.controller.StockController",
+          "method_name": "addProductIntoWarehouse",
+          "param_types": [
+            "List<StockPostVm>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/stocks"
+        },
+        {
+          "id": "StockController.getStocksByWarehouseIdAndProductNameAndSku",
+          "class_name": "com.yas.inventory.controller.StockController",
+          "method_name": "getStocksByWarehouseIdAndProductNameAndSku",
+          "param_types": [
+            "Long",
+            "String",
+            "String"
+          ],
+          "return_type": "List<StockVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/stocks"
+        },
+        {
+          "id": "StockController.updateProductQuantityInStock",
+          "class_name": "com.yas.inventory.controller.StockController",
+          "method_name": "updateProductQuantityInStock",
+          "param_types": [
+            "StockQuantityUpdateVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/stocks"
+        },
+        {
+          "id": "StockHistoryController.getStockHistories",
+          "class_name": "com.yas.inventory.controller.StockHistoryController",
+          "method_name": "getStockHistories",
+          "param_types": [
+            "Long",
+            "Long"
+          ],
+          "return_type": "StockHistoryListVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/stocks/histories"
+        },
+        {
+          "id": "WarehouseController.getProductByWarehouse",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "getProductByWarehouse",
+          "param_types": [
+            "Long",
+            "String",
+            "String",
+            "FilterExistInWhSelection"
+          ],
+          "return_type": "List<ProductInfoVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/warehouses/{warehouseId}/products"
+        },
+        {
+          "id": "WarehouseController.getPageableWarehouses",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "getPageableWarehouses",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "WarehouseListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/warehouses/paging"
+        },
+        {
+          "id": "WarehouseController.listWarehouses",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "listWarehouses",
+          "param_types": [],
+          "return_type": "List<WarehouseGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/warehouses"
+        },
+        {
+          "id": "WarehouseController.getWarehouse",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "getWarehouse",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "WarehouseDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/warehouses/{id}"
+        },
+        {
+          "id": "WarehouseController.createWarehouse",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "createWarehouse",
+          "param_types": [
+            "WarehousePostVm"
+          ],
+          "return_type": "WarehouseGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/warehouses"
+        },
+        {
+          "id": "WarehouseController.updateWarehouse",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "updateWarehouse",
+          "param_types": [
+            "Long",
+            "WarehousePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/warehouses/{id}"
+        },
+        {
+          "id": "WarehouseController.deleteWarehouse",
+          "class_name": "com.yas.inventory.controller.WarehouseController",
+          "method_name": "deleteWarehouse",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/warehouses/{id}"
+        }
+      ]
+    },
+    "location": {
+      "exposed_interfaces": [
+        {
+          "id": "AddressController.createAddress",
+          "class_name": "com.yas.location.controller.AddressController",
+          "method_name": "createAddress",
+          "param_types": [
+            "AddressPostVm"
+          ],
+          "return_type": "AddressGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/addresses"
+        },
+        {
+          "id": "AddressController.updateAddress",
+          "class_name": "com.yas.location.controller.AddressController",
+          "method_name": "updateAddress",
+          "param_types": [
+            "Long",
+            "AddressPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/addresses/{id}"
+        },
+        {
+          "id": "AddressController.getAddressById",
+          "class_name": "com.yas.location.controller.AddressController",
+          "method_name": "getAddressById",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "AddressDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/addresses/{id}"
+        },
+        {
+          "id": "AddressController.getAddressList",
+          "class_name": "com.yas.location.controller.AddressController",
+          "method_name": "getAddressList",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<AddressDetailVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/addresses"
+        },
+        {
+          "id": "AddressController.deleteAddress",
+          "class_name": "com.yas.location.controller.AddressController",
+          "method_name": "deleteAddress",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /storefront/addresses/{id}"
+        },
+        {
+          "id": "CountryController.getPageableCountries",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "getPageableCountries",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "CountryListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/countries/paging"
+        },
+        {
+          "id": "CountryController.listCountries",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "listCountries",
+          "param_types": [],
+          "return_type": "List<CountryVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/countries"
+        },
+        {
+          "id": "CountryController.getCountry",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "getCountry",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "CountryVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/countries/{id}"
+        },
+        {
+          "id": "CountryController.createCountry",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "createCountry",
+          "param_types": [
+            "CountryPostVm"
+          ],
+          "return_type": "CountryVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/countries"
+        },
+        {
+          "id": "CountryController.updateCountry",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "updateCountry",
+          "param_types": [
+            "Long",
+            "CountryPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/countries/{id}"
+        },
+        {
+          "id": "CountryController.deleteCountry",
+          "class_name": "com.yas.location.controller.CountryController",
+          "method_name": "deleteCountry",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/countries/{id}"
+        },
+        {
+          "id": "CountryStorefrontController.listCountries",
+          "class_name": "com.yas.location.controller.CountryStorefrontController",
+          "method_name": "listCountries",
+          "param_types": [],
+          "return_type": "List<CountryVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/countries"
+        },
+        {
+          "id": "DistrictStorefrontController.getList",
+          "class_name": "com.yas.location.controller.DistrictStorefrontController",
+          "method_name": "getList",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<DistrictGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/district/{id}"
+        },
+        {
+          "id": "StateOrProvinceController.getPageableStateOrProvinces",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "getPageableStateOrProvinces",
+          "param_types": [
+            "int",
+            "int",
+            "Long"
+          ],
+          "return_type": "StateOrProvinceListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/state-or-provinces/paging"
+        },
+        {
+          "id": "StateOrProvinceController.getAllByCountryId",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "getAllByCountryId",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<StateOrProvinceVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/state-or-provinces"
+        },
+        {
+          "id": "StateOrProvinceController.getStateOrProvince",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "getStateOrProvince",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "StateOrProvinceVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/state-or-provinces/{id}"
+        },
+        {
+          "id": "StateOrProvinceController.getStateOrProvinceAndCountryNames",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "getStateOrProvinceAndCountryNames",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<StateOrProvinceAndCountryGetNameVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/state-or-provinces/state-country-names"
+        },
+        {
+          "id": "StateOrProvinceController.createStateOrProvince",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "createStateOrProvince",
+          "param_types": [
+            "StateOrProvincePostVm"
+          ],
+          "return_type": "StateOrProvinceVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/state-or-provinces"
+        },
+        {
+          "id": "StateOrProvinceController.updateStateOrProvince",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "updateStateOrProvince",
+          "param_types": [
+            "Long",
+            "StateOrProvincePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/state-or-provinces/{id}"
+        },
+        {
+          "id": "StateOrProvinceController.deleteStateOrProvince",
+          "class_name": "com.yas.location.controller.StateOrProvinceController",
+          "method_name": "deleteStateOrProvince",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/state-or-provinces/{id}"
+        },
+        {
+          "id": "StateOrProvinceStoreFrontController.getStateOrProvince",
+          "class_name": "com.yas.location.controller.StateOrProvinceStoreFrontController",
+          "method_name": "getStateOrProvince",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<StateOrProvinceVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/state-or-provinces/{countryId}"
+        }
+      ]
+    },
+    "media": {
+      "exposed_interfaces": [
+        {
+          "id": "MediaController.create",
+          "class_name": "com.yas.media.controller.MediaController",
+          "method_name": "create",
+          "param_types": [
+            "MediaPostVm"
+          ],
+          "return_type": "NoFileMediaVm",
+          "protocol": "REST",
+          "endpoint": "POST /medias"
+        },
+        {
+          "id": "MediaController.delete",
+          "class_name": "com.yas.media.controller.MediaController",
+          "method_name": "delete",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /medias/{id}"
+        },
+        {
+          "id": "MediaController.get",
+          "class_name": "com.yas.media.controller.MediaController",
+          "method_name": "get",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "MediaVm",
+          "protocol": "REST",
+          "endpoint": "GET /medias/{id}"
+        },
+        {
+          "id": "MediaController.getByIds",
+          "class_name": "com.yas.media.controller.MediaController",
+          "method_name": "getByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<MediaVm>",
+          "protocol": "REST",
+          "endpoint": "GET /medias"
+        },
+        {
+          "id": "MediaController.getFile",
+          "class_name": "com.yas.media.controller.MediaController",
+          "method_name": "getFile",
+          "param_types": [
+            "Long",
+            "String"
+          ],
+          "return_type": "InputStreamResource",
+          "protocol": "REST",
+          "endpoint": "GET /medias/{id}/file/{fileName}"
+        }
+      ]
+    },
+    "order": {
+      "exposed_interfaces": [
+        {
+          "id": "CheckoutController.createCheckout",
+          "class_name": "com.yas.order.controller.CheckoutController",
+          "method_name": "createCheckout",
+          "param_types": [
+            "CheckoutPostVm"
+          ],
+          "return_type": "CheckoutVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/checkouts"
+        },
+        {
+          "id": "CheckoutController.updateCheckoutStatus",
+          "class_name": "com.yas.order.controller.CheckoutController",
+          "method_name": "updateCheckoutStatus",
+          "param_types": [
+            "CheckoutStatusPutVm"
+          ],
+          "return_type": "Long",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/checkouts/status"
+        },
+        {
+          "id": "CheckoutController.getOrderWithItemsById",
+          "class_name": "com.yas.order.controller.CheckoutController",
+          "method_name": "getOrderWithItemsById",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CheckoutVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/checkouts/{id}"
+        },
+        {
+          "id": "CheckoutController.updatePaymentMethod",
+          "class_name": "com.yas.order.controller.CheckoutController",
+          "method_name": "updatePaymentMethod",
+          "param_types": [
+            "String",
+            "CheckoutPaymentMethodPutVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/checkouts/{id}/payment-method"
+        },
+        {
+          "id": "OrderController.createOrder",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "createOrder",
+          "param_types": [
+            "OrderPostVm"
+          ],
+          "return_type": "OrderVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/orders"
+        },
+        {
+          "id": "OrderController.updateOrderPaymentStatus",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "updateOrderPaymentStatus",
+          "param_types": [
+            "PaymentOrderStatusVm"
+          ],
+          "return_type": "PaymentOrderStatusVm",
+          "protocol": "REST",
+          "endpoint": "PUT /storefront/orders/status"
+        },
+        {
+          "id": "OrderController.checkOrderExistsByProductIdAndUserIdWithStatus",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "checkOrderExistsByProductIdAndUserIdWithStatus",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "OrderExistsByProductAndUserGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/orders/completed"
+        },
+        {
+          "id": "OrderController.getMyOrders",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "getMyOrders",
+          "param_types": [
+            "String",
+            "OrderStatus"
+          ],
+          "return_type": "List<OrderGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/orders/my-orders"
+        },
+        {
+          "id": "OrderController.getOrderWithItemsById",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "getOrderWithItemsById",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "OrderVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/orders/{id}"
+        },
+        {
+          "id": "OrderController.getOrderWithCheckoutId",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "getOrderWithCheckoutId",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "OrderGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/orders/checkout/{id}"
+        },
+        {
+          "id": "OrderController.getOrders",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "getOrders",
+          "param_types": [
+            "ZonedDateTime",
+            "ZonedDateTime",
+            "String",
+            "List<OrderStatus>",
+            "String",
+            "String",
+            "String",
+            "int",
+            "int"
+          ],
+          "return_type": "OrderListVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/orders"
+        },
+        {
+          "id": "OrderController.getLatestOrders",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "getLatestOrders",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<OrderBriefVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/orders/latest/{count}"
+        },
+        {
+          "id": "OrderController.exportCsv",
+          "class_name": "com.yas.order.controller.OrderController",
+          "method_name": "exportCsv",
+          "param_types": [
+            "OrderRequest"
+          ],
+          "return_type": "List<byte>",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/orders/csv"
+        }
+      ]
+    },
+    "payment": {
+      "exposed_interfaces": [
+        {
+          "id": "PaymentController.initPayment",
+          "class_name": "com.yas.payment.controller.PaymentController",
+          "method_name": "initPayment",
+          "param_types": [
+            "InitPaymentRequestVm"
+          ],
+          "return_type": "InitPaymentResponseVm",
+          "protocol": "REST",
+          "endpoint": "POST /init"
+        },
+        {
+          "id": "PaymentController.capturePayment",
+          "class_name": "com.yas.payment.controller.PaymentController",
+          "method_name": "capturePayment",
+          "param_types": [
+            "CapturePaymentRequestVm"
+          ],
+          "return_type": "CapturePaymentResponseVm",
+          "protocol": "REST",
+          "endpoint": "POST /capture"
+        },
+        {
+          "id": "PaymentController.cancelPayment",
+          "class_name": "com.yas.payment.controller.PaymentController",
+          "method_name": "cancelPayment",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /cancel"
+        },
+        {
+          "id": "PaymentProviderController.create",
+          "class_name": "com.yas.payment.controller.PaymentProviderController",
+          "method_name": "create",
+          "param_types": [
+            "CreatePaymentVm"
+          ],
+          "return_type": "PaymentProviderVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/payment-providers"
+        },
+        {
+          "id": "PaymentProviderController.update",
+          "class_name": "com.yas.payment.controller.PaymentProviderController",
+          "method_name": "update",
+          "param_types": [
+            "UpdatePaymentVm"
+          ],
+          "return_type": "PaymentProviderVm",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/payment-providers"
+        },
+        {
+          "id": "PaymentProviderController.getAll",
+          "class_name": "com.yas.payment.controller.PaymentProviderController",
+          "method_name": "getAll",
+          "param_types": [],
+          "return_type": "List<PaymentProviderVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/payment-providers"
+        }
+      ]
+    },
+    "product": {
+      "exposed_interfaces": [
+        {
+          "id": "BrandController.listBrands",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "listBrands",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<BrandVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/brands"
+        },
+        {
+          "id": "BrandController.getPageableBrands",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "getPageableBrands",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "BrandListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/brands/paging"
+        },
+        {
+          "id": "BrandController.getBrand",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "getBrand",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "BrandVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/brands/{id}"
+        },
+        {
+          "id": "BrandController.createBrand",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "createBrand",
+          "param_types": [
+            "BrandPostVm"
+          ],
+          "return_type": "BrandVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/brands"
+        },
+        {
+          "id": "BrandController.updateBrand",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "updateBrand",
+          "param_types": [
+            "Long",
+            "BrandPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/brands/{id}"
+        },
+        {
+          "id": "BrandController.deleteBrand",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "deleteBrand",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/brands/{id}"
+        },
+        {
+          "id": "BrandController.getBrandsByIds",
+          "class_name": "com.yas.product.controller.BrandController",
+          "method_name": "getBrandsByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<BrandVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/brands/by-ids"
+        },
+        {
+          "id": "CategoryController.listCategories",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "listCategories",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<CategoryGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/categories"
+        },
+        {
+          "id": "CategoryController.listTopNthCategories",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "listTopNthCategories",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<String>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/categories/suggestions"
+        },
+        {
+          "id": "CategoryController.getCategory",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "getCategory",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "CategoryGetDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/categories/{id}"
+        },
+        {
+          "id": "CategoryController.createCategory",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "createCategory",
+          "param_types": [
+            "CategoryPostVm"
+          ],
+          "return_type": "CategoryGetDetailVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/categories"
+        },
+        {
+          "id": "CategoryController.updateCategory",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "updateCategory",
+          "param_types": [
+            "Long",
+            "CategoryPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/categories/{id}"
+        },
+        {
+          "id": "CategoryController.deleteCategory",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "deleteCategory",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/categories/{id}"
+        },
+        {
+          "id": "CategoryController.getCategoriesByIds",
+          "class_name": "com.yas.product.controller.CategoryController",
+          "method_name": "getCategoriesByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<CategoryGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/categories/by-ids"
+        },
+        {
+          "id": "ProductAttributeController.listProductAttributes",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "listProductAttributes",
+          "param_types": [],
+          "return_type": "List<ProductAttributeGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute"
+        },
+        {
+          "id": "ProductAttributeController.getPageableProductAttributes",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "getPageableProductAttributes",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "ProductAttributeListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute/paging"
+        },
+        {
+          "id": "ProductAttributeController.getProductAttribute",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "getProductAttribute",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ProductAttributeGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute/{id}"
+        },
+        {
+          "id": "ProductAttributeController.createProductAttribute",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "createProductAttribute",
+          "param_types": [
+            "ProductAttributePostVm"
+          ],
+          "return_type": "ProductAttributeGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/product-attribute"
+        },
+        {
+          "id": "ProductAttributeController.updateProductAttribute",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "updateProductAttribute",
+          "param_types": [
+            "Long",
+            "ProductAttributePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/product-attribute/{id}"
+        },
+        {
+          "id": "ProductAttributeController.deleteProductAttribute",
+          "class_name": "com.yas.product.controller.ProductAttributeController",
+          "method_name": "deleteProductAttribute",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/product-attribute/{id}"
+        },
+        {
+          "id": "ProductAttributeGroupController.listProductAttributeGroups",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "listProductAttributeGroups",
+          "param_types": [],
+          "return_type": "List<ProductAttributeGroupVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute-groups"
+        },
+        {
+          "id": "ProductAttributeGroupController.getPageableProductAttributeGroups",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "getPageableProductAttributeGroups",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "ProductAttributeGroupListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute-groups/paging"
+        },
+        {
+          "id": "ProductAttributeGroupController.getProductAttributeGroup",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "getProductAttributeGroup",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ProductAttributeGroupVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute-groups/{id}"
+        },
+        {
+          "id": "ProductAttributeGroupController.createProductAttributeGroup",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "createProductAttributeGroup",
+          "param_types": [
+            "ProductAttributeGroupPostVm"
+          ],
+          "return_type": "ProductAttributeGroupVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/product-attribute-groups"
+        },
+        {
+          "id": "ProductAttributeGroupController.updateProductAttributeGroup",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "updateProductAttributeGroup",
+          "param_types": [
+            "Long",
+            "ProductAttributeGroupPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/product-attribute-groups/{id}"
+        },
+        {
+          "id": "ProductAttributeGroupController.deleteProductAttributeGroup",
+          "class_name": "com.yas.product.controller.ProductAttributeGroupController",
+          "method_name": "deleteProductAttributeGroup",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/product-attribute-groups/{id}"
+        },
+        {
+          "id": "ProductAttributeValueController.listProductAttributeValuesByProductId",
+          "class_name": "com.yas.product.controller.ProductAttributeValueController",
+          "method_name": "listProductAttributeValuesByProductId",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<ProductAttributeValueGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-attribute-value/{productId}"
+        },
+        {
+          "id": "ProductAttributeValueController.updateProductAttributeValue",
+          "class_name": "com.yas.product.controller.ProductAttributeValueController",
+          "method_name": "updateProductAttributeValue",
+          "param_types": [
+            "Long",
+            "ProductAttributeValuePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/product-attribute-value/{id}"
+        },
+        {
+          "id": "ProductAttributeValueController.createProductAttributeValue",
+          "class_name": "com.yas.product.controller.ProductAttributeValueController",
+          "method_name": "createProductAttributeValue",
+          "param_types": [
+            "ProductAttributeValuePostVm"
+          ],
+          "return_type": "ProductAttributeValueGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/product-attribute-value"
+        },
+        {
+          "id": "ProductAttributeValueController.deleteProductAttributeValueById",
+          "class_name": "com.yas.product.controller.ProductAttributeValueController",
+          "method_name": "deleteProductAttributeValueById",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/product-attribute-value/{id}"
+        },
+        {
+          "id": "ProductController.listProducts",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "listProducts",
+          "param_types": [
+            "int",
+            "int",
+            "String",
+            "String"
+          ],
+          "return_type": "ProductListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products"
+        },
+        {
+          "id": "ProductController.exportProducts",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "exportProducts",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "List<ProductExportingDetailVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/export/products"
+        },
+        {
+          "id": "ProductController.createProduct",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "createProduct",
+          "param_types": [
+            "ProductPostVm"
+          ],
+          "return_type": "ProductGetDetailVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/products"
+        },
+        {
+          "id": "ProductController.updateProduct",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "updateProduct",
+          "param_types": [
+            "long",
+            "ProductPutVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/products/{id}"
+        },
+        {
+          "id": "ProductController.getFeaturedProducts",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getFeaturedProducts",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "ProductFeatureGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products/featured"
+        },
+        {
+          "id": "ProductController.getProductsByBrand",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductsByBrand",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "List<ProductThumbnailVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/brand/{brandSlug}/products"
+        },
+        {
+          "id": "ProductController.getProductsByCategory",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductsByCategory",
+          "param_types": [
+            "int",
+            "int",
+            "String"
+          ],
+          "return_type": "ProductListGetFromCategoryVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/category/{categorySlug}/products"
+        },
+        {
+          "id": "ProductController.getProductById",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductById",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "ProductDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/{productId}"
+        },
+        {
+          "id": "ProductController.getFeaturedProductsById",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getFeaturedProductsById",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<ProductThumbnailGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products/list-featured"
+        },
+        {
+          "id": "ProductController.getProductDetail",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductDetail",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "ProductDetailGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/product/{slug}"
+        },
+        {
+          "id": "ProductController.deleteProduct",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "deleteProduct",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/products/{id}"
+        },
+        {
+          "id": "ProductController.getProductsByMultiQuery",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductsByMultiQuery",
+          "param_types": [
+            "int",
+            "int",
+            "String",
+            "String",
+            "Double",
+            "Double"
+          ],
+          "return_type": "ProductsGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products"
+        },
+        {
+          "id": "ProductController.getProductVariationsByParentId",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductVariationsByParentId",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<ProductVariationGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-variations/{id}"
+        },
+        {
+          "id": "ProductController.getProductSlug",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductSlug",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ProductSlugGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/productions/{id}/slug"
+        },
+        {
+          "id": "ProductController.getProductEsDetailById",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductEsDetailById",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "ProductEsDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products-es/{productId}"
+        },
+        {
+          "id": "ProductController.getRelatedProductsBackoffice",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getRelatedProductsBackoffice",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<ProductListVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/related-products/{id}"
+        },
+        {
+          "id": "ProductController.getRelatedProductsStorefront",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getRelatedProductsStorefront",
+          "param_types": [
+            "Long",
+            "int",
+            "int"
+          ],
+          "return_type": "ProductsGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products/related-products/{id}"
+        },
+        {
+          "id": "ProductController.getProductsForWarehouse",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductsForWarehouse",
+          "param_types": [
+            "String",
+            "String",
+            "List<Long>",
+            "FilterExistInWhSelection"
+          ],
+          "return_type": "List<ProductInfoVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/for-warehouse"
+        },
+        {
+          "id": "ProductController.updateProductQuantity",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "updateProductQuantity",
+          "param_types": [
+            "List<ProductQuantityPostVm>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/products/update-quantity"
+        },
+        {
+          "id": "ProductController.subtractProductQuantity",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "subtractProductQuantity",
+          "param_types": [
+            "List<ProductQuantityPutVm>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/products/subtract-quantity"
+        },
+        {
+          "id": "ProductController.getProductByIds",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductByIds",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<ProductListVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/by-ids"
+        },
+        {
+          "id": "ProductController.getProductByCategories",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductByCategories",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<ProductListVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/by-categories"
+        },
+        {
+          "id": "ProductController.getProductByBrands",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductByBrands",
+          "param_types": [
+            "List<Long>"
+          ],
+          "return_type": "List<ProductListVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/by-brands"
+        },
+        {
+          "id": "ProductController.getLatestProducts",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getLatestProducts",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<ProductListVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/products/latest/{count}"
+        },
+        {
+          "id": "ProductController.getProductDetailById",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductDetailById",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "ProductDetailInfoVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/products/detail/{productId}"
+        },
+        {
+          "id": "ProductController.getProductCheckoutList",
+          "class_name": "com.yas.product.controller.ProductController",
+          "method_name": "getProductCheckoutList",
+          "param_types": [
+            "int",
+            "int",
+            "List<Long>"
+          ],
+          "return_type": "ProductGetCheckoutListVm",
+          "protocol": "REST",
+          "endpoint": "GET /products"
+        },
+        {
+          "id": "ProductOptionCombinationController.listProductOptionValueOfProduct",
+          "class_name": "com.yas.product.controller.ProductOptionCombinationController",
+          "method_name": "listProductOptionValueOfProduct",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<ProductOptionCombinationGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/product-option-combinations/{productId}/values"
+        },
+        {
+          "id": "ProductOptionController.listProductOption",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "listProductOption",
+          "param_types": [],
+          "return_type": "List<ProductOptionGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-options"
+        },
+        {
+          "id": "ProductOptionController.getPageableProductOptions",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "getPageableProductOptions",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "ProductOptionListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-options/paging"
+        },
+        {
+          "id": "ProductOptionController.getProductOption",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "getProductOption",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ProductOptionGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-options/{id}"
+        },
+        {
+          "id": "ProductOptionController.createProductOption",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "createProductOption",
+          "param_types": [
+            "ProductOptionPostVm"
+          ],
+          "return_type": "ProductOptionGetVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/product-options"
+        },
+        {
+          "id": "ProductOptionController.updateProductOption",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "updateProductOption",
+          "param_types": [
+            "Long",
+            "ProductOptionPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/product-options/{id}"
+        },
+        {
+          "id": "ProductOptionController.deleteProductOption",
+          "class_name": "com.yas.product.controller.ProductOptionController",
+          "method_name": "deleteProductOption",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/product-options/{id}"
+        },
+        {
+          "id": "ProductOptionValueController.listProductOptionValues",
+          "class_name": "com.yas.product.controller.ProductOptionValueController",
+          "method_name": "listProductOptionValues",
+          "param_types": [],
+          "return_type": "List<ProductOptionValueGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-option-values"
+        },
+        {
+          "id": "ProductOptionValueController.listProductOptionValueOfProduct",
+          "class_name": "com.yas.product.controller.ProductOptionValueController",
+          "method_name": "listProductOptionValueOfProduct",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<ProductOptionValueGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/product-option-values/{productId}"
+        },
+        {
+          "id": "ProductTemplateController.listProductTemplate",
+          "class_name": "com.yas.product.controller.ProductTemplateController",
+          "method_name": "listProductTemplate",
+          "param_types": [],
+          "return_type": "List<ProductTemplateGetVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-template"
+        },
+        {
+          "id": "ProductTemplateController.getPageableProductTemplates",
+          "class_name": "com.yas.product.controller.ProductTemplateController",
+          "method_name": "getPageableProductTemplates",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "ProductTemplateListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-template/paging"
+        },
+        {
+          "id": "ProductTemplateController.getProductTemplate",
+          "class_name": "com.yas.product.controller.ProductTemplateController",
+          "method_name": "getProductTemplate",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ProductTemplateVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/product-template/{id}"
+        },
+        {
+          "id": "ProductTemplateController.createProductTemplate",
+          "class_name": "com.yas.product.controller.ProductTemplateController",
+          "method_name": "createProductTemplate",
+          "param_types": [
+            "ProductTemplatePostVm"
+          ],
+          "return_type": "ProductTemplateVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/product-template"
+        },
+        {
+          "id": "ProductTemplateController.updateProduct",
+          "class_name": "com.yas.product.controller.ProductTemplateController",
+          "method_name": "updateProduct",
+          "param_types": [
+            "long",
+            "ProductTemplatePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/product-template/{id}"
+        }
+      ]
+    },
+    "promotion": {
+      "exposed_interfaces": [
+        {
+          "id": "PromotionController.listPromotions",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "listPromotions",
+          "param_types": [
+            "int",
+            "int",
+            "String",
+            "String",
+            "Instant",
+            "Instant"
+          ],
+          "return_type": "PromotionListVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/promotions"
+        },
+        {
+          "id": "PromotionController.createPromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "createPromotion",
+          "param_types": [
+            "PromotionPostVm"
+          ],
+          "return_type": "PromotionDetailVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/promotions"
+        },
+        {
+          "id": "PromotionController.updatePromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "updatePromotion",
+          "param_types": [
+            "PromotionPutVm"
+          ],
+          "return_type": "PromotionDetailVm",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/promotions"
+        },
+        {
+          "id": "PromotionController.deletePromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "deletePromotion",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/promotions/{promotionId}"
+        },
+        {
+          "id": "PromotionController.getPromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "getPromotion",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "PromotionDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/promotions/{promotionId}"
+        },
+        {
+          "id": "PromotionController.verifyPromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "verifyPromotion",
+          "param_types": [
+            "PromotionVerifyVm"
+          ],
+          "return_type": "PromotionVerifyResultDto",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/promotions/verify"
+        },
+        {
+          "id": "PromotionController.updateUsagePromotion",
+          "class_name": "com.yas.promotion.controller.PromotionController",
+          "method_name": "updateUsagePromotion",
+          "param_types": [
+            "List<PromotionUsageVm>"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/promotions/updateUsage"
+        }
+      ]
+    },
+    "rating": {
+      "exposed_interfaces": [
+        {
+          "id": "RatingController.getRatingListWithFilter",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "getRatingListWithFilter",
+          "param_types": [
+            "String",
+            "String",
+            "String",
+            "ZonedDateTime",
+            "ZonedDateTime",
+            "int",
+            "int"
+          ],
+          "return_type": "RatingListVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/ratings"
+        },
+        {
+          "id": "RatingController.getLatestRatings",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "getLatestRatings",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "List<RatingVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/ratings/latest/{count}"
+        },
+        {
+          "id": "RatingController.deleteRating",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "deleteRating",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "ResponeStatusVm",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/ratings/{id}"
+        },
+        {
+          "id": "RatingController.getRatingList",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "getRatingList",
+          "param_types": [
+            "Long",
+            "int",
+            "int"
+          ],
+          "return_type": "RatingListVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/ratings/products/{productId}"
+        },
+        {
+          "id": "RatingController.createRating",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "createRating",
+          "param_types": [
+            "RatingPostVm"
+          ],
+          "return_type": "RatingVm",
+          "protocol": "REST",
+          "endpoint": "POST /storefront/ratings"
+        },
+        {
+          "id": "RatingController.getAverageStarOfProduct",
+          "class_name": "com.yas.rating.controller.RatingController",
+          "method_name": "getAverageStarOfProduct",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "Double",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/ratings/product/{productId}/average-star"
+        }
+      ]
+    },
+    "recommendation": {
+      "exposed_interfaces": [
+        {
+          "id": "EmbeddingQueryController.searchProduct",
+          "class_name": "com.yas.recommendation.controller.EmbeddingQueryController",
+          "method_name": "searchProduct",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "List<RelatedProductVm>",
+          "protocol": "REST",
+          "endpoint": "GET /embedding/product/{id}/similarity"
+        },
+        {
+          "id": "ProductSyncDataConsumer.processMessage",
+          "class_name": "com.yas.recommendation.kafka.consumer.ProductSyncDataConsumer",
+          "method_name": "processMessage",
+          "param_types": [
+            "ProductMsgKey",
+            "ProductCdcMessage"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "dbproduct.public.product"
+        }
+      ]
+    },
+    "search": {
+      "exposed_interfaces": [
+        {
+          "id": "ProductController.findProductAdvance",
+          "class_name": "com.yas.search.controller.ProductController",
+          "method_name": "findProductAdvance",
+          "param_types": [
+            "String",
+            "Integer",
+            "Integer",
+            "String",
+            "String",
+            "String",
+            "Double",
+            "Double",
+            "SortType"
+          ],
+          "return_type": "ProductListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/catalog-search"
+        },
+        {
+          "id": "ProductController.productSearchAutoComplete",
+          "class_name": "com.yas.search.controller.ProductController",
+          "method_name": "productSearchAutoComplete",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "ProductNameListVm",
+          "protocol": "REST",
+          "endpoint": "GET /storefront/search_suggest"
+        },
+        {
+          "id": "ProductSyncDataConsumer.processMessage",
+          "class_name": "com.yas.search.kafka.consumer.ProductSyncDataConsumer",
+          "method_name": "processMessage",
+          "param_types": [
+            "ProductMsgKey",
+            "ProductCdcMessage"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "dbproduct.public.product"
+        }
+      ]
+    },
+    "tax": {
+      "exposed_interfaces": [
+        {
+          "id": "TaxClassController.getPageableTaxClasses",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "getPageableTaxClasses",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "TaxClassListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-classes/paging"
+        },
+        {
+          "id": "TaxClassController.listTaxClasses",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "listTaxClasses",
+          "param_types": [],
+          "return_type": "List<TaxClassVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-classes"
+        },
+        {
+          "id": "TaxClassController.getTaxClass",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "getTaxClass",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "TaxClassVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-classes/{id}"
+        },
+        {
+          "id": "TaxClassController.createTaxClass",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "createTaxClass",
+          "param_types": [
+            "TaxClassPostVm"
+          ],
+          "return_type": "TaxClassVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/tax-classes"
+        },
+        {
+          "id": "TaxClassController.updateTaxClass",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "updateTaxClass",
+          "param_types": [
+            "Long",
+            "TaxClassPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/tax-classes/{id}"
+        },
+        {
+          "id": "TaxClassController.deleteTaxClass",
+          "class_name": "com.yas.tax.controller.TaxClassController",
+          "method_name": "deleteTaxClass",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/tax-classes/{id}"
+        },
+        {
+          "id": "TaxRateController.getPageableTaxRates",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "getPageableTaxRates",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "TaxRateListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-rates/paging"
+        },
+        {
+          "id": "TaxRateController.getTaxRate",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "getTaxRate",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "TaxRateVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-rates/{id}"
+        },
+        {
+          "id": "TaxRateController.createTaxRate",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "createTaxRate",
+          "param_types": [
+            "TaxRatePostVm"
+          ],
+          "return_type": "TaxRateVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/tax-rates"
+        },
+        {
+          "id": "TaxRateController.updateTaxRate",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "updateTaxRate",
+          "param_types": [
+            "Long",
+            "TaxRatePostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/tax-rates/{id}"
+        },
+        {
+          "id": "TaxRateController.deleteTaxRate",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "deleteTaxRate",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/tax-rates/{id}"
+        },
+        {
+          "id": "TaxRateController.getTaxPercentByAddress",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "getTaxPercentByAddress",
+          "param_types": [
+            "Long",
+            "Long",
+            "Long",
+            "String"
+          ],
+          "return_type": "Double",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-rates/tax-percent"
+        },
+        {
+          "id": "TaxRateController.getBatchTaxPercentsByAddress",
+          "class_name": "com.yas.tax.controller.TaxRateController",
+          "method_name": "getBatchTaxPercentsByAddress",
+          "param_types": [
+            "List<Long>",
+            "Long",
+            "Long",
+            "String"
+          ],
+          "return_type": "List<TaxRateVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/tax-rates/location-based-batch"
+        }
+      ]
+    },
+    "webhook": {
+      "exposed_interfaces": [
+        {
+          "id": "EventController.listWebhooks",
+          "class_name": "com.yas.webhook.controller.EventController",
+          "method_name": "listWebhooks",
+          "param_types": [],
+          "return_type": "List<EventVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/events"
+        },
+        {
+          "id": "WebhookController.getPageableWebhooks",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "getPageableWebhooks",
+          "param_types": [
+            "int",
+            "int"
+          ],
+          "return_type": "WebhookListGetVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/webhooks/paging"
+        },
+        {
+          "id": "WebhookController.listWebhooks",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "listWebhooks",
+          "param_types": [],
+          "return_type": "List<WebhookVm>",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/webhooks"
+        },
+        {
+          "id": "WebhookController.getWebhook",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "getWebhook",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "WebhookDetailVm",
+          "protocol": "REST",
+          "endpoint": "GET /backoffice/webhooks/{id}"
+        },
+        {
+          "id": "WebhookController.createWebhook",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "createWebhook",
+          "param_types": [
+            "WebhookPostVm"
+          ],
+          "return_type": "WebhookDetailVm",
+          "protocol": "REST",
+          "endpoint": "POST /backoffice/webhooks"
+        },
+        {
+          "id": "WebhookController.updateWebhook",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "updateWebhook",
+          "param_types": [
+            "Long",
+            "WebhookPostVm"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "PUT /backoffice/webhooks/{id}"
+        },
+        {
+          "id": "WebhookController.deleteWebhook",
+          "class_name": "com.yas.webhook.controller.WebhookController",
+          "method_name": "deleteWebhook",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /backoffice/webhooks/{id}"
+        },
+        {
+          "id": "OrderEventInbound.onOrderEvent",
+          "class_name": "com.yas.webhook.integration.inbound.OrderEventInbound",
+          "method_name": "onOrderEvent",
+          "param_types": [
+            "JsonNode"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "dborder.public.order"
+        },
+        {
+          "id": "ProductEventInbound.onProductEvent",
+          "class_name": "com.yas.webhook.integration.inbound.ProductEventInbound",
+          "method_name": "onProductEvent",
+          "param_types": [
+            "JsonNode"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "dbproduct.public.product"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "cart",
+      "src_class": "com.yas.cart.service.ProductService",
+      "src_method": "getProducts",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getFeaturedProductsById",
+      "protocol": "REST",
+      "evidence": "cart/src/main/java/com/yas/cart/service/ProductService.java:31 return restClient.get()"
+    },
+    {
+      "src_service": "customer",
+      "src_class": "com.yas.customer.service.LocationService",
+      "src_method": "getAddressesByIdList",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.getAddressList",
+      "protocol": "REST",
+      "evidence": "customer/src/main/java/com/yas/customer/service/LocationService.java:39 return restClient.get()"
+    },
+    {
+      "src_service": "customer",
+      "src_class": "com.yas.customer.service.LocationService",
+      "src_method": "getAddressById",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.getAddressById",
+      "protocol": "REST",
+      "evidence": "customer/src/main/java/com/yas/customer/service/LocationService.java:58 return restClient.get()"
+    },
+    {
+      "src_service": "customer",
+      "src_class": "com.yas.customer.service.LocationService",
+      "src_method": "createAddress",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.createAddress",
+      "protocol": "REST",
+      "evidence": "customer/src/main/java/com/yas/customer/service/LocationService.java:76 return restClient.post()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.LocationService",
+      "src_method": "getAddressById",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.getAddressById",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/LocationService.java:35 return restClient.get()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.LocationService",
+      "src_method": "createAddress",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.createAddress",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/LocationService.java:53 return restClient.post()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.LocationService",
+      "src_method": "updateAddress",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.updateAddress",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/LocationService.java:73 restClient.put()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.LocationService",
+      "src_method": "deleteAddress",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.AddressController",
+      "dst_interface_id": "AddressController.deleteAddress",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/LocationService.java:88 restClient.delete()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.ProductService",
+      "src_method": "getProduct",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductById",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/ProductService.java:40 return restClient.get()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.ProductService",
+      "src_method": "filterProducts",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductsForWarehouse",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/ProductService.java:66 return restClient.get()"
+    },
+    {
+      "src_service": "inventory",
+      "src_class": "com.yas.inventory.service.ProductService",
+      "src_method": "updateProductQuantity",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.updateProductQuantity",
+      "protocol": "REST",
+      "evidence": "inventory/src/main/java/com/yas/inventory/service/ProductService.java:87 restClient.put()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.CartService",
+      "src_method": "deleteCartItems",
+      "dst_service": "cart",
+      "dst_class": "com.yas.cart.controller.CartItemController",
+      "dst_interface_id": "CartItemController.removeCartItems",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/CartService.java:41 restClient.post()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.CustomerService",
+      "src_method": "getCustomer",
+      "dst_service": "customer",
+      "dst_class": "com.yas.customer.controller.CustomerController",
+      "dst_interface_id": "CustomerController.getCustomerProfile",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/CustomerService.java:31 return restClient.get()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.ProductService",
+      "src_method": "getProductVariations",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductVariationsByParentId",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/ProductService.java:44 return restClient.get()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.ProductService",
+      "src_method": "subtractProductStockQuantity",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.subtractProductQuantity",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/ProductService.java:64 restClient.put()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.ProductService",
+      "src_method": "getProductInfomation",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductCheckoutList",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/ProductService.java:85 ProductGetCheckoutListVm response = restClient.get()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.PromotionService",
+      "src_method": "updateUsagePromotion",
+      "dst_service": "promotion",
+      "dst_class": "com.yas.promotion.controller.PromotionController",
+      "dst_interface_id": "PromotionController.updateUsagePromotion",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/PromotionService.java:34 restClient.post()"
+    },
+    {
+      "src_service": "order",
+      "src_class": "com.yas.order.service.TaxService",
+      "src_method": "getTaxPercentByAddress",
+      "dst_service": "tax",
+      "dst_class": "com.yas.tax.controller.TaxRateController",
+      "dst_interface_id": "TaxRateController.getTaxPercentByAddress",
+      "protocol": "REST",
+      "evidence": "order/src/main/java/com/yas/order/service/TaxService.java:33 return webClient.get()"
+    },
+    {
+      "src_service": "payment",
+      "src_class": "com.yas.payment.service.MediaService",
+      "src_method": "getMediaVmMap",
+      "dst_service": "media",
+      "dst_class": "com.yas.media.controller.MediaController",
+      "dst_interface_id": "MediaController.getByIds",
+      "protocol": "REST",
+      "evidence": "payment/src/main/java/com/yas/payment/service/MediaService.java:47 var medias = restClient.get()"
+    },
+    {
+      "src_service": "payment",
+      "src_class": "com.yas.payment.service.OrderService",
+      "src_method": "updateCheckoutStatus",
+      "dst_service": "order",
+      "dst_class": "com.yas.order.controller.CheckoutController",
+      "dst_interface_id": "CheckoutController.updateCheckoutStatus",
+      "protocol": "REST",
+      "evidence": "payment/src/main/java/com/yas/payment/service/OrderService.java:39 return restClient.put()"
+    },
+    {
+      "src_service": "payment",
+      "src_class": "com.yas.payment.service.OrderService",
+      "src_method": "updateOrderStatus",
+      "dst_service": "order",
+      "dst_class": "com.yas.order.controller.OrderController",
+      "dst_interface_id": "OrderController.updateOrderPaymentStatus",
+      "protocol": "REST",
+      "evidence": "payment/src/main/java/com/yas/payment/service/OrderService.java:58 return restClient.put()"
+    },
+    {
+      "src_service": "product",
+      "src_class": "com.yas.product.service.MediaService",
+      "src_method": "saveFile",
+      "dst_service": "media",
+      "dst_class": "com.yas.media.controller.MediaController",
+      "dst_interface_id": "MediaController.create",
+      "protocol": "REST",
+      "evidence": "product/src/main/java/com/yas/product/service/MediaService.java:36 return restClient.post()"
+    },
+    {
+      "src_service": "product",
+      "src_class": "com.yas.product.service.MediaService",
+      "src_method": "getMedia",
+      "dst_service": "media",
+      "dst_class": "com.yas.media.controller.MediaController",
+      "dst_interface_id": "MediaController.get",
+      "protocol": "REST",
+      "evidence": "product/src/main/java/com/yas/product/service/MediaService.java:54 return restClient.get()"
+    },
+    {
+      "src_service": "product",
+      "src_class": "com.yas.product.service.MediaService",
+      "src_method": "removeMedia",
+      "dst_service": "media",
+      "dst_class": "com.yas.media.controller.MediaController",
+      "dst_interface_id": "MediaController.delete",
+      "protocol": "REST",
+      "evidence": "product/src/main/java/com/yas/product/service/MediaService.java:67 restClient.delete()"
+    },
+    {
+      "src_service": "promotion",
+      "src_class": "com.yas.promotion.service.ProductService",
+      "src_method": "getProductByIds",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductByIds",
+      "protocol": "REST",
+      "evidence": "promotion/src/main/java/com/yas/promotion/service/ProductService.java:40 return restClient.get()"
+    },
+    {
+      "src_service": "promotion",
+      "src_class": "com.yas.promotion.service.ProductService",
+      "src_method": "getCategoryByIds",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.CategoryController",
+      "dst_interface_id": "CategoryController.getCategoriesByIds",
+      "protocol": "REST",
+      "evidence": "promotion/src/main/java/com/yas/promotion/service/ProductService.java:59 return restClient.get()"
+    },
+    {
+      "src_service": "promotion",
+      "src_class": "com.yas.promotion.service.ProductService",
+      "src_method": "getBrandByIds",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.BrandController",
+      "dst_interface_id": "BrandController.getBrandsByIds",
+      "protocol": "REST",
+      "evidence": "promotion/src/main/java/com/yas/promotion/service/ProductService.java:78 return restClient.get()"
+    },
+    {
+      "src_service": "promotion",
+      "src_class": "com.yas.promotion.service.ProductService",
+      "src_method": "getProductByCategoryIds",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductByCategories",
+      "protocol": "REST",
+      "evidence": "promotion/src/main/java/com/yas/promotion/service/ProductService.java:97 return restClient.get()"
+    },
+    {
+      "src_service": "promotion",
+      "src_class": "com.yas.promotion.service.ProductService",
+      "src_method": "getProductByBrandIds",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductByBrands",
+      "protocol": "REST",
+      "evidence": "promotion/src/main/java/com/yas/promotion/service/ProductService.java:116 return restClient.get()"
+    },
+    {
+      "src_service": "rating",
+      "src_class": "com.yas.rating.service.CustomerService",
+      "src_method": "getCustomer",
+      "dst_service": "customer",
+      "dst_class": "com.yas.customer.controller.CustomerController",
+      "dst_interface_id": "CustomerController.getCustomerProfile",
+      "protocol": "REST",
+      "evidence": "rating/src/main/java/com/yas/rating/service/CustomerService.java:32 return restClient.get()"
+    },
+    {
+      "src_service": "rating",
+      "src_class": "com.yas.rating.service.OrderService",
+      "src_method": "checkOrderExistsByProductAndUserWithStatus",
+      "dst_service": "order",
+      "dst_class": "com.yas.order.controller.OrderController",
+      "dst_interface_id": "OrderController.checkOrderExistsByProductIdAndUserIdWithStatus",
+      "protocol": "REST",
+      "evidence": "rating/src/main/java/com/yas/rating/service/OrderService.java:33 return restClient.get()"
+    },
+    {
+      "src_service": "recommendation",
+      "src_class": "com.yas.recommendation.service.ProductService",
+      "src_method": "getProductDetail",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductDetailById",
+      "protocol": "REST",
+      "evidence": "recommendation/src/main/java/com/yas/recommendation/service/ProductService.java:34 return restClient.get()"
+    },
+    {
+      "src_service": "search",
+      "src_class": "com.yas.search.service.ProductSyncDataService",
+      "src_method": "getProductEsDetailById",
+      "dst_service": "product",
+      "dst_class": "com.yas.product.controller.ProductController",
+      "dst_interface_id": "ProductController.getProductEsDetailById",
+      "protocol": "REST",
+      "evidence": "search/src/main/java/com/yas/search/service/ProductSyncDataService.java:30 return restClient.get()"
+    },
+    {
+      "src_service": "tax",
+      "src_class": "com.yas.tax.service.LocationService",
+      "src_method": "getStateOrProvinceAndCountryNames",
+      "dst_service": "location",
+      "dst_class": "com.yas.location.controller.StateOrProvinceController",
+      "dst_interface_id": "StateOrProvinceController.getStateOrProvinceAndCountryNames",
+      "protocol": "REST",
+      "evidence": "tax/src/main/java/com/yas/tax/service/LocationService.java:31 return restClient.get()"
+    }
+  ]
+}

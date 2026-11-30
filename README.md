@@ -32,7 +32,7 @@ The default bounds are $lo = 4$ and $hi = 42$ classes, the 25th and 75th percent
 
 $$ICP^{-} = \frac{\sum_i \sum_{j \neq i} e_{i,j}}{\sum_i \sum_j e_{i,j}}$$
 
-$e_{i,j}$ is the number of distinct static (caller class, callee class) edges from service $i$ to service $j$. Unlike ICP, call frequency is not used.
+$e_{i,j}$ is the number of distinct static (caller class, callee class) edges from service $i$ to service $j$. Unlike ICP, call frequency is not used. With no edges at all, ICP- is 0 by convention.
 
 ---
 
@@ -98,6 +98,8 @@ git submodule add --depth 1 https://github.com/spring-petclinic/spring-petclinic
 # Add a monolithic counterpart submodule (for later dual-codebase metrics)
 git submodule add --depth 1 https://github.com/spring-projects/spring-petclinic.git codebases/monoliths/P01_spring-petclinic
 ```
+
+Systems split across several repositories (`MS002`, `MS003`, `MS113`) use one folder per system, with one submodule per repository inside it. The manifest `path` points to that folder.
 
 ---
 
