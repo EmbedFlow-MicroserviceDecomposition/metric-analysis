@@ -1,0 +1,688 @@
+{
+  "system_id": "MS118",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "customer-core": {
+      "exposed_interfaces": [
+        {
+          "id": "CityReferenceDataHolder.getCitiesForPostalCode",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CityReferenceDataHolder",
+          "method_name": "getCitiesForPostalCode",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CitiesResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /cities/{postalCode}"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomers",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomers",
+          "param_types": [
+            "String",
+            "Integer",
+            "Integer",
+            "String"
+          ],
+          "return_type": "PaginatedCustomerResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomer",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomer",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "CustomersResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{ids}"
+        },
+        {
+          "id": "CustomerInformationHolder.updateCustomer",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+          "method_name": "updateCustomer",
+          "param_types": [
+            "CustomerId",
+            "CustomerProfileUpdateRequestDto"
+          ],
+          "return_type": "CustomerResponseDto",
+          "protocol": "REST",
+          "endpoint": "PUT /customers/{customerId}"
+        },
+        {
+          "id": "CustomerInformationHolder.changeAddress",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+          "method_name": "changeAddress",
+          "param_types": [
+            "CustomerId",
+            "AddressDto"
+          ],
+          "return_type": "AddressDto",
+          "protocol": "REST",
+          "endpoint": "PUT /customers/{customerId}/address"
+        },
+        {
+          "id": "CustomerInformationHolder.createCustomer",
+          "class_name": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+          "method_name": "createCustomer",
+          "param_types": [
+            "CustomerProfileUpdateRequestDto"
+          ],
+          "return_type": "CustomerResponseDto",
+          "protocol": "REST",
+          "endpoint": "POST /customers"
+        },
+        {
+          "id": "OldCustomerInformationHolder.getCustomer",
+          "class_name": "com.lakesidemutual.customercore.interfaces.OldCustomerInformationHolder",
+          "method_name": "getCustomer",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "GET /getCustomers/{ids}"
+        }
+      ]
+    },
+    "customer-management-backend": {
+      "exposed_interfaces": [
+        {
+          "id": "CustomerInformationHolder.getCustomers",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomers",
+          "param_types": [
+            "String",
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "PaginatedCustomerResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomer",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomer",
+          "param_types": [
+            "CustomerId"
+          ],
+          "return_type": "CustomerDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{customerId}"
+        },
+        {
+          "id": "CustomerInformationHolder.updateCustomer",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+          "method_name": "updateCustomer",
+          "param_types": [
+            "CustomerId",
+            "CustomerProfileDto"
+          ],
+          "return_type": "CustomerDto",
+          "protocol": "REST",
+          "endpoint": "PUT /customers/{customerId}"
+        },
+        {
+          "id": "CustomerMessageController.processMessage",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.CustomerMessageController",
+          "method_name": "processMessage",
+          "param_types": [
+            "MessageDto"
+          ],
+          "return_type": "MessageDto",
+          "protocol": "WebSocket",
+          "endpoint": "/chat/messages"
+        },
+        {
+          "id": "InteractionLogInformationHolder.getInteractionLog",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.InteractionLogInformationHolder",
+          "method_name": "getInteractionLog",
+          "param_types": [
+            "CustomerId"
+          ],
+          "return_type": "InteractionLogAggregateRoot",
+          "protocol": "REST",
+          "endpoint": "GET /interaction-logs/{customerId}"
+        },
+        {
+          "id": "InteractionLogInformationHolder.acknowledgeInteractions",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.InteractionLogInformationHolder",
+          "method_name": "acknowledgeInteractions",
+          "param_types": [
+            "CustomerId",
+            "InteractionAcknowledgementDto"
+          ],
+          "return_type": "InteractionLogAggregateRoot",
+          "protocol": "REST",
+          "endpoint": "PATCH /interaction-logs/{customerId}"
+        },
+        {
+          "id": "NotificationInformationHolder.getNotifications",
+          "class_name": "com.lakesidemutual.customermanagement.interfaces.NotificationInformationHolder",
+          "method_name": "getNotifications",
+          "param_types": [],
+          "return_type": "List<NotificationDto>",
+          "protocol": "REST",
+          "endpoint": "GET /notifications"
+        }
+      ]
+    },
+    "customer-self-service-backend": {
+      "exposed_interfaces": [
+        {
+          "id": "AuthenticationController.authenticationRequest",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.AuthenticationController",
+          "method_name": "authenticationRequest",
+          "param_types": [
+            "AuthenticationRequestDto"
+          ],
+          "return_type": "AuthenticationResponseDto",
+          "protocol": "REST",
+          "endpoint": "POST /auth"
+        },
+        {
+          "id": "AuthenticationController.signupUser",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.AuthenticationController",
+          "method_name": "signupUser",
+          "param_types": [
+            "SignupRequestDto"
+          ],
+          "return_type": "UserResponseDto",
+          "protocol": "REST",
+          "endpoint": "POST /auth/signup"
+        },
+        {
+          "id": "CityReferenceDataHolder.getCitiesForPostalCode",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.CityReferenceDataHolder",
+          "method_name": "getCitiesForPostalCode",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "CitiesResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /cities/{postalCode}"
+        },
+        {
+          "id": "CustomerInformationHolder.changeAddress",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.CustomerInformationHolder",
+          "method_name": "changeAddress",
+          "param_types": [
+            "CustomerId",
+            "AddressDto"
+          ],
+          "return_type": "AddressDto",
+          "protocol": "REST",
+          "endpoint": "PUT /customers/{customerId}/address"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomer",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomer",
+          "param_types": [
+            "CustomerId"
+          ],
+          "return_type": "CustomerDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{customerId}"
+        },
+        {
+          "id": "CustomerInformationHolder.registerCustomer",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.CustomerInformationHolder",
+          "method_name": "registerCustomer",
+          "param_types": [
+            "CustomerRegistrationRequestDto"
+          ],
+          "return_type": "CustomerDto",
+          "protocol": "REST",
+          "endpoint": "POST /customers"
+        },
+        {
+          "id": "CustomerInformationHolder.getInsuranceQuoteRequests",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.CustomerInformationHolder",
+          "method_name": "getInsuranceQuoteRequests",
+          "param_types": [
+            "CustomerId"
+          ],
+          "return_type": "List<InsuranceQuoteRequestDto>",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{customerId}/insurance-quote-requests"
+        },
+        {
+          "id": "InsuranceQuoteRequestCoordinator.getInsuranceQuoteRequests",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteRequestCoordinator",
+          "method_name": "getInsuranceQuoteRequests",
+          "param_types": [],
+          "return_type": "List<InsuranceQuoteRequestDto>",
+          "protocol": "REST",
+          "endpoint": "GET /insurance-quote-requests"
+        },
+        {
+          "id": "InsuranceQuoteRequestCoordinator.getInsuranceQuoteRequest",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteRequestCoordinator",
+          "method_name": "getInsuranceQuoteRequest",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "InsuranceQuoteRequestDto",
+          "protocol": "REST",
+          "endpoint": "GET /insurance-quote-requests/{insuranceQuoteRequestId}"
+        },
+        {
+          "id": "InsuranceQuoteRequestCoordinator.createInsuranceQuoteRequest",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteRequestCoordinator",
+          "method_name": "createInsuranceQuoteRequest",
+          "param_types": [
+            "InsuranceQuoteRequestDto"
+          ],
+          "return_type": "InsuranceQuoteRequestDto",
+          "protocol": "REST",
+          "endpoint": "POST /insurance-quote-requests"
+        },
+        {
+          "id": "InsuranceQuoteRequestCoordinator.respondToInsuranceQuote",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteRequestCoordinator",
+          "method_name": "respondToInsuranceQuote",
+          "param_types": [
+            "Long",
+            "InsuranceQuoteResponseDto"
+          ],
+          "return_type": "InsuranceQuoteRequestDto",
+          "protocol": "REST",
+          "endpoint": "PATCH /insurance-quote-requests/{id}"
+        },
+        {
+          "id": "InsuranceQuoteExpiredMessageConsumer.receiveInsuranceQuoteExpiredEvent",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteExpiredMessageConsumer",
+          "method_name": "receiveInsuranceQuoteExpiredEvent",
+          "param_types": [
+            "InsuranceQuoteExpiredEvent"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "insurance-quote-expired-event-queue"
+        },
+        {
+          "id": "InsuranceQuoteResponseMessageConsumer.receiveInsuranceQuoteResponse",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteResponseMessageConsumer",
+          "method_name": "receiveInsuranceQuoteResponse",
+          "param_types": [
+            "InsuranceQuoteResponseEvent"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "insurance-quote-response-event-queue"
+        },
+        {
+          "id": "PolicyCreatedMessageConsumer.receivePolicyCreatedEvent",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.PolicyCreatedMessageConsumer",
+          "method_name": "receivePolicyCreatedEvent",
+          "param_types": [
+            "PolicyCreatedEvent"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "policy-created-event-queue"
+        },
+        {
+          "id": "UserInformationHolder.getCurrentUser",
+          "class_name": "com.lakesidemutual.customerselfservice.interfaces.UserInformationHolder",
+          "method_name": "getCurrentUser",
+          "param_types": [],
+          "return_type": "UserResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /user"
+        }
+      ]
+    },
+    "policy-management-backend": {
+      "exposed_interfaces": [
+        {
+          "id": "CustomerDecisionMessageConsumer.receiveCustomerDecision",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.CustomerDecisionMessageConsumer",
+          "method_name": "receiveCustomerDecision",
+          "param_types": [
+            "CustomerDecisionEvent"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "customer-decision-event-queue"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomers",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomers",
+          "param_types": [
+            "String",
+            "Integer",
+            "Integer"
+          ],
+          "return_type": "PaginatedCustomerResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers"
+        },
+        {
+          "id": "CustomerInformationHolder.getCustomer",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.CustomerInformationHolder",
+          "method_name": "getCustomer",
+          "param_types": [
+            "CustomerIdDto"
+          ],
+          "return_type": "CustomerDto",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{customerIdDto}"
+        },
+        {
+          "id": "CustomerInformationHolder.getPolicies",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.CustomerInformationHolder",
+          "method_name": "getPolicies",
+          "param_types": [
+            "CustomerIdDto",
+            "String"
+          ],
+          "return_type": "List<PolicyDto>",
+          "protocol": "REST",
+          "endpoint": "GET /customers/{customerIdDto}/policies"
+        },
+        {
+          "id": "InsuranceQuoteRequestMessageConsumer.receiveInsuranceQuoteRequest",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.InsuranceQuoteRequestMessageConsumer",
+          "method_name": "receiveInsuranceQuoteRequest",
+          "param_types": [
+            "InsuranceQuoteRequestEvent"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "insurance-quote-request-event-queue"
+        },
+        {
+          "id": "InsuranceQuoteRequestProcessingResource.getInsuranceQuoteRequests",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.InsuranceQuoteRequestProcessingResource",
+          "method_name": "getInsuranceQuoteRequests",
+          "param_types": [],
+          "return_type": "List<InsuranceQuoteRequestDto>",
+          "protocol": "REST",
+          "endpoint": "GET /insurance-quote-requests"
+        },
+        {
+          "id": "InsuranceQuoteRequestProcessingResource.getInsuranceQuoteRequest",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.InsuranceQuoteRequestProcessingResource",
+          "method_name": "getInsuranceQuoteRequest",
+          "param_types": [
+            "Long"
+          ],
+          "return_type": "InsuranceQuoteRequestDto",
+          "protocol": "REST",
+          "endpoint": "GET /insurance-quote-requests/{id}"
+        },
+        {
+          "id": "InsuranceQuoteRequestProcessingResource.respondToInsuranceQuoteRequest",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.InsuranceQuoteRequestProcessingResource",
+          "method_name": "respondToInsuranceQuoteRequest",
+          "param_types": [
+            "Long",
+            "InsuranceQuoteResponseDto"
+          ],
+          "return_type": "InsuranceQuoteRequestDto",
+          "protocol": "REST",
+          "endpoint": "PATCH /insurance-quote-requests/{id}"
+        },
+        {
+          "id": "PolicyInformationHolder.createPolicy",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.PolicyInformationHolder",
+          "method_name": "createPolicy",
+          "param_types": [
+            "CreatePolicyRequestDto"
+          ],
+          "return_type": "PolicyDto",
+          "protocol": "REST",
+          "endpoint": "POST /policies"
+        },
+        {
+          "id": "PolicyInformationHolder.updatePolicy",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.PolicyInformationHolder",
+          "method_name": "updatePolicy",
+          "param_types": [
+            "PolicyId",
+            "CreatePolicyRequestDto"
+          ],
+          "return_type": "PolicyDto",
+          "protocol": "REST",
+          "endpoint": "PUT /policies/{policyId}"
+        },
+        {
+          "id": "PolicyInformationHolder.deletePolicy",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.PolicyInformationHolder",
+          "method_name": "deletePolicy",
+          "param_types": [
+            "PolicyId"
+          ],
+          "return_type": "void",
+          "protocol": "REST",
+          "endpoint": "DELETE /policies/{policyId}"
+        },
+        {
+          "id": "PolicyInformationHolder.getPolicies",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.PolicyInformationHolder",
+          "method_name": "getPolicies",
+          "param_types": [
+            "Integer",
+            "Integer",
+            "String"
+          ],
+          "return_type": "PaginatedPolicyResponseDto",
+          "protocol": "REST",
+          "endpoint": "GET /policies"
+        },
+        {
+          "id": "PolicyInformationHolder.getPolicy",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.PolicyInformationHolder",
+          "method_name": "getPolicy",
+          "param_types": [
+            "PolicyId",
+            "String"
+          ],
+          "return_type": "PolicyDto",
+          "protocol": "REST",
+          "endpoint": "GET /policies/{policyId}"
+        },
+        {
+          "id": "RiskComputationService.computeRiskFactor",
+          "class_name": "com.lakesidemutual.policymanagement.interfaces.RiskComputationService",
+          "method_name": "computeRiskFactor",
+          "param_types": [
+            "RiskFactorRequestDto"
+          ],
+          "return_type": "RiskFactorResponseDto",
+          "protocol": "REST",
+          "endpoint": "POST /riskfactor/compute"
+        }
+      ]
+    },
+    "risk-management-server": {
+      "exposed_interfaces": [
+        {
+          "id": "index.handleClientRequest",
+          "class_name": "index.js",
+          "method_name": "handleClientRequest",
+          "param_types": [
+            "TriggerRequest"
+          ],
+          "return_type": "List<TriggerReply>",
+          "protocol": "gRPC",
+          "endpoint": "RiskManagement/Trigger"
+        },
+        {
+          "id": "index.handleMessage",
+          "class_name": "index.js",
+          "method_name": "handleMessage",
+          "param_types": [
+            "object"
+          ],
+          "return_type": "void",
+          "protocol": "Messaging",
+          "endpoint": "newpolicies"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "customer-management-backend",
+      "src_class": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+      "src_method": "getCustomers",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.getCustomers",
+      "protocol": "REST",
+      "evidence": "customer-management-backend/src/main/java/com/lakesidemutual/customermanagement/interfaces/CustomerInformationHolder.java:47 customerCoreRemoteProxy.getCustomers(filter, limit, offset) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:151"
+    },
+    {
+      "src_service": "customer-management-backend",
+      "src_class": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+      "src_method": "getCustomer",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.getCustomer",
+      "protocol": "REST",
+      "evidence": "customer-management-backend/src/main/java/com/lakesidemutual/customermanagement/interfaces/CustomerInformationHolder.java:55 customerCoreRemoteProxy.getCustomer(customerId) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:250"
+    },
+    {
+      "src_service": "customer-management-backend",
+      "src_class": "com.lakesidemutual.customermanagement.interfaces.CustomerInformationHolder",
+      "src_method": "updateCustomer",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.updateCustomer",
+      "protocol": "REST",
+      "evidence": "customer-management-backend/src/main/java/com/lakesidemutual/customermanagement/interfaces/CustomerInformationHolder.java:69 customerCoreRemoteProxy.updateCustomer(customerId, customerProfile) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:265"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "getCustomer",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.getCustomer",
+      "protocol": "REST",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/CustomerCoreRemoteProxy.java:46 restTemplate.getForObject(url, CustomersDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:250"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "changeAddress",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.changeAddress",
+      "protocol": "REST",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/CustomerCoreRemoteProxy.java:85 restTemplate.exchange(url, HttpMethod.PUT, requestEntity, AddressDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:284"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "createCustomer",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.createCustomer",
+      "protocol": "REST",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/CustomerCoreRemoteProxy.java:96 restTemplate.postForObject(url, requestDto, CustomerDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:302"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "getCitiesForPostalCode",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CityReferenceDataHolder",
+      "dst_interface_id": "CityReferenceDataHolder.getCitiesForPostalCode",
+      "protocol": "REST",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/CustomerCoreRemoteProxy.java:107 restTemplate.getForEntity(url, CitiesResponseDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CityReferenceDataHolder.java:33"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.PolicyManagementMessageProducer",
+      "src_method": "emitInsuranceQuoteRequestEvent",
+      "dst_service": "policy-management-backend",
+      "dst_class": "com.lakesidemutual.policymanagement.interfaces.InsuranceQuoteRequestMessageConsumer",
+      "dst_interface_id": "InsuranceQuoteRequestMessageConsumer.receiveInsuranceQuoteRequest",
+      "protocol": "Messaging",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/PolicyManagementMessageProducer.java:48 jmsTemplate.convertAndSend(insuranceQuoteRequestEventQueue, insuranceQuoteRequestEvent) -> policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/interfaces/InsuranceQuoteRequestMessageConsumer.java:36"
+    },
+    {
+      "src_service": "customer-self-service-backend",
+      "src_class": "com.lakesidemutual.customerselfservice.infrastructure.PolicyManagementMessageProducer",
+      "src_method": "emitCustomerDecisionEvent",
+      "dst_service": "policy-management-backend",
+      "dst_class": "com.lakesidemutual.policymanagement.interfaces.CustomerDecisionMessageConsumer",
+      "dst_interface_id": "CustomerDecisionMessageConsumer.receiveCustomerDecision",
+      "protocol": "Messaging",
+      "evidence": "customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/infrastructure/PolicyManagementMessageProducer.java:57 jmsTemplate.convertAndSend(customerDecisionEventQueue, customerDecisionEvent) -> policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/interfaces/CustomerDecisionMessageConsumer.java:63"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "getCustomers",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.getCustomers",
+      "protocol": "REST",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/CustomerCoreRemoteProxy.java:49 restTemplate.getForObject(builder.toUriString(), PaginatedCustomerResponseDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:151"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.CustomerCoreRemoteProxy",
+      "src_method": "getCustomersById",
+      "dst_service": "customer-core",
+      "dst_class": "com.lakesidemutual.customercore.interfaces.CustomerInformationHolder",
+      "dst_interface_id": "CustomerInformationHolder.getCustomer",
+      "protocol": "REST",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/CustomerCoreRemoteProxy.java:61 restTemplate.getForObject(customerCoreBaseURL + \"/customers/\" + ids, CustomersDto.class) -> customer-core/src/main/java/com/lakesidemutual/customercore/interfaces/CustomerInformationHolder.java:250"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.CustomerSelfServiceMessageProducer",
+      "src_method": "sendInsuranceQuoteResponseEvent",
+      "dst_service": "customer-self-service-backend",
+      "dst_class": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteResponseMessageConsumer",
+      "dst_interface_id": "InsuranceQuoteResponseMessageConsumer.receiveInsuranceQuoteResponse",
+      "protocol": "Messaging",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/CustomerSelfServiceMessageProducer.java:39 jmsTemplate.convertAndSend(quoteResponseQueue, event) -> customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/interfaces/InsuranceQuoteResponseMessageConsumer.java:32"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.CustomerSelfServiceMessageProducer",
+      "src_method": "sendInsuranceQuoteExpiredEvent",
+      "dst_service": "customer-self-service-backend",
+      "dst_class": "com.lakesidemutual.customerselfservice.interfaces.InsuranceQuoteExpiredMessageConsumer",
+      "dst_interface_id": "InsuranceQuoteExpiredMessageConsumer.receiveInsuranceQuoteExpiredEvent",
+      "protocol": "Messaging",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/CustomerSelfServiceMessageProducer.java:48 jmsTemplate.convertAndSend(quoteExpiredQueue, event) -> customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/interfaces/InsuranceQuoteExpiredMessageConsumer.java:29"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.CustomerSelfServiceMessageProducer",
+      "src_method": "sendPolicyCreatedEvent",
+      "dst_service": "customer-self-service-backend",
+      "dst_class": "com.lakesidemutual.customerselfservice.interfaces.PolicyCreatedMessageConsumer",
+      "dst_interface_id": "PolicyCreatedMessageConsumer.receivePolicyCreatedEvent",
+      "protocol": "Messaging",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/CustomerSelfServiceMessageProducer.java:57 jmsTemplate.convertAndSend(policyCreatedQueue, event) -> customer-self-service-backend/src/main/java/com/lakesidemutual/customerselfservice/interfaces/PolicyCreatedMessageConsumer.java:29"
+    },
+    {
+      "src_service": "policy-management-backend",
+      "src_class": "com.lakesidemutual.policymanagement.infrastructure.RiskManagementMessageProducer",
+      "src_method": "emitEvent",
+      "dst_service": "risk-management-server",
+      "dst_class": "index.js",
+      "dst_interface_id": "index.handleMessage",
+      "protocol": "Messaging",
+      "evidence": "policy-management-backend/src/main/java/com/lakesidemutual/policymanagement/infrastructure/RiskManagementMessageProducer.java:40 jmsTemplate.convertAndSend(queueName, event) -> risk-management-server/index.js:24"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+    "system": "MS003",
+    "tool": "Ground-Truth Architecture (MS003)",
+    "microservices": {
+        "acmeair-authservice-java": [
+            "com.acmeair.config.SessionConfiguration",
+            "com.acmeair.health.AuthHealthCheck",
+            "com.acmeair.restclient.CustomerClient",
+            "com.acmeair.restclient.LoginFallbackHandler",
+            "com.acmeair.restclient.LoginResponse",
+            "com.acmeair.utils.SecurityUtils",
+            "com.acmeair.web.AuthServiceApp",
+            "com.acmeair.web.AuthServiceRest"
+        ],
+        "acmeair-bookingservice-java": [
+            "com.acmeair.client.CustomerClient",
+            "com.acmeair.client.CustomerFallbackHandler",
+            "com.acmeair.client.FlightClient",
+            "com.acmeair.client.FlightFallbackHandler",
+            "com.acmeair.client.MilesResponse",
+            "com.acmeair.config.BookingConfiguration",
+            "com.acmeair.config.BookingLoaderRest",
+            "com.acmeair.health.BookingLivenessHealthCheck",
+            "com.acmeair.health.BookingReadinessHealthCheck",
+            "com.acmeair.loader.BookingLoader",
+            "com.acmeair.mongo.MongoProducer",
+            "com.acmeair.mongo.MongoProperties",
+            "com.acmeair.mongo.services.BookingServiceImpl",
+            "com.acmeair.service.BookingService",
+            "com.acmeair.service.KeyGenerator",
+            "com.acmeair.web.BookingServiceApp",
+            "com.acmeair.web.BookingServiceRest",
+            "com.acmeair.web.RewardTracker"
+        ],
+        "acmeair-customerservice-java": [
+            "com.acmeair.config.CustomerConfiguration",
+            "com.acmeair.config.CustomerLoaderRest",
+            "com.acmeair.health.CustomerLivenessHealthCheck",
+            "com.acmeair.health.CustomerReadinessHealthCheck",
+            "com.acmeair.loader.CustomerLoader",
+            "com.acmeair.mongo.MongoProducer",
+            "com.acmeair.mongo.MongoProperties",
+            "com.acmeair.mongo.services.CustomerServiceImpl",
+            "com.acmeair.service.CustomerService",
+            "com.acmeair.service.KeyGenerator",
+            "com.acmeair.web.CustomerServiceApp",
+            "com.acmeair.web.CustomerServiceRest",
+            "com.acmeair.web.CustomerServiceRestInternal",
+            "com.acmeair.web.LoginResponse",
+            "com.acmeair.web.MilesResponse",
+            "com.acmeair.web.dto.AddressInfo",
+            "com.acmeair.web.dto.CustomerInfo"
+        ],
+        "acmeair-flightservice-java": [
+            "com.acmeair.AirportCodeMapping",
+            "com.acmeair.config.FlightConfiguration",
+            "com.acmeair.config.FlightLoaderRest",
+            "com.acmeair.config.ServiceData",
+            "com.acmeair.health.FlightLivenessHealthCheck",
+            "com.acmeair.health.FlightReadinessHealthCheck",
+            "com.acmeair.loader.FlightLoader",
+            "com.acmeair.mongo.MongoProducer",
+            "com.acmeair.mongo.MongoProperties",
+            "com.acmeair.mongo.services.FlightServiceImpl",
+            "com.acmeair.service.FlightService",
+            "com.acmeair.service.KeyGenerator",
+            "com.acmeair.web.DateParam",
+            "com.acmeair.web.FlightServiceApp",
+            "com.acmeair.web.FlightServiceRest",
+            "com.acmeair.web.MilesResponse"
+        ]
+    }
+}

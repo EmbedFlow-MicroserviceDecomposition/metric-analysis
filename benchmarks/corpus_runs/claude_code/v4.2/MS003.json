@@ -1,0 +1,391 @@
+{
+  "system_id": "MS003",
+  "extractor_tool": "claude-code",
+  "prompt_version": "v4.2",
+  "status": "pending_manual_review",
+  "microservices": {
+    "acmeair-authservice-java": {
+      "exposed_interfaces": [
+        {
+          "id": "AuthServiceRest.login",
+          "class_name": "com.acmeair.web.AuthServiceRest",
+          "method_name": "login",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /login"
+        },
+        {
+          "id": "AuthServiceRest.getJwk",
+          "class_name": "com.acmeair.web.AuthServiceRest",
+          "method_name": "getJwk",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /getJwk"
+        }
+      ]
+    },
+    "acmeair-bookingservice-java": {
+      "exposed_interfaces": [
+        {
+          "id": "BookingServiceRest.bookFlights",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "bookFlights",
+          "param_types": [
+            "String",
+            "String",
+            "String",
+            "String",
+            "String",
+            "boolean"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /bookflights"
+        },
+        {
+          "id": "BookingServiceRest.getBookingsByUser",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "getBookingsByUser",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /byuser/{user}"
+        },
+        {
+          "id": "BookingServiceRest.cancelBookingsByNumber",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "cancelBookingsByNumber",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /cancelbooking"
+        },
+        {
+          "id": "BookingServiceRest.customerFailures",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "customerFailures",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /rewards/customerfailures"
+        },
+        {
+          "id": "BookingServiceRest.flightFailures",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "flightFailures",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /rewards/flightfailures"
+        },
+        {
+          "id": "BookingServiceRest.customerSucceses",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "customerSucceses",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /rewards/customersuccesses"
+        },
+        {
+          "id": "BookingServiceRest.flightSuccesseses",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "flightSuccesseses",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /rewards/flightsuccesses"
+        },
+        {
+          "id": "BookingServiceRest.audit",
+          "class_name": "com.acmeair.web.BookingServiceRest",
+          "method_name": "audit",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /audit"
+        },
+        {
+          "id": "BookingConfiguration.countBookings",
+          "class_name": "com.acmeair.config.BookingConfiguration",
+          "method_name": "countBookings",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/countBookings"
+        },
+        {
+          "id": "BookingConfiguration.getActiveDataServiceInfo",
+          "class_name": "com.acmeair.config.BookingConfiguration",
+          "method_name": "getActiveDataServiceInfo",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/activeDataService"
+        },
+        {
+          "id": "BookingLoaderRest.loadDb",
+          "class_name": "com.acmeair.config.BookingLoaderRest",
+          "method_name": "loadDb",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /loader/load"
+        }
+      ]
+    },
+    "acmeair-customerservice-java": {
+      "exposed_interfaces": [
+        {
+          "id": "CustomerServiceRest.getCustomer",
+          "class_name": "com.acmeair.web.CustomerServiceRest",
+          "method_name": "getCustomer",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /byid/{custid}"
+        },
+        {
+          "id": "CustomerServiceRest.putCustomer",
+          "class_name": "com.acmeair.web.CustomerServiceRest",
+          "method_name": "putCustomer",
+          "param_types": [
+            "String",
+            "CustomerInfo"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "POST /byid/{custid}"
+        },
+        {
+          "id": "CustomerServiceRestInternal.validateCustomer",
+          "class_name": "com.acmeair.web.CustomerServiceRestInternal",
+          "method_name": "validateCustomer",
+          "param_types": [
+            "String",
+            "String"
+          ],
+          "return_type": "LoginResponse",
+          "protocol": "REST",
+          "endpoint": "POST /internal/validateid"
+        },
+        {
+          "id": "CustomerServiceRestInternal.updateCustomerTotalMiles",
+          "class_name": "com.acmeair.web.CustomerServiceRestInternal",
+          "method_name": "updateCustomerTotalMiles",
+          "param_types": [
+            "String",
+            "Long"
+          ],
+          "return_type": "MilesResponse",
+          "protocol": "REST",
+          "endpoint": "POST /internal/updateCustomerTotalMiles/{custid}"
+        },
+        {
+          "id": "CustomerConfiguration.countCustomer",
+          "class_name": "com.acmeair.config.CustomerConfiguration",
+          "method_name": "countCustomer",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/countCustomers"
+        },
+        {
+          "id": "CustomerConfiguration.getActiveDataServiceInfo",
+          "class_name": "com.acmeair.config.CustomerConfiguration",
+          "method_name": "getActiveDataServiceInfo",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/activeDataService"
+        },
+        {
+          "id": "CustomerLoaderRest.queryLoader",
+          "class_name": "com.acmeair.config.CustomerLoaderRest",
+          "method_name": "queryLoader",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /loader/query"
+        },
+        {
+          "id": "CustomerLoaderRest.loadDb",
+          "class_name": "com.acmeair.config.CustomerLoaderRest",
+          "method_name": "loadDb",
+          "param_types": [
+            "long"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /loader/load"
+        }
+      ]
+    },
+    "acmeair-flightservice-java": {
+      "exposed_interfaces": [
+        {
+          "id": "FlightServiceRest.getTripFlights",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "getTripFlights",
+          "param_types": [
+            "String",
+            "String",
+            "DateParam",
+            "DateParam",
+            "boolean"
+          ],
+          "return_type": "JsonObject",
+          "protocol": "REST",
+          "endpoint": "POST /queryflights"
+        },
+        {
+          "id": "FlightServiceRest.getRewardMiles",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "getRewardMiles",
+          "param_types": [
+            "String"
+          ],
+          "return_type": "MilesResponse",
+          "protocol": "REST",
+          "endpoint": "POST /getrewardmiles"
+        },
+        {
+          "id": "FlightServiceRest.searches",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "searches",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /searches"
+        },
+        {
+          "id": "FlightServiceRest.successes",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "successes",
+          "param_types": [],
+          "return_type": "long",
+          "protocol": "REST",
+          "endpoint": "GET /successes"
+        },
+        {
+          "id": "FlightServiceRest.successratio",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "successratio",
+          "param_types": [],
+          "return_type": "double",
+          "protocol": "REST",
+          "endpoint": "GET /successratio"
+        },
+        {
+          "id": "FlightServiceRest.audit",
+          "class_name": "com.acmeair.web.FlightServiceRest",
+          "method_name": "audit",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /audit"
+        },
+        {
+          "id": "FlightConfiguration.countFlights",
+          "class_name": "com.acmeair.config.FlightConfiguration",
+          "method_name": "countFlights",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/countFlights"
+        },
+        {
+          "id": "FlightConfiguration.countFlightSegments",
+          "class_name": "com.acmeair.config.FlightConfiguration",
+          "method_name": "countFlightSegments",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/countFlightSegments"
+        },
+        {
+          "id": "FlightConfiguration.countAirports",
+          "class_name": "com.acmeair.config.FlightConfiguration",
+          "method_name": "countAirports",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/countAirports"
+        },
+        {
+          "id": "FlightConfiguration.getActiveDataServiceInfo",
+          "class_name": "com.acmeair.config.FlightConfiguration",
+          "method_name": "getActiveDataServiceInfo",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /config/activeDataService"
+        },
+        {
+          "id": "FlightLoaderRest.queryLoader",
+          "class_name": "com.acmeair.config.FlightLoaderRest",
+          "method_name": "queryLoader",
+          "param_types": [],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /loader/query"
+        },
+        {
+          "id": "FlightLoaderRest.loadDb",
+          "class_name": "com.acmeair.config.FlightLoaderRest",
+          "method_name": "loadDb",
+          "param_types": [
+            "int"
+          ],
+          "return_type": "String",
+          "protocol": "REST",
+          "endpoint": "GET /loader/load"
+        }
+      ]
+    }
+  },
+  "inter_service_calls": [
+    {
+      "src_service": "acmeair-authservice-java",
+      "src_class": "com.acmeair.web.AuthServiceRest",
+      "src_method": "validateCustomer",
+      "dst_service": "acmeair-customerservice-java",
+      "dst_class": "com.acmeair.web.CustomerServiceRestInternal",
+      "dst_interface_id": "CustomerServiceRestInternal.validateCustomer",
+      "protocol": "REST",
+      "evidence": "acmeair-authservice-java/src/main/java/com/acmeair/web/AuthServiceRest.java:109 customerClient.validateCustomer(login, password) -> acmeair-customerservice-java/src/main/java/com/acmeair/web/CustomerServiceRestInternal.java:62"
+    },
+    {
+      "src_service": "acmeair-bookingservice-java",
+      "src_class": "com.acmeair.web.RewardTracker",
+      "src_method": "updateRewardMiles",
+      "dst_service": "acmeair-flightservice-java",
+      "dst_class": "com.acmeair.web.FlightServiceRest",
+      "dst_interface_id": "FlightServiceRest.getRewardMiles",
+      "protocol": "REST",
+      "evidence": "acmeair-bookingservice-java/src/main/java/com/acmeair/web/RewardTracker.java:41 flightClient.getRewardMiles(flightSegId) -> acmeair-flightservice-java/src/main/java/com/acmeair/web/FlightServiceRest.java:94"
+    },
+    {
+      "src_service": "acmeair-bookingservice-java",
+      "src_class": "com.acmeair.web.RewardTracker",
+      "src_method": "updateRewardMiles",
+      "dst_service": "acmeair-customerservice-java",
+      "dst_class": "com.acmeair.web.CustomerServiceRestInternal",
+      "dst_interface_id": "CustomerServiceRestInternal.updateCustomerTotalMiles",
+      "protocol": "REST",
+      "evidence": "acmeair-bookingservice-java/src/main/java/com/acmeair/web/RewardTracker.java:53 customerClient.updateCustomerTotalMiles(userid,miles) -> acmeair-customerservice-java/src/main/java/com/acmeair/web/CustomerServiceRestInternal.java:86"
+    }
+  ]
+}
