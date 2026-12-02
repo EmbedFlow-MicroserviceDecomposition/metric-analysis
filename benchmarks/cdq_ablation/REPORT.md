@@ -74,7 +74,7 @@ Mean full CDQ is **0.5908**. Mean CDQ− is the average subset score across the 
 
 If ranking fidelity is the priority, drop only SM (Spearman 0.9894). With a hard limit of three metrics, IFN, NED, CHD gives the best rank agreement (Spearman 0.8964, MAE 0.0834), while ICP-, NED, CHD gives the lowest score error (MAE 0.0628).
 
-All three lowest-MAE subsets retain NED and ICP-. Dropping NED alone changes both scores and rankings the most among single removals. The best four-metric subset keeps CHD and drops CHM. Dropping both cohesion metrics raises MAE to 0.0680 and lowers Spearman to 0.8339. The study uses metric count as the measure of simplification. Runtime savings were not measured.
+All three lowest-MAE subsets retain NED and ICP-. Dropping NED alone changes both scores and rankings the most among single removals. The two best four-metric subsets differ only in which cohesion metric they keep: MAE is 0.0369 when keeping CHD and 0.0375 when keeping CHM. The gap of 0.0007 is negligible, so either CHD or CHM can be chosen. Dropping both cohesion metrics raises MAE to 0.0680 and lowers Spearman to 0.8339. The study uses metric count as the measure of simplification. Runtime savings were not measured.
 
 [Subset weights and aggregate errors](subsets.csv) · [Per-system CDQ and errors](scores.csv)
 

@@ -93,6 +93,7 @@ def write_report(summary, baseline_weights, baseline):
         summary.loc[summary.retained_count.eq(count)].iloc[0] for count in (5, 4, 3)
     )
     three_rank = summary.loc[summary.retained_count.eq(3)].nlargest(1, "spearman").iloc[0]
+    chm_four = summary.loc[summary.removed_metrics.eq("SM, CHD")].iloc[0]
     no_cohesion = summary.loc[summary.removed_metrics.eq("CHD, CHM")].iloc[0]
     lines.extend([
         "",
@@ -111,8 +112,11 @@ def write_report(summary, baseline_weights, baseline):
         f"(MAE {three.mae:.4f}).",
         "",
         "All three lowest-MAE subsets retain NED and ICP-. Dropping NED alone "
-        "changes both scores and rankings the most among single removals. The best "
-        "four-metric subset keeps CHD and drops CHM. Dropping both cohesion metrics "
+        "changes both scores and rankings the most among single removals. The two "
+        "best four-metric subsets differ only in which cohesion metric they keep: "
+        f"MAE is {four.mae:.4f} when keeping CHD and {chm_four.mae:.4f} when keeping CHM. "
+        f"The gap of {chm_four.mae - four.mae:.4f} is negligible, "
+        "so either CHD or CHM can be chosen. Dropping both cohesion metrics "
         f"raises MAE to {no_cohesion.mae:.4f} and lowers Spearman to {no_cohesion.spearman:.4f}. "
         "The study uses metric count as the measure of simplification. "
         "Runtime savings were not measured.",
